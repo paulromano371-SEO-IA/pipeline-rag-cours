@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Étape de /expressions-article : quelles expressions d'un article méritent un NOUVEL article ?
 
 Pour chaque article de rag_data/content/work/<slug>/article.md :
@@ -15,11 +28,9 @@ usage.jsonl, totaltoken.jsonl et cache/llm.json. Met aussi à jour rag_data/expr
 Ne modifie jamais un article, ni la base graphe, ni rag_data/content/work/.
 
 Usage :
-    expressions_article.py <slug|numéro> | --all [--budget 540] [--refaire]
-  sans argument : liste numérotée des articles publiés sans rapport (code 1, rien n'est lancé).
-  --all = tous ces articles non traités ; un numéro désigne la même liste.
-  --refaire : liste et --all portent sur TOUS les articles publiés (réanalyse, cache LLM ignoré),
-  pour relancer l'analyse après l'ajout d'un pdf au RAG.
+    expressions_article.py <slug> [--budget 540] [--refaire]
+  La sélection (liste, numéro -> slug) est faite par etape0_selection.py ; le --all est géré par le SKILL.
+  --refaire : réanalyse (cache LLM ignoré), pour relancer l'analyse après l'ajout d'un pdf au RAG.
 Codes de sortie : 0 terminé, 1 usage, 2 erreur (graphe absent, appel LLM en échec),
 3 temps écoulé (relancer la même commande : le cache reprend là où on s'est arrêté).
 """
@@ -235,73 +246,21 @@ def render_markdown(result: dict, generated_at: str) -> str:
     return "\n".join(out)
 
 
-def has_report(slug: str) -> bool:
-    return (dossier_expression(slug) / "expressions.md").is_file()
-
-
-def list_pending(refaire: bool = False) -> list[str]:
-    """Articles publiés sans rapport d'expression ; avec refaire, tous les articles publiés (réanalyse)."""
-    return [slug for slug in list_slugs()
-            if is_published(slug) and (refaire or not has_report(slug))]
-
-
-def message_rien_a_traiter() -> str:
-    publies = [slug for slug in list_slugs() if is_published(slug)]
-    avec_rapport = [slug for slug in publies if (dossier_expression(slug) / "expressions.md").is_file()]
-    return (f"Aucun article publié n’est sans rapport d'expressions "
-            f"({len(publies)} publiés, {len(avec_rapport)} avec rapport).")
-
-
-def list_numbered(refaire: bool = False) -> None:
-    slugs = list_pending(refaire)
-    if not slugs:
-        print(message_rien_a_traiter())
-        return
-    if refaire:
-        print("Articles publiés, à réanalyser (numéro, puis slug ; « rapport existant » = déjà analysé) :\n")
-        for n, slug in enumerate(slugs, start=1):
-            marque = " — rapport existant" if has_report(slug) else ""
-            print(f"{n}. {slug}{marque}")
-        print("\nTous les articles publiés : --all --refaire")
-        return
-    print("Articles publiés sans rapport d'expression (numéro, puis slug) :\n")
-    for n, slug in enumerate(slugs, start=1):
-        print(f"{n}. {slug}")
-    print("\nTous les articles non traités : --all")
-
-
-def resolve_targets(target: str, refaire: bool = False) -> list[str] | None:
-    pending = list_pending(refaire)
-    if target == "--all":
-        return pending
-    if target.isdigit() and 1 <= int(target) <= len(pending):
-        return [pending[int(target) - 1]]
-    if target in list_slugs():  # un slug explicite reste accepté, même hors liste
-        return [target]
-    return None
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("target", nargs="?", help="slug, numéro ou --all")
+    ap.add_argument("target", nargs="?", help="slug de l'article (le numéro et --all sont gérés par etape0_selection.py et le SKILL)")
     ap.add_argument("--budget", type=float, default=540, help="secondes avant arrêt propre (défaut 540)")
     ap.add_argument("--refaire", action="store_true", help="ignore le cache des appels LLM")
-    ap.add_argument("--all", action="store_true", help="tous les articles non traités")
     args = ap.parse_args()
-    if args.all:
-        args.target = "--all"
 
-    if not args.target:
-        list_numbered(args.refaire)
+    # La sélection (liste, numéro -> slug) est faite par etape0_selection.py ; le --all est géré par le SKILL.
+    if not args.target or args.target.isdigit():
+        print("usage : expressions_article.py <slug> [--refaire] (liste et numéros : etape0_selection.py)", file=sys.stderr)
         return 1
-    targets = resolve_targets(args.target, args.refaire)
-    if targets is None:
-        print(f"Article inconnu : {args.target}\n")
-        list_numbered(args.refaire)
+    if args.target not in list_slugs():
+        print(f"Article inconnu : {args.target} (liste : etape0_selection.py)", file=sys.stderr)
         return 1
-    if not targets:
-        print(message_rien_a_traiter())
-        return 0
+    targets = [args.target]
 
     graph_path = paths.GRAPH_DB_PATH
     if not graph_path.exists():
