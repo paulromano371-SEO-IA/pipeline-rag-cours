@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Etape 2 de /maillage : pour chaque article SOURCE, classe les articles CIBLES qui traitent
 EN PROFONDEUR de concepts que la source mentionne -- ce sont les seules paires dignes d'etre
 lues en entier par l'etape 3 (etape3_links.py).
@@ -33,9 +46,9 @@ for _k, _v in (("TQDM_DISABLE", "1"), ("HF_HUB_DISABLE_PROGRESS_BARS", "1"), ("H
     _os.environ.setdefault(_k, _v)
 import sys as _sys
 from pathlib import Path as _Path
-_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / ".claude" / "skills" / "_rag_lib").is_dir())
-_sys.path.insert(0, str(_ROOT / ".claude" / "skills" / "_rag_lib"))
-import venv_guard  # noqa: F401,E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import commun  # noqa: E402  (chemins, venv_guard)
+_ROOT = commun.ROOT
 
 import argparse
 import atexit
@@ -55,11 +68,11 @@ for _s in (sys.stdout, sys.stderr):
 
 from graph_store import ConceptGraph  # noqa: E402
 
-CONTENT_DIR = _ROOT / "rag_data" / "content" / "work"
-MAILLAGE_DIR = _ROOT / "rag_data" / "maillage"
+CONTENT_DIR = commun.CONTENT_DIR
+MAILLAGE_DIR = commun.MAILLAGE_DIR
 GRAPH_PATH = MAILLAGE_DIR / "db" / "graph"
-WORK_DIR = MAILLAGE_DIR / "work"
-PAIRS_DIR = MAILLAGE_DIR / "pairs"
+WORK_DIR = commun.WORK_DIR
+PAIRS_DIR = commun.PAIRS_DIR
 
 CENTRAL_MIN = 3            # chunks de T mentionnant le concept
 CENTRAL_MIN_IN_TITLE = 2   # ... si le concept est dans le titre/H2 de T

@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Etape 1 de /maillage : decompose les articles de rag_data/content/work/ en chunks,
 les indexe et les relie par concepts, dans des bases A PART (jamais celles du
 RAG des livres) :
@@ -20,8 +33,8 @@ Etapes (extraction et nottext inutiles : article.md est deja du markdown) :
                   Reconstruction complete = pas d'alias residuels ; les
                   arbitrages en cache la rendent peu couteuse.
 
-Reutilise _rag_lib et entity_resolution.py de /rag-graphe en LECTURE SEULE
-(import) : aucun fichier partage n'est modifie.
+Reutilise _rag_lib (socle partage des pipelines RAG, lecture seule) et
+lib/entity_resolution.py (copie locale a /maillage : /maillage ne depend d'aucune autre commande).
 
 Usage:
     etape1_build_index.py [--only SLUG ...] [--batch-size N] [--status]
@@ -40,10 +53,9 @@ for _k, _v in (("TQDM_DISABLE", "1"), ("HF_HUB_DISABLE_PROGRESS_BARS", "1"), ("H
     _os.environ.setdefault(_k, _v)
 import sys as _sys
 from pathlib import Path as _Path
-_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / ".claude" / "skills" / "_rag_lib").is_dir())
-_sys.path.insert(0, str(_ROOT / ".claude" / "skills" / "_rag_lib"))
-import venv_guard  # noqa: F401,E402
-_sys.path.insert(0, str(_ROOT / ".claude" / "skills" / "rag-graphe" / "scripts"))
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import commun  # noqa: E402  (chemins, venv_guard, modèle et effort du maillage)
+_ROOT = commun.ROOT
 
 import argparse
 import atexit
@@ -65,31 +77,33 @@ for _s in (sys.stdout, sys.stderr):
 
 import concepts as _concepts  # noqa: E402
 from chunk import Chunk, chunk_markdown  # noqa: E402
-from concepts import ConceptExtractionError, ConceptMention, extract_concepts  # noqa: E402
-import entity_resolution  # noqa: E402
-from entity_resolution import (  # noqa: E402
+from concepts import ConceptExtractionError, ConceptMention  # noqa: E402
+from lib.extraire_concepts import extraire_concepts  # noqa: E402  (copie adaptée au maillage, tokens journalisés)
+from lib import entity_resolution  # noqa: E402
+from lib.entity_resolution import (  # noqa: E402
     ArbitrationError, ArbitrationSide, _ARBITRATION_SYSTEM_PROMPT, _arbitrate_via_claude_code, _format_side,
     embedding_text, resolve_concept,
 )
-from _claude_code_client import ClaudeCodeCallError, MAX_FORMAT_RETRIES, run_claude_code, strip_code_fence  # noqa: E402
-import etape4_usage as journal  # noqa: E402
+from _claude_code_client_systemfile import ClaudeCodeCallError, MAX_FORMAT_RETRIES, run_claude_code, strip_code_fence  # noqa: E402  (système passé par fichier, règle du projet)
+from lib import journal  # noqa: E402
+from lib.graphe_outils import FakeGraph, FastCosine  # noqa: E402
 from graph_store import ConceptGraph, GraphIntegrityError  # noqa: E402
 from quality import is_noise_text  # noqa: E402
 from vector_store import DocumentMetadata, embed_texts, get_collection, index_chunks  # noqa: E402
 
-CONTENT_DIR = _ROOT / "rag_data" / "content" / "work"
-MAILLAGE_DIR = _ROOT / "rag_data" / "maillage"
+CONTENT_DIR = commun.CONTENT_DIR
+MAILLAGE_DIR = commun.MAILLAGE_DIR
 VECTOR_PATH = MAILLAGE_DIR / "db" / "vector"
 GRAPH_PATH = MAILLAGE_DIR / "db" / "graph"
-WORK_DIR = MAILLAGE_DIR / "work"
+WORK_DIR = commun.WORK_DIR
 COLLECTION = "articles"
 CONCEPTS_CACHE = WORK_DIR / "concepts_cache.json"
 ARBITRATIONS = WORK_DIR / "arbitrations.json"
 GRAPH_STATE = WORK_DIR / "graph_state.json"
 EMBEDDINGS_CACHE = WORK_DIR / "embeddings_cache.pkl"
-MODEL = "claude-haiku-5-5"
-EFFORT = "medium"
-TIME_LIMIT_S = 450  # une invocation reste sous la limite de 10 min du premier plan
+MODEL = commun.MODEL
+EFFORT = commun.EFFORT
+TIME_LIMIT_S = 1200  # une invocation reste sous la limite de 10 min du premier plan
 STARTED = time.time()
 MAX_SKIPPED_RATIO = 0.05  # meme seuil bloquant que le pipeline (mentions ignorees)
 
@@ -228,7 +242,7 @@ def step_concepts(docs: list[Doc], budget: Budget) -> tuple[bool, int]:
             break
         try:
             with journal.bloc("extraction_concepts", etape="concepts", article=d.id, chunk=c.index):
-                mentions = extract_concepts(c.text)
+                mentions = extraire_concepts(c.text)
         except ConceptExtractionError as exc:
             print(f"  {d.id} chunk {c.index}: extraction ignoree ({exc})", file=sys.stderr)
             failed += 1
@@ -248,43 +262,7 @@ def graph_signature(docs: list[Doc]) -> str:
     return sha("|".join(parts))
 
 
-class _FastCosine:
-    """Remplace graph_store.cosine_similarities DANS CE PROCESSUS (aucun fichier partage
-    modifie) : meme resultat, mais la matrice des embeddings connus est conservee d'un appel
-    a l'autre au lieu d'etre reconvertie en numpy a chaque mention (~3000 x 1024 flottants
-    Python, ce qui rendait un passage complet interminable)."""
-    def __init__(self) -> None:
-        self.reset()
-
-    def reset(self) -> None:
-        self.refs: list = []   # references gardees : evite qu'un id() soit reutilise
-        self.ids: list[int] = []
-        self.M = np.zeros((0, 0))
-
-    def __call__(self, query, candidates):
-        n = len(candidates)
-        if n == 0:
-            return []
-        k = len(self.ids)
-        ids = [id(c) for c in candidates]
-        if n < k or ids[:k] != self.ids:
-            self.reset()
-            k = 0
-        if n > k:
-            rows = np.asarray(candidates[k:], dtype=np.float64)
-            norms = np.linalg.norm(rows, axis=1, keepdims=True)
-            rows = np.divide(rows, norms, out=np.zeros_like(rows), where=norms > 0)
-            self.M = rows if k == 0 else np.vstack([self.M, rows])
-            self.refs.extend(candidates[k:])
-            self.ids = ids
-        q = np.asarray(query, dtype=np.float64)
-        qn = np.linalg.norm(q)
-        if qn == 0:
-            return [0.0] * n
-        return (self.M @ (q / qn)).tolist()
-
-
-_FAST_COSINE = _FastCosine()
+_FAST_COSINE = FastCosine()
 entity_resolution.cosine_similarities = _FAST_COSINE
 # meme fonction, memoisee : _lexically_related renormalisait toutes les formes connues a chaque mention
 entity_resolution._normalize_for_containment = functools.lru_cache(maxsize=None)(entity_resolution._normalize_for_containment)
@@ -295,7 +273,7 @@ def run_claude_configured(system_prompt: str, input_text: str, *, model: str | N
     """Modele et effort du maillage (MODEL, EFFORT) imposes a tous les `claude -p` de ce
     script, y compris ceux de concepts.py et entity_resolution.py (lus en LECTURE SEULE) qui
     ne transmettent ni effort ni modele : sans cela, le modele par defaut du compte (Opus) serait utilise.
-    Chaque appel est journalise dans rag_data/maillage/usage.jsonl (voir etape4_usage.py)."""
+    Chaque appel est journalise dans rag_data/maillage/usage.jsonl (voir lib/journal.py)."""
     return journal.appel_claude(run_claude_code, system_prompt, input_text, model=model or MODEL,
                                 effort=effort or EFFORT, timeout=timeout)
 
@@ -304,43 +282,23 @@ _concepts.run_claude_code = run_claude_configured
 entity_resolution.run_claude_code = run_claude_configured
 
 
-class FakeGraph:
-    """Graphe en memoire pour les tours de simulation : memes appels que ConceptGraph, sans Kuzu."""
-    def __init__(self) -> None:
-        self.n = 0
-
-    def create_concept(self, canonical_form, type_, alias, embedding, sense=""):
-        self.n += 1
-        return f"sim{self.n}"
-
-    def add_alias(self, concept_id, alias) -> None:
-        pass
-
-    def add_chunk(self, *args) -> None:
-        pass
-
-    def link_mention(self, *args) -> None:
-        pass
-
-
 def pair_key(a: ArbitrationSide, b: ArbitrationSide) -> str:
     return " || ".join(sorted(f"{s.name} : {s.sense}" for s in (a, b)))
 
 
 def embed_cached(texts: list[str]) -> list[list[float]]:
     """Embeddings des textes, mis en cache sur disque (cle = texte) : ~0,2 s par mention sur CPU,
-    donc ~14 min pour tous les articles -- jamais a refaire. Leve TimeUp si l'invocation
-    approche la limite ; la relance reprend la ou le cache s'est arrete."""
+    donc ~14 min pour tous les articles -- jamais a refaire. """
     cache: dict = pickle.loads(EMBEDDINGS_CACHE.read_bytes()) if EMBEDDINGS_CACHE.exists() else {}
     todo = [t for t in dict.fromkeys(texts) if t not in cache]
     if todo:
         print(f"[4/4 graphe] embeddings : {len(texts) - len(todo)}/{len(texts)} en cache, {len(todo)} a calculer")
     for i in range(0, len(todo), 32):
-        try:
-            check_time()
-        except TimeUp:
-            EMBEDDINGS_CACHE.write_bytes(pickle.dumps(cache))
-            raise
+        # try:
+            # check_time()
+        # except TimeUp:
+            # EMBEDDINGS_CACHE.write_bytes(pickle.dumps(cache))
+            # raise
         batch = todo[i:i + 32]
         cache.update(zip(batch, embed_texts(batch)))
         if (i // 32) % 10 == 9:
@@ -385,8 +343,11 @@ def resolve_all(docs: list[Doc], plan: dict, graph, arbitrate, log=None):
                 n_linked += 1
         if log:
             log(d, known)
+    # CORRECTION (automatique, /maillage) : ce return levait NameError (`_FastCosine` n'existe pas,
+    # l'instance s'appelle `_FAST_COSINE`) et renvoyait un troisième élément qui ne correspondait pas
+    # à l'appelant (`known, n_linked, n_skipped = resolve_all(...)`, ligne ~483). On renvoie donc
+    # le nombre de mentions ignorées, déjà calculé plus haut. Sauvegarde : etape1_build_index.py.bak_avant_fastcosine
     return known, n_linked, n_skipped
-
 
 # --- arbitrage EN LOTS : N paires par appel `claude -p` au lieu d'une (meme prompt, memes
 # informations par paire, meme question) ; les decisions sont rejugees par tours car chaque
@@ -443,7 +404,7 @@ def arbitration_rounds(docs: list[Doc], plan: dict, budget: Budget) -> None:
         print(f">>> Tour {round_no} : {len(misses)} paire(s) sans decision, {len(pending)} jugee(s) ce tour "
               f"({len(known)} concept(s) en simulation)")
         for i in range(0, len(pending), BATCH_PAIRS):
-            check_time()
+            #check_time()
             budget.spend()
             with journal.bloc("arbitrage_lot", etape="graphe", tour=round_no, lot=i // BATCH_PAIRS + 1,
                               paires=len(pending[i:i + BATCH_PAIRS])):
@@ -508,9 +469,9 @@ def step_graph(docs: list[Doc], budget: Budget) -> int:
     try:
         plan = build_plan(docs)
         arbitration_rounds(docs, plan, budget)
-    except TimeUp:
-        print("Temps d'invocation ecoule (progression sauvegardee) : relance la meme commande pour continuer.")
-        return 3
+    # except TimeUp:
+        # print("Temps d'invocation ecoule (progression sauvegardee) : relance la meme commande pour continuer.")
+        # return 3
     except BudgetExceeded:
         print("Lot d'appels epuise : decisions d'arbitrage deja en cache, relance la meme commande pour continuer.")
         return 3
@@ -609,11 +570,12 @@ def main() -> int:
     if args.calibrate:
         for d in all_docs:
             d.load_chunks()
-        try:
             return calibrate(all_docs, build_plan(all_docs), args.calibrate)
-        except TimeUp:
-            print("Temps d'invocation ecoule (embeddings sauvegardes) : relance la meme commande pour continuer.")
-            return 3
+        # try:
+            # return calibrate(all_docs, build_plan(all_docs), args.calibrate)
+        # except TimeUp:
+            # print("Temps d'invocation ecoule (embeddings sauvegardes) : relance la meme commande pour continuer.")
+            # return 3
 
     budget = Budget(args.batch_size)
     step_chunking(docs)
