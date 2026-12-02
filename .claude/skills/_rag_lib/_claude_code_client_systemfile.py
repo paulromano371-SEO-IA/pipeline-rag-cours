@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Client `claude -p` headless (sans outils ni MCP), variante « system par fichier ».
 
 Copie de `_claude_code_client.py`, utilisée par `/create-content`
@@ -78,6 +91,16 @@ def run_claude_code(
     try:
         with os.fdopen(descripteur, "w", encoding="utf-8") as f:
             f.write(system_prompt)
+        # Vérification après écriture : on relit le fichier et on compare son contenu au texte envoyé.
+        # (Comparer les tailles en octets ne marche pas sous Windows : l'écriture en mode texte
+        # transforme chaque \n en \r\n, donc le fichier est plus gros que le texte.)
+        with open(chemin_system, encoding="utf-8") as f:
+            contenu_relu = f.read()
+        if contenu_relu != system_prompt:
+            raise ClaudeCodeCallError(
+                f"fichier system temporaire incomplet : {len(contenu_relu)} caractères relus "
+                f"sur {len(system_prompt)} attendus ({chemin_system})"
+            )
         cmd = [
             "claude", "-p",
             "--tools", "",
@@ -103,7 +126,8 @@ def run_claude_code(
         except subprocess.TimeoutExpired as exc:
             raise ClaudeCodeCallError(f"claude -p a dépassé le délai ({timeout}s)") from exc
     finally:
-        os.remove(chemin_system)
+        print("on ne supprime pas le fichier temporaire")
+        #os.remove(chemin_system)
 
     if proc.returncode != 0:
         raise ClaudeCodeCallError(f"claude -p a échoué (code {proc.returncode}): {strip_ansi_codes(proc.stderr).strip()}")
