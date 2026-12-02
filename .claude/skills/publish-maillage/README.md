@@ -1,150 +1,57 @@
-# /publish-maillage : application du maillage interne sur WordPress
+# /publish-maillage
 
-Ce document explique à quoi sert la commande `/publish-maillage`, comment l'utiliser et ce qu'elle modifie. Le fichier `SKILL.md`, à côté de celui-ci, est la consigne lue par Claude Code. Ce README est la documentation pour un humain. En cas de désaccord, le code fait foi.
+Pose sur WordPress les liens internes proposés par `/maillage` dans un article déjà en ligne.
 
----
+## À quoi ça sert
 
-## 1. À quoi ça sert
+- Elle insère dans l'article en ligne les liens du rapport de `/maillage`, sur les ancres prévues.
+- Elle ne devine jamais : si l'ancre est introuvable ou si le contexte ne correspond pas, le lien est ignoré et le motif est signalé.
+- Elle ne pose jamais plus d'un lien par page cible, donc la relancer ne crée pas de doublon.
+- Elle sauvegarde le contenu d'origine avant toute écriture, et ne change pas le statut de l'article.
+- Elle n'insère jamais de lien dans un lien existant, un titre, un bloc de code, une légende d'image ou une formule.
 
-`/publish-maillage` prend les liens proposés par `/maillage` et les insère dans l'article **déjà en ligne** sur WordPress, via l'API REST.
+## Comment la lancer
 
-Chaque lien inséré a cette forme :
-
-```html
-<a href="/blog/maths/le-coefficient-de-determination/" title="ancre">ancre</a>
-```
-
-Le `href` est **relatif** : le domaine est retiré.
-
-**Le statut du post ne change pas.** Un article publié reste publié, un brouillon reste brouillon.
-
----
-
-## 2. Prérequis
-
-- Un rapport `/maillage` pour l'article : `rag_data/maillage/work/<slug>/<slug>.json`.
-- Le fichier `.env` de `/publish-content`, dans `.claude/skills/publish-content/scripts/`, avec `WP_URL`, `WP_USER` et `WP_APP_PASSWORD`.
-- Un article **publié** sur WordPress. Un article non publié est refusé, et rien n'est fait.
-
-L'interpréteur à utiliser est `.venv-rag/Scripts/python.exe`, à la racine du projet. Jamais `python` ni `py`.
-
----
-
-## 3. Utilisation
-
-Le paramètre `<slug|numéro|--all>` désigne l'article. Le `<slug>` est le nom d'un dossier de `rag_data/content/`. Le `<numéro>` désigne le n-ième dossier, dans l'ordre alphabétique, avec la même numérotation que `/maillage`. `--all` traite tous les articles publiés qui ont un rapport et pas encore de liens posés. Les articles déjà traités sont ignorés. Un slug ou un numéro qui désigne un article **non publié** est refusé, et rien n'est fait.
-
-### Lister les articles prêts
-
-Sans argument, ou avec un slug inconnu, le script lance `--list`. Il affiche les articles publiés sur WordPress dont le maillage est généré et **pas encore posé**. Pour chacun, il donne le numéro de `/maillage`, le slug et le nombre de liens.
-
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/publish-maillage/scripts/publish_maillage.py" --list
-```
-
-### Prévisualiser (obligatoire)
-
-Le dry-run lit le post en ligne, en lecture seule, et n'écrit rien. Il affiche pour chaque lien le HTML qui serait inséré, avec son contexte avant et après. Il affiche aussi les liens ignorés et le motif de chaque ignorance, puis le bilan.
-
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/publish-maillage/scripts/publish_maillage.py" "<slug|numéro|--all>" --dry-run
-```
-
-Relire ce résultat avant de confirmer.
-
-### Poser les liens
-
-Une fois le dry-run validé :
-
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/publish-maillage/scripts/publish_maillage.py" "<slug|numéro|--all>"
-```
-
-### Traiter plusieurs articles avec `--all`
-
-`--all` ne doit pas être lancé d'un seul coup. La procédure recommandée est article par article :
-
-1. lister avec `--list` ;
-2. lancer le dry-run sur le **premier** slug ;
-3. obtenir la confirmation pour **cet article** ;
-4. poser les liens sur ce même slug ;
-5. passer au suivant, et recommencer.
-
-Une erreur HTTP arrête la boucle.
-
-### Options
-
-| Option | Effet |
+| Commande | Effet |
 |---|---|
-| `--list` | Liste les articles prêts, puis s'arrête. |
-| `--dry-run` | Lit le post, affiche ce qui serait inséré, n'écrit rien. |
-| `--all` | Traite tous les articles prêts. |
+| `/publish-maillage` | Affiche la liste numérotée des articles dont le maillage est prêt à être posé, avec leur nombre de liens. Tu réponds par un numéro ou par `ALL`. |
+| `/publish-maillage <slug>` | Prépare la pose pour cet article : d'abord une simulation, puis la pose réelle après ta confirmation. |
+| `/publish-maillage --all` (ou réponse `ALL`) | Traite tous les articles de la liste, un par un, dans l'ordre, sans simulation ni confirmation. |
+| `/publish-maillage publiable` | Affiche la même liste, limitée aux articles déjà en ligne qui ont au moins un lien. |
 
----
+Un article est dans la liste s'il a un rapport de maillage, s'il est publié sur WordPress (brouillon ou en ligne) et si aucun lien n'a encore été posé.
 
-## 4. Ce que fait le script
+## Le déroulé, étape par étape
 
-1. **Lecture du rapport.** Pour chaque lien, le script lit l'ancre, l'URL cible et la phrase de contexte. Le post WordPress est retrouvé par son slug, c'est-à-dire le dernier segment de l'URL du rapport.
+| Étape | Ce qui se passe | Ce que ça produit |
+|---|---|---|
+| 0. Liste | La commande liste les articles dont le maillage peut être posé. | Une liste numérotée. |
+| 1. Simulation | Elle lit l'article en ligne et affiche, sans rien écrire, chaque lien qui serait posé avec son contexte, les liens ignorés et leur motif. | Un aperçu à relire avec toi. |
+| 2. Confirmation | Tu valide l'aperçu. Sans ton feu vert, rien n'est posé. | Ton accord. |
+| 3. Sauvegarde | Elle copie le contenu d'origine de l'article. | Une sauvegarde au format HTML. |
+| 4. Pose des liens | Elle cherche chaque ancre dans le texte visible de l'article et y insère un lien relatif. | L'article mis à jour sur WordPress. |
+| 5. Vérification | Elle relit le contenu enregistré par WordPress pour vérifier que chaque lien y est. | Un contrôle OK, ou un avertissement. |
+| 6. Suivi | Elle écrit la trace de pose et met l'index à jour : « Liens publiés » passe à Oui. | La trace et l'index à jour. |
 
-2. **Recherche de l'ancre** dans le **texte visible** du post. La recherche ne tient pas compte de la casse ni des accents, et porte sur des mots entiers. Le texte d'origine de la page est conservé. Si l'ancre apparaît plusieurs fois, le script retient l'occurrence dont le paragraphe ressemble le plus à la phrase de contexte du rapport.
+## Où trouver le résultat
 
-3. **Insertion du lien.** Quand l'ancre contient des balises, par exemple `mémoire <strong>paramétrique</strong>`, les balises sont retirées de l'ancre. Ainsi, tous les liens ont le même rendu. Une mise en forme qui entoure plus que l'ancre, comme `<strong>La recherche hybride</strong>`, est conservée. Une mise en forme qui n'enveloppe que l'ancre, comme `<em>retriever</em>`, est aussi retirée.
+```
+rag_data/maillage/
+├── INDEX.md                 colonne « Liens publiés » à Oui
+├── published/<slug>.json    trace : liens posés ou ignorés, avec motif, et sauvegarde associée
+└── backup/                  contenu d'origine de chaque article avant la pose
+```
 
-4. **Ce qui est ignoré.** Le script ne devine jamais. Il ignore le lien, et l'indique, dans trois cas : l'ancre est introuvable ; le paragraphe ne correspond pas au contexte ; le post pointe **déjà** vers cette page. Un seul lien est posé par URL cible. Le script peut donc être relancé sans créer de doublon.
+Les liens eux-mêmes se trouvent dans l'article sur WordPress.
 
-5. **Emplacements interdits.** Le script n'insère jamais dans : un lien existant, un titre (`h1` à `h6`), un bloc de code, une légende d'image, une formule LaTeX, un commentaire ou un attribut HTML.
+## Si une étape échoue
 
-6. **Écriture** (sans `--dry-run`). Le script :
-   - sauvegarde le contenu d'origine dans `rag_data/maillage/backup/<slug-wp>-<date>.html` ;
-   - met à jour le contenu du post, **sans toucher au statut** ;
-   - relit le contenu enregistré pour vérifier que chaque lien y est ;
-   - écrit la trace dans `rag_data/maillage/published/<slug>.json` ;
-   - régénère `rag_data/maillage/INDEX.md` avec `etape3_links.py --index`, pour que la colonne « Liens publiés » passe à Oui.
+En cas d'erreur HTTP, la commande affiche la réponse de WordPress et s'arrête, sans relancer aveuglément : le problème est à diagnostiquer avec toi, et avec `--all` la boucle s'arrête aussi. Si un article n'a aucun lien à poser ou n'est pas en ligne, il est simplement refusé et la commande passe au suivant. Pour annuler une pose, il suffit de recoller dans l'éditeur du post (mode HTML) le contenu du fichier de sauvegarde.
 
----
+## À savoir
 
-## 5. Fichiers écrits
-
-| Fichier | Contenu |
-|---|---|
-| `rag_data/maillage/backup/<slug-wp>-<date>.html` | Contenu d'origine du post, avant la pose. |
-| `rag_data/maillage/published/<slug>.json` | Trace de la pose : liens, statut (posé, ou ignoré avec son motif), sauvegarde associée. |
-| `rag_data/maillage/INDEX.md` | Colonne « Liens publiés » régénérée. |
-
-Le post WordPress lui-même est modifié. C'est la seule modification externe.
-
----
-
-## 6. Annuler
-
-Deux solutions :
-
-- coller le contenu du fichier de sauvegarde dans l'éditeur du post, en mode HTML ;
-- demander la restauration via l'API.
-
----
-
-## 7. Erreurs
-
-- Une erreur HTTP affiche le corps de la réponse WordPress, puis le script s'arrête. Il ne faut pas le relancer aveuglément : il faut diagnostiquer avec l'utilisateur.
-- Un fichier `.env` absent ou incomplet arrête le script.
-- Un rapport absent arrête le traitement de l'article.
-
----
-
-## 8. Ce que la commande n'est pas
-
-- Elle **ne change pas le statut** du post.
-- Elle **n'insère jamais** à un emplacement interdit (voir la section 4, point 5).
-- Elle **ne rédige rien** : les ancres viennent du rapport de `/maillage`.
-- Elle **ne supprime rien**, ni sur WordPress, ni sous `rag_data/`.
-- Elle **ne publie pas** d'article : c'est le rôle de `/publish-content`.
-
----
-
-## 9. Dossier `scripts/`
-
-| Fichier | Rôle |
-|---|---|
-| `publish_maillage.py` | Tout le script : lecture du rapport, recherche des ancres, insertion, sauvegarde, vérification, traces. |
-| `__pycache__/` | Cache Python généré. Ne rien y modifier. |
+- Pour un seul article, la simulation est toujours faite en premier : l'article en ligne n'est modifié qu'après ton accord.
+- Avec `--all`, il n'y a ni simulation ni confirmation : chaque article reçoit un récapitulatif (liens posés, liens ignorés, trace, vérification).
+- Un article dont le rapport propose 0 lien apparaît dans la liste, mais il est refusé à la pose.
+- Les mises en forme qui entourent seulement l'ancre sont retirées pour que tous les liens aient le même rendu.
+- Les identifiants WordPress sont ceux de `/publish-content` : s'ils manquent, la commande explique quoi renseigner.

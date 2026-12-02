@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Applique sur WordPress le maillage interne propose par /maillage.
 
 Pour un article source, lit le rapport rag_data/maillage/work/<dossier>/<dossier>.json
@@ -25,7 +38,10 @@ Avant toute ecriture, le contenu d'origine est sauvegarde dans
 rag_data/maillage/backup/. Le statut du post n'est pas modifie.
 
 Usage :
-    publish_maillage.py <slug|numero|--all> [--dry-run]
+    publish_maillage.py <slug> [--dry-run]
+
+Un seul article par appel. La liste des articles a traiter est donnee par
+Etape0_lister_a_publier.py ; la boucle sur plusieurs articles est faite par le SKILL.
 
 Necessite le .env de /publish-content (WP_URL, WP_USER, WP_APP_PASSWORD).
 """
@@ -453,40 +469,23 @@ def report_path(folder: str) -> Path:
     return WORK_DIR / folder / f"{folder}.json"
 
 
-def is_published(folder: str) -> bool:
-    """Liens publiés = trace published/<slug>.json avec au moins un lien posé (même règle que INDEX.md)."""
-    pub = PUBLISHED_DIR / f"{folder}.json"
-    return pub.exists() and any(l.get("status") == "pose"
-                                for l in json.loads(pub.read_text(encoding="utf-8")).get("liens", []))
-
-
 def est_publie(folder: str) -> bool:
-    """Article publié sur WordPress : rag_data/content/published/<slug>.json avec wp_status == "publish"."""
+    """Article publié sur WordPress : rag_data/content/published/<slug>.json"""
     etat = CONTENT_PUBLISHED_DIR / f"{folder}.json"
-    return etat.exists() and json.loads(etat.read_text(encoding="utf-8")).get("wp_status") == "publish"
+    return etat.exists() and json.loads(etat.read_text(encoding="utf-8"))
 
 
-def resolve_targets(arg: str) -> list[str]:
-    folders = sorted(p.name for p in CONTENT_DIR.iterdir() if p.is_dir())
-    if arg == "--all":
-        # Seuls les articles publiés sur WordPress dont le maillage n'a pas encore été posé (même règle que --list).
-        return [f for f in folders if report_path(f).exists() and est_publie(f) and not is_published(f)]
-    if arg.isdigit():
-        n = int(arg)
-        if not 1 <= n <= len(folders):
-            print(f"ERREUR : numero {n} hors de 1..{len(folders)}.", file=sys.stderr)
-            sys.exit(1)
-        folder = folders[n - 1]
-    else:
-        if arg not in folders:
-            print(f"ERREUR : {arg!r} n'est pas un dossier de rag_data/content/.", file=sys.stderr)
-            sys.exit(1)
-        folder = arg
+def resolve_target(folder: str) -> str:
+    """Valide le slug d'un seul article (la liste et la boucle sur plusieurs articles sont dans le SKILL :
+    Etape0_lister_a_publier.py liste, Claude lance ce script pour un slug à la fois)."""
+    if not (CONTENT_DIR / folder).is_dir():
+        print(f"ERREUR : {folder!r} n'est pas un dossier de rag_data/content/work/.", file=sys.stderr)
+        sys.exit(1)
     if not est_publie(folder):
-        print(f"ERREUR : {folder!r} n'est pas publié sur WordPress (pas de wp_status \"publish\" dans "
+        print(f"ERREUR : {folder!r} n'est pas publié (pas de {folder}.json dans "
               f"rag_data/content/published/). Rien n'est fait.", file=sys.stderr)
         sys.exit(1)
-    return [folder]
+    return folder
 
 
 def process(folder: str, cfg: dict, dry_run: bool) -> dict:
@@ -496,18 +495,27 @@ def process(folder: str, cfg: dict, dry_run: bool) -> dict:
         return {"folder": folder, "error": "rapport absent"}
     report = json.loads(rapport.read_text(encoding="utf-8"))
     links = report.get("links", [])
-    wp_slug = urlparse(report["url"]).path.rstrip("/").rsplit("/", 1)[-1]
+    wp_slug = urlparse(report["url"]).path.rstrip("/").rsplit("/", 1)[-1] or folder  # URL vide (article en brouillon) : slug du dossier
 
     print(f"\n=== {folder} ===")
     print(f"URL source : {report['url']}")
     print(f"Liens dans le rapport : {len(links)}")
     if not links:
+        # Rapport /maillage sans aucun lien : rien à publier. On s'arrête avant tout appel WordPress
+        # (pas de lecture du post, pas de sauvegarde, pas d'écriture) et sans trace dans maillage/published/.
+        print(f"REFUS : la publication du maillage de {folder} ne peut pas se faire car le rapport "
+              f"/maillage propose 0 lien. AUCUN LIEN À PUBLIER : rien n'est publié sur WordPress.")
         return {"folder": folder, "poses": 0, "ignores": 0}
 
     site_host = urlparse(cfg["WP_URL"]).netloc.lower().removeprefix("www.")
     post = fetch_post(cfg, wp_slug)
     raw = post["content"]["raw"]
     print(f"Post #{post['id']} ({post['status']}) : {post['link']}")
+    if post["status"] != "publish":
+        # Article pas en ligne (draft...) : refus, aucune sauvegarde, aucune ecriture, aucune trace.
+        print(f"REFUS : la publication du maillage de {folder} ne peut pas se faire car le Status WP "
+              f"est « {post['status']} » (il doit être « publish »). Rien n'est publié sur WordPress.")
+        return {"folder": folder, "poses": 0, "ignores": 0}
     if urlparse(post["link"]).path.rstrip("/") != urlparse(report["url"]).path.rstrip("/"):
         print(f"ATTENTION : le lien du post ({post['link']}) differe de l'URL du rapport.", file=sys.stderr)
 
@@ -571,55 +579,21 @@ def process(folder: str, cfg: dict, dry_run: bool) -> dict:
     return out
 
 
-def list_reports() -> None:
-    """Articles publiés sur WordPress, dont le maillage est généré (work/<slug>/<slug>.md et .json)
-    mais pas encore posé.
-
-    Numéro = celui de /maillage (ordre alphabétique des dossiers de rag_data/content/work/).
-    """
-    folders = sorted(p.name for p in CONTENT_DIR.iterdir() if p.is_dir())
-    rows = []
-    for n, f in enumerate(folders, 1):
-        rp = report_path(f)
-        if not (rp.exists() and (WORK_DIR / f / f"{f}.md").exists()):
-            continue
-        if not est_publie(f) or is_published(f):
-            continue
-        nb = len(json.loads(rp.read_text(encoding="utf-8")).get("links", []))
-        rows.append(f"n°{n} : {f} ({nb} lien(s))")
-    print(f"Articles avec maillage généré et non publié : {len(rows)}")
-    print("\n".join(rows))
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", nargs="?", help="slug (dossier de rag_data/content/) ou numero")
-    parser.add_argument("--all", action="store_true",
-                        help="Traite tous les articles publies avec un rapport de maillage non encore pose.")
-    parser.add_argument("--list", action="store_true",
-                        help="Liste les articles qui ont un rapport de maillage et exit.")
+    parser.add_argument("target", nargs="?", help="slug d'un article (dossier de rag_data/content/work/)")
     parser.add_argument("--dry-run", action="store_true",
                         help="N'ecrit rien : affiche chaque lien avec son contexte avant/apres.")
     args = parser.parse_args()
-    if args.all:
-        if args.target:
-            parser.error("--all ne se combine pas avec un slug ou un numero.")
-        args.target = "--all"
 
-    if args.list or not args.target:
-        list_reports()
-        return 0
+    if not args.target:
+        # La liste des articles est donnee par l'etape 0 (lecture seule), pas par ce script.
+        print("Usage : publish_maillage.py <slug> [--dry-run]\n"
+              "Pour lister les articles : Etape0_lister_a_publier.py", file=sys.stderr)
+        return 2
     cfg = load_wp_config()
-    folders = resolve_targets(args.target)
-    if not folders:
-        print("Aucun rapport de maillage a appliquer.")
-        return 0
-    totals = [process(f, cfg, args.dry_run) for f in folders]
-    if len(folders) > 1:
-        print("\n=== Total ===")
-        for t in totals:
-            print(f"- {t['folder']} : " + (t["error"] if "error" in t
-                  else f"{t['poses']} pose(s), {t['ignores']} ignore(s)"))
+    folder = resolve_target(args.target)
+    process(folder, cfg, args.dry_run)
     return 0
 
 
