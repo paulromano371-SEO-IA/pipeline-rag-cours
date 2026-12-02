@@ -16,6 +16,11 @@ __pycache__/
 # Fichiers d'état / verrous locaux
 .claude/scheduled_tasks.lock
 
+# Commande exclue de git (à la demande)
+.claude/skills/modify-content/
+.claude/skills/cours-condense/SKILL.md
+.claude/skills/cours-condense/scripts/
+
 # Rapports générés par tools/graph_quality_report.py
 tools/rapport_graphe_*.md
 rapport_qualite_graphe.md
