@@ -1,6 +1,13 @@
 ---
 name: ragpipeline
-description: Enchaîne tout le pipeline RAG sur un pdf/support, de bout en bout, en invoquant successivement /cours-condense, /rag-extraction, /rag-nottext, /rag-chunking, /rag-index, /rag-concepts et /rag-graphe. Usage: /ragpipeline <chemin_vers_livre.pdf> [--from ETAPE] [--force] [--reset] [--clear-graph]. Déclenche aussi sur "fais entrer ce pdf dans le RAG", "ingère ce document dans la base de connaissances".
+description: >-
+  Enchaîne tout le pipeline RAG sur un pdf/support, de bout en bout, en
+  invoquant successivement /cours-condense, /rag-extraction, /rag-nottext,
+  /rag-chunking, /rag-index, /rag-concepts et /rag-graphe.
+  Usage: /ragpipeline <chemin_vers_livre.pdf> [--from ETAPE] [--force]
+  [--reset] [--clear-graph].
+  Déclenche aussi sur "fais entrer ce pdf dans le RAG", "ingère ce document
+  dans la base de connaissances".
 ---
 
 # /ragpipeline — Orchestrateur du pipeline RAG complet
