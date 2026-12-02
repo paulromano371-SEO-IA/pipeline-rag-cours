@@ -4,9 +4,8 @@ description: >-
   Publie sur WordPress un article généré par /create-content
   (rag_data/content/work/<slug>/article.md + images/) : uploade chaque image avec
   son Texte alternatif, sa Légende et sa Description renseignés à partir du
-  pipeline RAG, puis crée l'article en brouillon. Usage : /publish-content
-  <slug> (ex. /publish-content
-  comment-passer-en-python-de-la-programmation-par-fonction-a).
+  pipeline RAG, puis crée l'article en brouillon.
+  Usage : /publish-content <slug> (ex. /publish-content comment-passer-en-python-de-la-programmation-par-fonction-a).
 ---
 
 # /publish-content — Publication d'un article vers WordPress
@@ -16,13 +15,25 @@ déjà produit par `/create-content` (dossier `rag_data/content/work/<slug>/`).
 `<slug>` est le nom de ce dossier (identique au `slug` du frontmatter de
 `article.md`). Si l'utilisateur invoque la commande sans `<slug>` (ou avec un
 slug qui ne correspond à aucun dossier), lance le script sans argument (ou avec
-`--list`) : il affiche **uniquement les articles non encore publiés**, c'est-à-dire
-ceux sans trace `rag_data/content/published/<slug>.json`, sous forme de liste
-**numérotée** (`1.`, `2.`, ..., jamais à puces). Relaie cette liste telle quelle
-et demande lequel publier plutôt que de deviner.
+`--list`) : c'est `scripts/Etape0_lister_a_publier.py` qui fait la sélection (lecture seule). Il affiche **une seule liste**, numérotée (`1.`, `2.`, ..., jamais à puces),
+où chaque slug est suivi de son état entre parenthèses :
+
+- `(publiable)` : colonne « Article publié » à Non dans `rag_data/content/INDEX.md` ET article modifié (`modification.json` avec `"modifie": true`, écrit par `/modify-content`) ET article optimisé (`optimisation.json` avec `"optimise": true`, écrit par `/optimize-content`) ;
+- `(non publiable : …)` : colonne « Article publié » à Non dans `INDEX.md` mais il manque la modification et/ou l'optimisation.
+
+Chaque ligne détaille toujours les deux conditions : `modifié` ou `non modifié`, `optimisé` ou `non optimisé` (ex. `(non publiable : modifié, non optimisé)`).
+
+Seuls les articles `publiable` peuvent être publiés : refuse tout numéro ou slug `non publiable` (dis ce qui manque, ne lance pas le script de publication).
+
+Recopie la sortie du script mot pour mot dans la session, hors bloc de code, sans phrase d'introduction (les critères de sélection et les effets de la publication sont écrits par le script en tête de sa sortie, avant la liste). Puis demande en texte libre :
+
+- `ALL` : publie tous les articles `publiable` de la liste (dans l'ordre affiché) ;
+- un numéro : publie un seul article (il doit être `publiable`).
+
+Pas de boîte de dialogue.
 
 ```bash
-"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/publish-content/scripts/publish_to_wordpress.py" --list
+"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/publish-content/scripts/Etape0_lister_a_publier.py"
 ```
 
 `<racine_projet>` (utilisé partout ci-dessous) = le dossier qui contient
@@ -75,8 +86,7 @@ du rendu Markdown pour que backslashes et underscores ne soient pas
 altérés), avec le shortcode `[latexpage]` ajouté en tête du post si
 l'article en contient un peu — c'est ce qu'attend le plugin WP QuickLaTeX
 (installé sur le site) pour les rendre. Le script distingue les vraies
-formules des montants en euros/dollars à la française (« 1 000 $ ») grâce à
-une règle simple de ce corpus : un `$` de formule n'a jamais d'espace collé
+formules des montants en euros/dollars à la française (« 1 000 $ ») grâce à une règle simple de ce corpus : un `$` de formule n'a jamais d'espace collé
 à l'intérieur (`$X$`, jamais `$ X $` ni `X $`).
 
 ## Prérequis
@@ -103,9 +113,21 @@ section « Interpréteur Python ». `<racine_projet>` = le dossier contenant
 
 ## Exécution
 
+**Vérifier WordPress avant tout** : la présence de la trace locale
+`rag_data/content/published/<slug>.json` ne dit rien de fiable, elle peut
+manquer alors que l'article est en ligne. Le dry-run (étape suivante) interroge
+WordPress par slug : s'il trouve un post, il affiche « Post existant trouvé
+(ID …, statut …) : mise à jour ». Dans ce cas, ne propose que la **mise à jour**
+de ce post, jamais un brouillon séparé. Annonce-le en tête de ta réponse
+(« déjà en ligne : ID, statut, URL ») et demande confirmation avant la
+publication réelle. Si WordPress ne trouve aucun post, annonce « absent » et
+suis le flux normal (création en brouillon).
+
 Toujours en foreground, bloquant jusqu'à complétion — jamais via
 `run_in_background` ni aucun mécanisme async, et jamais deux commandes du
-pipeline en parallèle. Techniquement imposé par un hook `PreToolUse` sur `Bash`
+pipeline en parallèle. **Chaque commande est lancée avec
+`timeout: 600000`** (600 s, le maximum en foreground) : le délai par défaut de
+120 s fait basculer la commande en arrière-plan, ce qui est interdit. Techniquement imposé par un hook `PreToolUse` sur `Bash`
 (`.claude/hooks/block_rag_background.py`, voir `.claude/settings.json`), qui
 refuse tout `run_in_background: true` sur une commande référençant un script
 d'un skill du projet. Voir `/ragpipeline`, section « Pourquoi le foreground ».
@@ -131,6 +153,28 @@ Une fois confirmé par l'utilisateur, relance sans `--dry-run` :
 ```bash
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/publish-content/scripts/publish_to_wordpress.py" "<slug>"
 ```
+
+**ALL** : publie les articles `publiable`, **un par un**, dans l'ordre exact de la
+liste affichée (les lignes `non publiable` sont ignorées, l'ordre est conservé). Pas de dry-run pour ALL. Claude fait la boucle dans la conversation, article par article, comme `/create-content` :
+
+1. Reprend les slugs retenus de la liste affichée, dans l'ordre, sans en changer.
+2. Pour chaque slug, dans l'ordre : annonce `## Article k/K — <slug>` (k = numéro
+   dans la liste, K = nombre total), puis lance le script **avec ce slug seul**
+   (sans `--all`), au premier plan, `timeout: 600000` :
+
+```bash
+"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/publish-content/scripts/publish_to_wordpress.py" "<slug>"
+```
+
+3. Relaie la sortie brute de cet article, puis attend 2 s (`sleep 2` dans un appel
+   Bash séparé) avant l'article suivant.
+4. Si la sortie contient `ECHEC` ou une erreur HTTP, relaie la ligne d'échec et
+   **passe au suivant** : la série ne s'arrête pas.
+5. Une fois tous les articles traités, affiche un bilan : nombre de réussites,
+   liste des slugs en échec.
+
+Jamais deux appels en parallèle, jamais `run_in_background`. Relancer ALL
+reprend les articles sans trace de publication (la liste les exclut déjà).
 
 Le script crée toujours l'article en **brouillon** — il n'existe aucune
 option pour le publier en ligne directement, par choix délibéré de

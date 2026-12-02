@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Publie un article genere par /create-content (rag_data/content/work/<slug>/)
 sur WordPress via l'API REST (wp-json), images comprises.
 
@@ -378,40 +391,61 @@ def build_content_html(body: str, images: list[dict], media_by_rel: dict) -> str
     return content_html
 
 
+def find_existing_post(cfg: dict | None, slug: str) -> dict | None:
+    """Cherche sur WordPress un post deja present avec ce slug (tous statuts, hors corbeille).
+    Sans cela, une republication cree un doublon (WP renomme le nouveau en slug-2)."""
+    if cfg is None or not slug:
+        return None
+    auth = (cfg["WP_USER"], cfg["WP_APP_PASSWORD"])
+    resp = requests.get(f"{cfg['WP_URL']}/wp-json/wp/v2/posts",
+                        params={"slug": slug, "status": "any", "context": "edit"},
+                        auth=auth, timeout=60)
+    if resp.status_code != 200:
+        print(resp.text)
+        sys.exit(1)
+    items = resp.json()
+    return items[0] if items else None
+
+
 def create_post(cfg: dict, frontmatter: dict, content_html: str,
                  dry_run: bool, featured_media_id: int = 0) -> dict:
     # Image mise en avant = <slug>.png (make_cover.py), JAMAIS une image du
     # corps : le theme l'affiche au-dessus du contenu, une image du corps
     # serait dupliquee visuellement.
+    existing = find_existing_post(cfg, frontmatter.get("slug", ""))
     payload = {
         "title": frontmatter.get("title", ""),
         "content": content_html,
         "excerpt": frontmatter.get("description", ""),
         "slug": frontmatter.get("slug", ""),
-        "status": "draft",
     }
+    if existing:
+        # Mise a jour : le statut du post existant est conserve (pas de passage en brouillon).
+        url = f"/wp-json/wp/v2/posts/{existing['id']}"
+        print(f"Post existant trouve (ID {existing['id']}, statut {existing.get('status')}) : mise a jour.")
+    else:
+        payload["status"] = "draft"
+        url = "/wp-json/wp/v2/posts"
     if featured_media_id:
         payload["featured_media"] = featured_media_id
 
     if dry_run:
-        print("  [dry-run] creerait le post avec :")
+        action = "mettrait a jour" if existing else "creerait"
+        print(f"  [dry-run] {action} le post avec :")
         print(json.dumps({k: v for k, v in payload.items() if k != "content"},
                           ensure_ascii=False, indent=2))
         print(f"    content : {len(content_html)} caracteres HTML")
+        if existing:
+            return {"id": existing["id"], "link": existing.get("link"), "status": existing.get("status")}
         return {"id": 0, "link": "(dry-run)"}
 
     auth = (cfg["WP_USER"], cfg["WP_APP_PASSWORD"])
-    resp = requests.post(f"{cfg['WP_URL']}/wp-json/wp/v2/posts", json=payload, auth=auth, timeout=30)
-    print(f"POST /wp/v2/posts -> {resp.status_code}")
+    resp = requests.post(f"{cfg['WP_URL']}{url}", json=payload, auth=auth, timeout=120)
+    print(f"POST {url} -> {resp.status_code}")
     if resp.status_code not in (200, 201):
         print(resp.text)
         sys.exit(1)
     return resp.json()
-
-
-def is_published(slug: str) -> bool:
-    """Publie = trace published/<slug>.json presente (ecrite apres chaque creation de brouillon)."""
-    return (PUBLISHED_DIR / f"{slug}.json").exists()
 
 
 def marquer_publie_dans_index(slug: str) -> None:
@@ -419,7 +453,9 @@ def marquer_publie_dans_index(slug: str) -> None:
     if not CONTENT_INDEX.exists():
         return
     lignes = CONTENT_INDEX.read_text(encoding="utf-8").splitlines()
-    marque = f"| `{slug}` |"
+    # Le slug est seul entre backticks ; la colonne est élargie par des espaces dans INDEX.md,
+    # donc on cherche le slug entre backticks sans dépendre des espaces autour.
+    marque = f"`{slug}`"
     for i, l in enumerate(lignes):
         if l.startswith("| 20") and marque in l:
             lignes[i] = re.sub(r"\|\s*(Oui|Non)\s*\|$", "| Oui |", l)
@@ -427,19 +463,9 @@ def marquer_publie_dans_index(slug: str) -> None:
     CONTENT_INDEX.write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
 
-def list_unpublished() -> None:
-    """Articles de rag_data/content/work/ (avec article.md) sans trace de publication."""
-    slugs = sorted(p.name for p in CONTENT_DIR.iterdir()
-                   if p.is_dir() and (p / "article.md").exists() and not is_published(p.name))
-    print(f"Articles non publies : {len(slugs)}")
-    for n, slug in enumerate(slugs, 1):
-        print(f"{n}. {slug}")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("slug", nargs="?", help="dossier de rag_data/content/work/ ; sans slug, liste les non publies")
-    parser.add_argument("--list", action="store_true", help="Liste les articles non publies et sort.")
+    parser.add_argument("slug", nargs="?", help="dossier de rag_data/content/work/ ; la liste se fait par Etape0_lister_a_publier.py")
     parser.add_argument("--dry-run", action="store_true",
                          help="N'ecrit rien sur WordPress : affiche ce qui serait envoye "
                               "(les images deja presentes sont quand meme detectees, en lecture seule).")
@@ -448,9 +474,25 @@ def main() -> None:
                               "uploade toutes les images.")
     args = parser.parse_args()
 
-    if args.list or not args.slug:
-        list_unpublished()
-        return
+    if not args.slug:
+        parser.print_usage()
+        print("Pour lister les articles : Etape0_lister_a_publier.py (sans argument)")
+        sys.exit(2)
+
+    # Contrôle de publiabilité (mêmes critères que la liste de Etape0_lister_a_publier.py) :
+    # article modifié ET optimisé ET « Article publié » à Non dans INDEX.md, sinon refus.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from Etape0_lister_a_publier import article_modifie, article_optimise, publie_index_non
+    manques = []
+    if args.slug not in publie_index_non():
+        manques.append("« Article publié » n'est pas à Non dans INDEX.md")
+    if not article_modifie(args.slug):
+        manques.append("non modifié (/modify-content)")
+    if not article_optimise(args.slug):
+        manques.append("non optimisé (/optimize-content)")
+    if manques:
+        print(f"ECHEC : l'article `{args.slug}` est non publiable : " + " ; ".join(manques) + ".", file=sys.stderr)
+        sys.exit(2)
 
     cfg = None if args.dry_run and not ENV_PATH.exists() else load_wp_config()
 
@@ -513,7 +555,7 @@ def main() -> None:
     post = create_post(cfg, frontmatter, content_html, args.dry_run, featured_id)
 
     print()
-    print("Statut : draft")
+    print(f"Statut : {post.get('status', 'draft')}")
     print(f"Post ID : {post.get('id')}")
     print(f"Lien : {post.get('link', post.get('guid', {}).get('rendered', '(dry-run)') if isinstance(post.get('guid'), dict) else '')}")
 
