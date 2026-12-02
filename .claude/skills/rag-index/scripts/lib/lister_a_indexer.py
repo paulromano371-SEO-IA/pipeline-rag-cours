@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Liste les pdf a indexer pour /rag-index (commande sans argument).
 
 Usage:
@@ -42,6 +55,17 @@ def main() -> int:
         print(f"ERREUR: dossier introuvable: {paths.CORPUS_CONDENSE_DIR}", file=sys.stderr)
         return 1
 
+    # Les criteres affiches refletent _est_a_indexer() : si elle change, cette liste doit etre mise a jour.
+    print("**Critères de sélection** (un contenu doit remplir les trois) :")
+    print("- son pdf est dans `corpuscondense/` et `rag_data/work/<document_id>/status.json` existe ;")
+    print("- `chunking` est à `done` dans `status.json` ;")
+    print("- `indexation_vectorielle` n'est pas encore à `done` dans `status.json`.")
+    # Rappel des effets de la fin de la commande : a tenir a jour avec run.py.
+    print("\n**Après indexation d'un pdf** :")
+    print("- ses chunks sont ajoutés à la base Chroma `rag_data/db/vector/` (les anciens de ce pdf sont remplacés) ;")
+    print("- les chunks de bruit non textuel ne sont pas indexés ;")
+    print("- `indexation_vectorielle` passe à `done` dans `status.json` : le pdf sort de cette liste.\n")
+
     a_indexer = []
     for condense_pdf in sorted(paths.CORPUS_CONDENSE_DIR.glob("*.pdf")):
         document_id = paths.document_id_from_pdf(condense_pdf)
@@ -49,10 +73,10 @@ def main() -> int:
             a_indexer.append((condense_pdf.name, document_id))
 
     if not a_indexer:
-        print("Aucun livre a indexer.")
+        print("Aucun pdf a indexer.")
         return 0
 
-    print(f"Livres a indexer : {len(a_indexer)}")
+    print(f"Pdfs a indexer : {len(a_indexer)}")
     for numero, (nom, document_id) in enumerate(a_indexer, start=1):
         print(f"{numero}. {nom}")
         print(f"   document_id: {document_id}")

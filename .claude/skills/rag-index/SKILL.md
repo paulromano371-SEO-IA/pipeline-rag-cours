@@ -30,7 +30,7 @@ Liste les pdf de `corpuscondense/` prêts pour `/rag-index` : `chunking`
 à `done` dans `status.json`, et `indexation_vectorielle` pas encore `done`.
 Lecture seule.
 
-Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts.
+Recopie la sortie du script **mot pour mot**, **hors de tout bloc de code**, sans phrase d'introduction : d'abord les critères de sélection et ce qui change après indexation, puis la liste (en Markdown numéroté, avec les noms exacts). La question vient ensuite.
 
 - **Sans `--all`** : attends le choix de l’utilisateur :
   - **Numéro** : relance la liste pour avoir l’état à jour, puis prends le pdf portant ce numéro. Numéro absent : signale-le et redemande.
