@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Liste les pdf a extraire pour /rag-extraction (commande sans argument).
 
 Usage:
@@ -43,9 +56,26 @@ def _raison_a_extraire(work_dir: Path) -> str | None:
     return None
 
 
+def afficher_criteres() -> None:
+    # Les criteres affiches ici reflètent main() et _raison_a_extraire() :
+    # si l'un d'eux change, cette liste doit etre mise a jour.
+    print("**Critères de sélection** (un contenu doit remplir les trois) :")
+    print("- le PDF est dans `corpusdedepart/` ;")
+    print("- son condensé `corpuscondense/<slug>.pdf` existe ;")
+    print("- il n'a pas d'extraction exploitable : `rag_data/work/<document_id>/pivot.md` absent, "
+          "ou `status.json` absent, ou `extraction.status` différent de `done`, "
+          "ou `extraction.metadata.verdict` différent de `ok`.")
+    # Rappel des effets de la fin de la commande (etapes 1 a 3) : a tenir a jour avec ces etapes.
+    print("\n**Après extraction d'un pdf** :")
+    print("- `rag_data/work/<document_id>/pivot.md` est écrit (images dans `images/`) ;")
+    print("- `meta.json` et `status.json` sont créés : le pdf sort de cette liste ;")
+    print("- `/rag-nottext` peut ensuite démarrer sur ce pdf.\n")
+
+
 def main() -> int:
     # Console Windows en cp1252 par defaut : les accents des noms de fichiers sortiraient en "�".
     sys.stdout.reconfigure(encoding="utf-8")
+    afficher_criteres()
     if not paths.CORPUS_SOURCE_DIR.is_dir():
         print(f"ERREUR: dossier introuvable: {paths.CORPUS_SOURCE_DIR}", file=sys.stderr)
         return 1
@@ -61,10 +91,10 @@ def main() -> int:
             a_extraire.append((source_pdf.name, document_id, raison))
 
     if not a_extraire:
-        print("Aucun livre a extraire.")
+        print("Aucun pdf a extraire.")
         return 0
 
-    print(f"Livres a extraire : {len(a_extraire)}")
+    print(f"Pdfs a extraire : {len(a_extraire)}")
     for numero, (nom, document_id, raison) in enumerate(a_extraire, start=1):
         print(f"{numero}. {nom}")
         print(f"   document_id: {document_id}  |  {raison}")

@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Contrôle qualité de fidélité de `/rag-extraction` : compare `pivot.md`
 (et son dossier `images/`) à la vérité terrain disponible dans le dossier de
 travail de `/cours-condense` (`course.tex` + `illustrations/`) — quand ce
@@ -66,7 +79,7 @@ _ESCAPED_CHAR_RE = re.compile(r"\\([_%&#])")
 _GREEK_LETTERS = {
     "\\lambda": "λ", "\\alpha": "α", "\\beta": "β", "\\gamma": "γ",
     "\\delta": "δ", "\\theta": "θ", "\\mu": "μ", "\\sigma": "σ", "\\pi": "π",
-    "\\phi": "ϕ",
+    "\\phi": "ϕ", "\\chi": "χ",
 }
 # Symboles mathematiques courants en titre (ex. "\to" rendu "→" dans le PDF).
 _MATH_SYMBOLS = {"\\to": "→"}
@@ -128,7 +141,16 @@ def _normalize_code(text: str) -> str:
     jamais à écrire `pivot.md`."""
     text = text.replace("`", "'").replace("‘", "'").replace("’", "'")
     lines = [ln.rstrip() for ln in text.split("\n")]
-    return "\n".join(lines).strip("\n")
+    # Cas particulier : certains course.tex (ex. hands_on_network_machine_
+    # learning...) ont une ligne vide parasite entre CHAQUE ligne de code
+    # (lignes impaires toutes vides, paires toutes non vides) alors que le PDF
+    # n'en affiche aucune. Seul ce motif strict est neutralisé pour la
+    # comparaison : aucune ligne de code n'est retirée et les blocs ordinaires
+    # (lignes vides isolées) restent comparés à l'identique.
+    core = [ln for ln in "\n".join(lines).strip("\n").split("\n")]
+    if len(core) >= 3 and all((ln == "") == (i % 2 == 1) for i, ln in enumerate(core)):
+        core = core[::2]
+    return "\n".join(core)
 
 
 def check_illustrations(
@@ -343,6 +365,12 @@ def _normalize_heading(text: str) -> str:
     text = text.replace("\\(", "").replace("\\)", "")
     # \mathbb{R} : rendu PDF "R" (ensembles de nombres, ex. "\mathbb{R}^n" -> "Rn").
     text = re.sub(r"\\mathbb\{([^{}]*)\}", r"\1", text)
+    # \mathcal{N} : rendu PDF "N" (ex. "$\mathcal{N}(0,1)$" -> "N(0, 1)").
+    # Ajouté sur les deux côtés (source et pivot) : n'enlève aucune correspondance.
+    text = re.sub(r"\\mathcal\{([^{}]*)\}", r"\1", text)
+    # Espace après virgule : "(0,1)" en source, "(0, 1)" dans le PDF rendu.
+    # Ajouté sur les deux côtés (source et pivot) : n'enlève aucune correspondance.
+    text = re.sub(r",\s+", ",", text)
     # \times : rendu PDF "×" (ex. "$2 \times 2$" -> "2 × 2").
     text = text.replace("\\times", "×")
     for latex, char in {**_GREEK_LETTERS, **_MATH_SYMBOLS}.items():
@@ -357,6 +385,12 @@ def _normalize_heading(text: str) -> str:
     # fois rendu dans le PDF — sans ce retrait, tout titre l'utilisant
     # (frequent en francais) se faisait a tort signaler absent.
     text = text.replace("~", " ")
+    # Lettre ℓ (ell, ex. "$\ell_1$" dans un titre) : la source LaTeX, une fois
+    # \ell retiré par _COMMAND_RE ci-dessus, donne " _1" ; le PDF rendu donne
+    # "ℓ1". On ramène ℓ à " _" pour que « ℓ1 » et « _1 » se comparent.
+    # Ajouté (ajout du 2026-11-06, titre « Régularisations ℓ1 et ℓ2 » de
+    # Géron 2026) ; aucun autre pivot ni course.tex ne contient ℓ dans un titre.
+    text = text.replace("ℓ", " _")
     # Guillemets francais « » (\og/\fg) : retires ici, avant les regles
     # d'espacement ci-dessous qui doivent voir "l'oeil" et non "l' « oeil »".
     text = text.replace("«", " ").replace("»", " ")

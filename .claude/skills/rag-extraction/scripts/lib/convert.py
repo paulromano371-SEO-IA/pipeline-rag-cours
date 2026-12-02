@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Conversion d'un PDF (cours condensé) vers le format pivot (Markdown) +
 extraction native des illustrations.
 
@@ -1155,6 +1168,31 @@ def _merge_cross_page_code_fences(page_markdowns: list[str]) -> list[str]:
     return merged
 
 
+def _chemin_illustration_source(illustrations_dir: Path, name: str) -> Path:
+    """Retourne le fichier source d'une illustration référencée par course.tex.
+
+    Ajout (2026-11-06, cours Ghosh 2025) : course.tex peut citer un nom avec
+    accent (« ch17_bayes_mise_à_jour.png ») alors que le fichier écrit sur
+    disque par /cours-condense est sans accent (« ch17_bayes_mise_a_jour.png »).
+    Avant ce garde-fou, la copie plantait (FileNotFoundError) et l'étape 1
+    échouait. Ici : si le nom exact existe, rien ne change ; sinon on cherche
+    le fichier dont le nom est identique une fois les accents retirés.
+    Le nom de destination reste celui de course.tex (cohérence avec pivot.md).
+    Si rien ne correspond, le chemin exact est renvoyé (l'erreur reste explicite).
+    """
+    chemin = illustrations_dir / name
+    if chemin.exists():
+        return chemin
+
+    import unicodedata
+
+    def _sans_accents(s: str) -> str:
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+
+    cibles = [p for p in illustrations_dir.iterdir() if _sans_accents(p.name) == _sans_accents(name)]
+    return cibles[0] if len(cibles) == 1 else chemin
+
+
 def extract_native_pdf(
     pdf_path: Path,
     output_dir: Path,
@@ -1318,7 +1356,7 @@ def extract_native_pdf(
             if use_source_illustrations:
                 name = next(illustration_names_iter)
                 img_path = images_dir / name
-                shutil.copy2(illustrations_dir / name, img_path)
+                shutil.copy2(_chemin_illustration_source(illustrations_dir, name), img_path)
             else:
                 img_path = images_dir / f"page_{pno:03d}_img_{img_index:02d}.{ext}"
                 img_path.write_bytes(base_image["image"])

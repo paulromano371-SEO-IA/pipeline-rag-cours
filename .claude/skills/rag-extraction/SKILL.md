@@ -1,3 +1,13 @@
+---
+name: rag-extraction
+description: >-
+  Convertit un PDF de cours condensé (corpuscondense/, sortie de
+  /cours-condense) en markdown pivot : rag_data/work/<document_id>/pivot.md.
+  Usage: /rag-extraction <chemin_vers_pdf_condense>, /rag-extraction --all,
+  ou /rag-extraction sans argument pour choisir dans la liste.
+  Deuxième étape du pipeline RAG.
+---
+
 # /rag-extraction — Étape 2 du pipeline RAG
 
 Convertit un PDF de cours condensé (`corpuscondense/`, sortie de `/cours-condense`) en markdown pivot : `rag_data/work/<document_id>/pivot.md`. Aucun appel externe à `claude` n'est fait à l'intérieur des scripts, aucune rédaction de contenu.
@@ -18,7 +28,7 @@ Lance, en premier plan :
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-extraction/scripts/lib/lister_a_extraire.py"
 ```
 
-Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts.
+Recopie la sortie du script mot pour mot, **hors de tout bloc de code**, sans phrase d'introduction : d'abord les critères de sélection et ce qui change après extraction, puis la liste en Markdown numéroté avec les noms exacts. La question vient ensuite.
 
 - **Sans `--all`** : attends le choix de l’utilisateur :
   - **Numéro** : relance la liste pour avoir l’état à jour, puis prends le pdf portant ce numéro. Numéro absent : signale-le et redemande.
@@ -75,7 +85,9 @@ Le nombre de création, modification de scripts python dans `rag_data/work/<docu
 
 Affiche dans la session principale ce que fait le script etape1_extraction.py.
 
-Si `etape1_extraction.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées.
+Si `etape1_extraction.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées. Tu as le droit de créer des scripts dans `rag_data/work/<document_id>/scripts` pour t'aider à corriger des erreurs spécifiques à ce pdf. Tant que cette étape n'est pas validée crée des scripts sur mesure pour corriger.
+
+Si les scripts crées dans `rag_data/work/<slug>/scripts` ne suffisent pas à faire passer l'étape en OK, et que tes retours montrent que c'est un des scripts dans `.claude/skills/rag-extraction/scripts/lib` qu'il faut modifier, alors fais un backup du script concerné, ensuite assure toi que les modifications n'entrainent pas de régression sur tous les anciens cours condensés déjà traités. Si tu observes une seule régression alors arrète toi, dis le et demande la permission avant de modifier. Si tu observes aucune régression, affiche l'information dans la session principale et annonce les changements et effectue les modifications avec les commentaires pour expliquer dans le script et relance l'étape. Continue jusqu'a que l'étape passe.
 
 ```bash
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-extraction/scripts/etape2_verification.py" "<racine_projet>/corpuscondense/<nom_du_pdf>.pdf"
@@ -83,7 +95,9 @@ Si `etape1_extraction.py` signale des erreurs, il fait corriger par le modèle e
 
 Affiche dans la session principale ce que fait le script etape2_verification.py.
 
-Si `etape2_verification.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées.
+Si `etape2_verification.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées. Tu as le droit de créer des scripts dans `rag_data/work/<document_id>/scripts` pour t'aider à corriger des erreurs spécifiques à ce pdf.Tant que cette étape n'est pas validée crée des scripts sur mesure pour corriger.
+
+Si les scripts crées dans `rag_data/work/<slug>/scripts` ne suffisent pas à faire passer l'étape en OK, et que tes retours montrent que c'est un des scripts dans `.claude/skills/rag-extraction/scripts/lib` qu'il faut modifier, alors fais un backup du script concerné, ensuite assure toi que les modifications n'entrainent pas de régression sur tous les anciens cours condensés déjà traités. Si tu observes une seule régression alors arrète toi, dis le et demande la permission avant de modifier. Si tu observes aucune régression, affiche l'information dans la session principale et annonce les changements et effectue les modifications avec les commentaires pour expliquer dans le script et relance l'étape. Continue jusqu'a que l'étape passe.
 
 ```bash
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-extraction/scripts/etape3_statut.py" "<racine_projet>/corpuscondense/<nom_du_pdf>.pdf"
@@ -91,7 +105,9 @@ Si `etape2_verification.py` signale des erreurs, il fait corriger par le modèle
 
 Affiche dans la session principale ce que fait le script etape3_statut.py.
 
-Si `etape3_statut.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées.
+Si `etape3_statut.py` signale des erreurs, il fait corriger par le modèle en session principale. Avant d'appliquer la correction par le modèle, sauvegarder `pivot.md`. Continuez ainsi jusqu'a ce qu'il n'y ait plus d'erreurs retournées.Tu as le droit de créer des scripts dans `rag_data/work/<document_id>/scripts` pour t'aider à corriger des erreurs spécifiques à ce pdf. Tant que cette étape n'est pas validée crée des scripts sur mesure pour corriger.
+
+Si les scripts crées dans `rag_data/work/<slug>/scripts` ne suffisent pas à faire passer l'étape en OK, et que tes retours montrent que c'est un des scripts dans `.claude/skills/rag-extraction/scripts/lib` qu'il faut modifier, alors fais un backup du script concerné, ensuite assure toi que les modifications n'entrainent pas de régression sur tous les anciens cours condensés déjà traités. Si tu observes une seule régression alors arrète toi, dis le et demande la permission avant de modifier. Si tu observes aucune régression, affiche l'information dans la session principale et annonce les changements et effectue les modifications avec les commentaires pour expliquer dans le script et relance l'étape. Continue jusqu'a que l'étape passe.
 
 Si `etape3_statut.py` a reussi alors afficher le message EXTRACTION REUSSIE !!!!
 
