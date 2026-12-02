@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Étape 2 de /rag-integrity : juge, via `claude -p`, les items ambigus repérés
 par report.py (rapport_graphe_<ts>.json -> rapport_graphe_<ts>.verdicts.json).
 
@@ -35,6 +48,7 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_rag_lib"))
@@ -218,7 +232,8 @@ class AuditError(RuntimeError):
     pass
 
 
-def _ask(system: str, prompt: str, category: str, *, model: str | None, timeout: int) -> dict:
+def _ask(system: str, prompt: str, category: str, *, model: str | None, timeout: int,
+         usage_log: list | None = None, passe: str = "1") -> dict:
     """Un appel `claude -p`, avec retry sur réponse MAL FORMÉE (JSON invalide,
     pas un objet, verdict hors énum) — jusqu'à MAX_FORMAT_RETRIES tentatives
     supplémentaires (voir _claude_code_client.py : ce type d'échec est
@@ -226,13 +241,18 @@ def _ask(system: str, prompt: str, category: str, *, model: str | None, timeout:
     plupart du temps, même principe que describe_code/describe_formula/
     describe_image). Un échec d'INFRASTRUCTURE (ClaudeCodeCallError : timeout,
     process, erreur explicite de `claude -p`) n'est lui JAMAIS retenté ici —
-    pas la même justification empirique. Retourne {"verdict", "reason"}."""
+    pas la même justification empirique. Retourne {"verdict", "reason"}.
+    Chaque appel réussi ajoute son usage (tokens, coût) à `usage_log` (voir
+    _record_usage : écrit dans rag_data/audit/usage.jsonl)."""
     format_error: str | None = None
-    for _ in range(MAX_FORMAT_RETRIES + 1):
+    for essai in range(1, MAX_FORMAT_RETRIES + 2):
+        meta: dict = {}
         try:
-            result = run_claude_code(system, prompt, model=model, timeout=timeout)
+            result = run_claude_code(system, prompt, model=model, timeout=timeout, meta=meta)
         except ClaudeCodeCallError as exc:
             raise AuditError(str(exc)) from exc
+        if usage_log is not None:
+            usage_log.append({"etape": f"audit_{category}_passe{passe}", "essai": essai, **meta})
         raw = strip_code_fence(result)
         try:
             decision = json.loads(raw)
@@ -250,7 +270,8 @@ def _ask(system: str, prompt: str, category: str, *, model: str | None, timeout:
     raise AuditError(f"{format_error} (après {MAX_FORMAT_RETRIES + 1} tentative(s))")
 
 
-def judge_item(item: dict, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT) -> dict:
+def judge_item(item: dict, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT,
+               usage_log: list | None = None) -> dict:
     """Jugement d'un item, en une ou deux passes.
 
     1re passe : contexte du rapport (extraits courts, sens, alias...).
@@ -265,7 +286,8 @@ def judge_item(item: dict, *, model: str | None = None, timeout: int = DEFAULT_T
         raise AuditError(f"catégorie inconnue: {category!r}")
     prompt = f"Sujet : {item['subject']}\n\nContexte (JSON) :\n{json.dumps(item['context'], ensure_ascii=False, indent=2)}"
 
-    first = _ask(_system_prompt(category), prompt, category, model=model, timeout=timeout)
+    first = _ask(_system_prompt(category), prompt, category, model=model, timeout=timeout,
+                 usage_log=usage_log, passe="1")
     result = {**first, "prompt_version": _prompt_version(category)}
     if category not in CONFIRM_CATEGORIES or first["verdict"] != _FLAGGED[category]:
         return result
@@ -274,7 +296,8 @@ def judge_item(item: dict, *, model: str | None = None, timeout: int = DEFAULT_T
         return {**result, "confirmation": "indisponible"}  # rapport sans chunks complets : signalement NON confirmé
     system = _system_prompt(category) + _CONFIRM_NOTE.format(verdict=first["verdict"], reason=first["reason"])
     prompt2 = prompt + f"\n\nchunks_complets (JSON) :\n{json.dumps(chunks, ensure_ascii=False, indent=2)}"
-    second = _ask(system, prompt2, category, model=model, timeout=timeout)
+    second = _ask(system, prompt2, category, model=model, timeout=timeout,
+                  usage_log=usage_log, passe="2")
     return {**second, "prompt_version": _prompt_version(category), "premiere_passe": first}
 
 
@@ -360,6 +383,35 @@ def _load_verdicts(path: Path) -> dict:
 
 def _save_verdicts(path: Path, verdicts: dict) -> None:
     path.write_text(json.dumps(verdicts, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# Suivi des tokens : rag_data/audit/usage.jsonl, un fichier pour tous les audits.
+# Format JSON Lines, même structure que usage.jsonl de /create-content : une ligne
+# = un appel `claude -p` réussi (1 item = 1 à 3 appels). Ajout en fin de fichier
+# uniquement (jamais réécrit), donc rien n'est perdu si un lot s'interrompt.
+
+
+def _record_usage(item: dict, report_path: Path, usage_log: list[dict]) -> None:
+    """Ajoute les appels `claude -p` d'un item à usage.jsonl (une ligne par appel)."""
+    if not usage_log:
+        return
+    paths.AUDIT_DIR.mkdir(parents=True, exist_ok=True)
+    with (paths.AUDIT_DIR / "usage.jsonl").open("a", encoding="utf-8") as fh:
+        for call in usage_log:
+            ligne = {
+                "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "source": "claude_p",
+                "etape": call["etape"],
+                "rapport": report_path.name,
+                "item": item["id"],
+                "essai": call["essai"],
+                "total_cost_usd": call.get("total_cost_usd"),
+                "usage": call.get("usage"),
+                "model_usage": call.get("model_usage"),
+                "duration_ms": call.get("duration_ms"),
+            }
+            fh.write(json.dumps(ligne, ensure_ascii=False) + "\n")
+    usage_log.clear()
 
 
 _FLAGGED = {  # verdict par catégorie qui mérite d'être mis en avant dans la synthèse
@@ -521,11 +573,14 @@ def main() -> int:
 
     successes = 0
     for item in batch:
+        usage_log: list[dict] = []
         try:
-            verdicts[item["id"]] = judge_item(item, model=args.model)
+            verdicts[item["id"]] = judge_item(item, model=args.model, usage_log=usage_log)
         except AuditError as exc:
             print(f"  item {item['id']} ({item['category']}): audit ignoré ({exc})", file=sys.stderr)
             continue
+        finally:
+            _record_usage(item, report_path, usage_log)  # tokens comptés même si l'item échoue
         successes += 1
         _save_verdicts(verdicts_path, verdicts)
         decisions.record(registry, item, verdicts[item["id"]])

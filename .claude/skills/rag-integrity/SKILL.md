@@ -1,3 +1,14 @@
+---
+name: rag-integrity
+description: >-
+  Audite la qualité du graphe de concepts Kuzu partagé (rag_data/db/graph/)
+  après une ou plusieurs ingestions : calcule les métriques du graphe et
+  repère les cas ambigus (alias suspects, doublons, concepts trop
+  génériques), puis fait juger chaque cas par Claude.
+  Usage: /rag-integrity (sans argument, porte sur tout le corpus).
+  Transversal, ne fait pas partie de /ragpipeline.
+---
+
 # /rag-integrity — Audit de qualité du graphe de concepts
 
 Transversal au corpus (pas une étape de `/ragpipeline`, pas liée à un
@@ -71,6 +82,7 @@ le rapport précédent). Voir la docstring du script pour la liste complète —
 ne jamais la dupliquer ici.
 
 Écrit, sous `rag_data/audit/` (jamais ailleurs — voir `_rag_lib/paths.py`) :
+
 - `rapport_graphe_<AAAAMMJJ_HHMMSS>.md` — le rapport humain (structurellement
   identique à l'ancien `tools/graph_quality_report.py`, déplacé ici) ;
 - `rapport_graphe_<...>.json` — les mêmes données + `audit_items`, entrée de
@@ -106,6 +118,7 @@ par item (id stable), avec **deux états seulement** :
   le graphe, sans être rejugé.
 
 Effets :
+
 - `report.py` n'écrit dans `audit_items` que les items **nouveaux ou au
   contexte modifié** ; il indique combien sont déjà validés (`n_settled_ok`)
   et liste les signalements ouverts (`open_flags`). Un nouveau pdf ne
@@ -135,8 +148,7 @@ Comme `/rag-nottext`, `/rag-concepts` et `/rag-graphe` : un appel `claude -p`
 par item (deux pour un item signalé, voir « Règles de jugement »), donc
 toujours par lots sur un corpus de taille normale (au-delà de 10 minutes,
 l'application passerait la commande en arrière-plan, ce que ce pipeline
-interdit : lots de 6, soit au pire 6 × 2 × 45 s = 9 min). **Lance chaque lot avec `scripts/audit_lot.py`** (un lot
-par appel, jamais plusieurs lots enchaînés dans une même commande) :
+interdit : lots de 6, soit au pire 6 × 2 × 45 s = 9 min). **Lance chaque lot avec `scripts/audit_lot.py`** (un lot par appel, jamais plusieurs lots enchaînés dans une même commande) :
 
 ```bash
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-integrity/scripts/audit_lot.py" --batch-size 6 [--force]
@@ -174,6 +186,7 @@ que `/rag-nottext`/`/rag-concepts`/`/rag-graphe`. Sur `[BLOQUANT]` ou
 `[ERREUR]`, ne lance pas le lot suivant : rapporte la cause à l'utilisateur.
 
 Écrit, à côté du rapport audité :
+
 - `rapport_graphe_<...>.verdicts.json` — `{"item_id": {"verdict", "reason", "prompt_version"[, "premiere_passe"]}}`,
   mis à jour après CHAQUE item (comme `concepts.json` pour `/rag-concepts`) :
   une interruption ne perd jamais plus d'un item ;
@@ -190,14 +203,14 @@ Le "sens" du verdict change avec la catégorie (2.1 juge une fusion DÉJÀ
 faite, 2.3 juge une fusion JAMAIS faite) — voir `audit_run.py:CATEGORIES`
 pour le détail exact des instructions envoyées à Claude :
 
-| Catégorie | Question posée à Claude | Verdict "à signaler" |
-|---|---|---|
-| 1.3 Hubs | _(plus jugés : métrique du rapport seulement, voir « Registre des décisions »)_ | — |
-| 2.1 Concepts partagés | Cette fusion inter-pdfs déjà faite est-elle correcte ? | `fusion_a_tort` |
-| 2.2 Alias suspects | Cet alias désigne-t-il vraiment le même concept ? | `fusion_a_tort` |
-| 2.3 Fusions manquées | Ces deux concepts jamais fusionnés sont-ils en fait identiques ? | `fusion_manquee` |
-| 2.4 Doublons intra-pdf | Ces deux concepts proches du même pdf sont-ils un doublon ? | `doublon` |
-| 2.5 Alias incohérents | Cette forme partagée par 2 concepts est-elle une erreur de résolution ? | `incoherent` |
+| Catégorie              | Question posée à Claude                                                         | Verdict "à signaler" |
+| ---------------------- | ------------------------------------------------------------------------------- | -------------------- |
+| 1.3 Hubs               | _(plus jugés : métrique du rapport seulement, voir « Registre des décisions »)_ | —                    |
+| 2.1 Concepts partagés  | Cette fusion inter-pdfs déjà faite est-elle correcte ?                          | `fusion_a_tort`      |
+| 2.2 Alias suspects     | Cet alias désigne-t-il vraiment le même concept ?                               | `fusion_a_tort`      |
+| 2.3 Fusions manquées   | Ces deux concepts jamais fusionnés sont-ils en fait identiques ?                | `fusion_manquee`     |
+| 2.4 Doublons intra-pdf | Ces deux concepts proches du même pdf sont-ils un doublon ?                     | `doublon`            |
+| 2.5 Alias incohérents  | Cette forme partagée par 2 concepts est-elle une erreur de résolution ?         | `incoherent`         |
 
 En 2.1 à 2.5, `indetermine` s'ajoute aux verdicts de chaque ligne (preuve insuffisante, voir « Règles de jugement »).
 
@@ -270,7 +283,7 @@ dégrade. Une ligne par catégorie jugée, plus un total, calculé par
 main) :
 
 | Catégorie | Jugés | Fausses alertes | Doutes sans verdict | Vrais problèmes |
-|---|---|---|---|---|
+| --------- | ----- | --------------- | ------------------- | --------------- |
 
 - **Fausses alertes** : signalées en 1re passe, écartées en 2e passe sur les
   chunks complets (`-` pour une catégorie sans 2e passe) ;
