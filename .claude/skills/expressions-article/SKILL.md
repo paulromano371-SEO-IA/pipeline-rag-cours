@@ -1,7 +1,12 @@
 ---
 name: expressions-article
-description: >- Repère, dans un article de rag_data/content/work/, les expressions (méthodes, outils, concepts, métriques, acronymes) qui méritent un contenu dédié. Vérifie chaque expression dans la base graphe (existe-t-elle dans le corpus, et est-ce un concept, une méthode, un outil ou une métrique ?), puis dans les articles existants (déjà traitée, simplement mentionnée, ou absente), et propose les commandes /create-content prêtes à lancer. Lecture seule. 
-Usage :
+description: >-
+  Repère, dans un article de rag_data/content/work/, les expressions (méthodes, outils,
+  concepts, métriques, acronymes) qui méritent un contenu dédié. Vérifie chaque
+  expression dans la base graphe (existe-t-elle dans le corpus, et est-ce un
+  concept, une méthode, un outil ou une métrique ?), puis dans les articles
+  existants (déjà traitée, simplement mentionnée, ou absente), et propose les
+  commandes /create-content prêtes à lancer. Lecture seule. Usage :
   /expressions-article <slug>, /expressions-article <numéro> ou
   /expressions-article --all.
 ---
