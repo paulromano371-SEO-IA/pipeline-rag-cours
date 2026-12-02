@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Étape 2 de /rag-graphe : consolider le graphe partagé (fusion des doublons, noms canoniques).
 
 Rattrape les doublons que la résolution d'entités de l'étape 1 a laissés passer (ex. `numpy` /
@@ -50,10 +63,16 @@ import paths
 ARBITRAGE_SYSTEM = load_prompt("etape2.md")
 
 
+_DOCUMENT_USAGE: str | None = None  # --document : fixé dans main() avant les threads, puis lu seulement
+
+
 def _arbitrer_paire(sa: ArbitrationSide, sb: ArbitrationSide) -> tuple[bool | None, str]:
-    """Thread : un seul appel Claude. Ne lit ni n'ecrit le graphe. Retourne (verdict, erreur)."""
+    """Thread : un seul appel Claude. Ne lit ni n'ecrit le graphe. Retourne (verdict, erreur).
+    Tokens écrits dans rag_data/work/<document>/usage.jsonl, <document> = premier document du concept A."""
+    document = _DOCUMENT_USAGE or (sorted(sa.documents)[0] if sa.documents else None)
+    usage = (paths.work_dir_for(document) / "usage.jsonl", "rag-graphe", document) if document else None
     try:
-        return arbitrer(sa, sb, ARBITRAGE_SYSTEM), ""
+        return arbitrer(sa, sb, ARBITRAGE_SYSTEM, usage), ""
     except ArbitrationError as exc:
         return None, str(exc)
 
@@ -68,7 +87,14 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=10, help="paires jugees par lot (defaut 10)")
     parser.add_argument("--threshold", type=float, default=AMBIGUOUS_THRESHOLD, help="similarite minimale d'une paire (defaut : seuil d'arbitrage)")
     parser.add_argument("--dry-run", action="store_true", help="liste les paires a juger, ne juge et ne modifie rien")
+    parser.add_argument(
+        "--document", default=None,
+        help="document_id dont les tokens sont ecrits (rag_data/work/<document_id>/usage.jsonl, comme l'etape 1) ; "
+        "sans cet argument, chaque paire est ecrite dans le document du concept A",
+    )
     args = parser.parse_args()
+    global _DOCUMENT_USAGE
+    _DOCUMENT_USAGE = args.document
 
     start = time.time()
     graph = ConceptGraph(paths.GRAPH_DB_PATH)

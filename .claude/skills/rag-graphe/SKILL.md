@@ -1,6 +1,10 @@
 ---
 name: rag-graphe
-description: Résout les concepts extraits (produits par /rag-concepts) en entités canoniques et les relie dans le graphe de connaissances (Kuzu). Usage: /rag-graphe <pdf_condense_ou_document_id>. Septième et dernière étape du pipeline RAG.
+description: >-
+  Résout les concepts extraits (produits par /rag-concepts) en entités
+  canoniques et les relie dans le graphe de connaissances (Kuzu).
+  Usage: /rag-graphe <pdf_condense_ou_document_id>.
+  Septième et dernière étape du pipeline RAG.
 ---
 
 # /rag-graphe — Étape 7 du pipeline RAG (GraphRAG)
@@ -48,7 +52,7 @@ Liste les pdfs de `corpuscondense/` prêts pour `/rag-graphe` :
 `extraction_concepts` à `done` dans `status.json`, et `graphe` pas encore
 `done`. Lecture seule.
 
-Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts, puis attends le choix de l'utilisateur :
+Recopie d'abord, mot pour mot, les critères de sélection et ce qui se passe après intégration, affichés en tête de la sortie du script, hors de tout bloc de code et sans phrase d'introduction. La question vient ensuite. Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts, puis attends le choix de l'utilisateur :
 
 - **Sans `--all`** : attends le choix de l'utilisateur :
   - **Numéro** : relance la liste pour avoir l'état à jour, puis prends le pdf portant ce numéro. Numéro absent : signale-le et redemande.
@@ -149,8 +153,11 @@ foreground, jamais plusieurs lots dans une commande, sortie brute collée dans
 un bloc de code + ligne de bilan reprise telle quelle) :
 
 ```bash
-"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-graphe/scripts/etape2_consolidation.py" --batch-size 10
+"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/rag-graphe/scripts/etape2_consolidation.py" --batch-size 10 --document "<document_id>"
 ```
+
+`--document` est le `document_id` du document dont le graphe vient de se terminer (le même que celui de l'étape 1). Les tokens de la consolidation sont écrits dans
+`rag_data/work/<document_id>/usage.jsonl`, à la suite de ceux de l'étape 1.
 
 La commande se relance identique tant que la dernière ligne est
 `[LOT n/N] consolidation ...` (`n/N` compte les lots de consolidation, pas ceux

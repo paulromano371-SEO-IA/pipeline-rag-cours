@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Arbitrage « même concept ou non » par `claude -p`, commun aux deux étapes.
 
 Le `system` (consigne de jugement) est passé par l'étape appelante : chaque étape a son prompt
@@ -42,11 +55,12 @@ def format_side(label: str, side: ArbitrationSide) -> str:
     return "\n".join(lines)
 
 
-def arbitrer(a: ArbitrationSide, b: ArbitrationSide, system: str) -> bool:
-    """True si `a` et `b` désignent le même concept. Lève ArbitrationError si l'appel ou la réponse échoue."""
+def arbitrer(a: ArbitrationSide, b: ArbitrationSide, system: str, usage=None) -> bool:
+    """True si `a` et `b` désignent le même concept. Lève ArbitrationError si l'appel ou la réponse échoue.
+    `usage` : (fichier usage.jsonl, étape, document_id) où écrire les tokens de cet appel (voir commun.appeler_claude)."""
     prompt = format_side("A", a) + "\n\n" + format_side("B", b)
     try:
-        result = appeler_claude(system, prompt)
+        result = appeler_claude(system, prompt, usage)
     except ClaudeCodeCallError as exc:
         raise ArbitrationError(str(exc)) from exc
 
