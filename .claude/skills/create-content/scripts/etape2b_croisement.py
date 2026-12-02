@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Étape 2b de /create-content : croiser chaque facette avec les voisins.
 
 Usage : etape2b_croisement.py "<expression>"
@@ -13,6 +26,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent / "lib"))
 
+import difflib
 import json
 import sys
 from pathlib import Path
@@ -67,7 +81,11 @@ def make_parser(facettes: list[str], slugs_voisins: set[str]):
                 raise ValueError(f"sous-requête « étiquette::mots-clés » manquante pour « {c[0]} » : {c[1]!r}")
             slug_cite = voisin.split(" (")[0].strip()
             if slug_cite not in ("aucun", "—") and slug_cite not in slugs_voisins:
-                raise ValueError(f"voisin inconnu pour « {c[0]} » : {voisin!r}")
+                proche = difflib.get_close_matches(slug_cite, slugs_voisins, n=1, cutoff=0.9)
+                if not proche:
+                    raise ValueError(f"voisin inconnu pour « {c[0]} » : {voisin!r}")
+                # Slug légèrement mal écrit par le modèle (ex. « qu » oublié) : on le remet à l'exact.
+                lignes = [l.replace(slug_cite, proche[0], 1) if slug_cite in l else l for l in lignes]
             if len(decision.split()) < 3 or fold(decision) in {fold(m) for m in MOTS_GENERIQUES}:
                 raise ValueError(f"décision non exploitable pour « {c[0]} » : {decision!r}")
         return "\n".join(lignes)

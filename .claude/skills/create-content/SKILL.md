@@ -67,6 +67,31 @@ Ce skill n'écrit **jamais** dans les bases (`rag_data/db/`), ni dans
 `rag_data/content/INDEX.md`, mise à jour à chaque nouvel article (étape 7). Ne supprime jamais rien sous `rag_data/` et ne modifie **jamais** un autre contenu de
 `rag_data/content/work/` : les articles existants sont en lecture seule.
 
+### Mode liste : `/create-content --liste <fichier.txt>`
+
+Le fichier est dans le dossier `expressions/` à la racine du projet. Donner un nom de fichier seul, sans chemin. Une expression par ligne.
+
+Ne lance aucune étape au départ. Lance (timeout 600000) :
+
+```bash
+"<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/lib/liste_expressions.py" "<fichier.txt>"
+```
+
+Relaie la sortie brute : la liste numérotée, avec la mention « (déjà présent : …) » pour les expressions dont le dossier existe déjà. Si le script échoue (code 2), relaie le message et arrête.
+
+Puis traite chaque expression de la liste, dans l'ordre, une à une, comme pour le mode série :
+
+- déroule **intégralement** les étapes 0 à 8 pour chaque expression, avec la même règle de foreground (`timeout: 600000`, jamais deux commandes en parallèle). Relaie la sortie brute de **chaque** étape ;
+- annonce chaque article par une ligne : `## Article k/K — <expression>` (k = numéro dans la liste, K = nombre total) ;
+- écris le rapport final de l'article (section « Rapport final à l'utilisateur ») avant de passer à l'expression suivante ;
+- si une étape 0 à 7 affiche `ÉCHEC`, arrête **la liste** sur cet article, relaie la ligne d'échec, et n'entame pas les suivants. Un échec de l'étape 8 n'arrête pas ;
+- une expression marquée « déjà présent » passe par la reprise habituelle (`DÉJÀ FAIT`) : elle n'est pas recréée ;
+- un article terminé fait partie des voisins du suivant (étapes 2a à 2c) ;
+- pour reprendre une liste interrompue, relancer la même commande : les étapes déjà faites sont sautées ;
+- à la fin, donne un bilan en une ligne par article (numéro, slug, verdict).
+
+Le mode liste ne lit jamais `rag_data/expressions/EXPRESSIONS.md`, et ne modifie ni ne supprime rien dans `expressions/`. Les sous-agents restent interdits.
+
 ## Règles d'or (non négociables)
 
 1. **Le dossier est la seule source de faits.** Définitions, propriétés,
@@ -182,7 +207,7 @@ Chaque script affiche une ligne `[étape N] OK` ou `[étape N] ÉCHEC — …`. 
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape0_cadrage.py" "<expression>"
 ```
 
-Le script calcule le slug, crée `rag_data/content/work/<slug>/` si besoin, et écrit la section « Cadrage » de `plan.md` : intention, question du lecteur, promesse, hors périmètre.
+Le script calcule le slug, crée `rag_data/content/work/<slug>/` si besoin, et écrit la section « Cadrage » de `plan.md` : intention, question du lecteur, promesse, hors périmètre. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.          
 
 ### Étape 1 — Facettes déduites de l'intention (appel claude)
 
@@ -190,7 +215,7 @@ Le script calcule le slug, crée `rag_data/content/work/<slug>/` si besoin, et �
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape1_facettes.py" "<expression>"
 ```
 
-Le script écrit la section « Facettes » de `plan.md` : le catalogue de l'intention, puis un tableau complet, une ligne par facette. Chaque sous-requête est au format `étiquette::mots-clés`. La colonne « Voisin » reste vide à ce stade.
+Le script écrit la section « Facettes » de `plan.md` : le catalogue de l'intention, puis un tableau complet, une ligne par facette. Chaque sous-requête est au format `étiquette::mots-clés`. La colonne « Voisin » reste vide à ce stade. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 2a — Repérer et consigner les voisins (appel claude)
 
@@ -198,7 +223,7 @@ Le script écrit la section « Facettes » de `plan.md` : le catalogue de l'inte
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape2a_voisins.py" "<expression>"
 ```
 
-Le script lance `scan_existing.py` (qui écrit `voisins.json`), puis consigne chaque voisin, lu en entier, dans la section « Voisins » de `plan.md`. Sans voisin, il écrit « Aucun voisin ».
+Le script lance `scan_existing.py` (qui écrit `voisins.json`), puis consigne chaque voisin, lu en entier, dans la section « Voisins » de `plan.md`. Sans voisin, il écrit « Aucun voisin ». Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 2b — Croiser chaque facette avec les voisins (appel claude)
 
@@ -206,7 +231,7 @@ Le script lance `scan_existing.py` (qui écrit `voisins.json`), puis consigne ch
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape2b_croisement.py" "<expression>"
 ```
 
-Le script remplit les colonnes « Voisin qui la couvre » et « Décision » de la section « Facettes » de `plan.md`, à partir des voisins lus à l'étape 2a.
+Le script remplit les colonnes « Voisin qui la couvre » et « Décision » de la section « Facettes » de `plan.md`, à partir des voisins lus à l'étape 2a. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 2c — Collecte du dossier (appel claude)
 
@@ -214,7 +239,7 @@ Le script remplit les colonnes « Voisin qui la couvre » et « Décision » de 
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape2c_collecte.py" "<expression>"
 ```
 
-Le script lance `gather.py` avec les sous-requêtes de la section « Facettes », vérifie les lacunes avec `check_gap.py`, et fait au plus une relance. Il écrit `dossier.md` et `dossier.json`, et ne modifie pas `plan.md`.
+Le script lance `gather.py` avec les sous-requêtes de la section « Facettes », vérifie les lacunes avec `check_gap.py`, et fait au plus une relance. Il écrit `dossier.md` et `dossier.json`, et ne modifie pas `plan.md`.Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 **Code de sortie 3** (`corpus sans rien sur ce sujet`) : arrête, et dis-le franchement. N'écris aucun article de mémoire.
 
@@ -224,7 +249,7 @@ Le script lance `gather.py` avec les sous-requêtes de la section « Facettes »
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape3_plan.py" "<expression>"
 ```
 
-Le script lit `dossier.md` en entier et écrit la section « Plan » de `plan.md` : un tableau, une ligne par H2, avec la facette, la question du lecteur, les chunks `Sxxx` et les images, formules ou blocs de code prévus.
+Le script lit `dossier.md` en entier et écrit la section « Plan » de `plan.md` : un tableau, une ligne par H2, avec la facette, la question du lecteur, les chunks `Sxxx` et les images, formules ou blocs de code prévus. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 4 — Rédiger `rag_data/content/work/<slug>/article.md`(appel claude)
 
@@ -232,7 +257,7 @@ Le script lit `dossier.md` en entier et écrit la section « Plan » de `plan.md
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape4_redaction.py" "<expression>"
 ```
 
-Le script rédige `article.md` (frontmatter SEO, puis corps) à partir de `plan.md` et de `dossier.md`. Il ne rédige pas le sommaire : il est généré à l'étape 5.
+Le script rédige `article.md` (frontmatter SEO, puis corps) à partir de `plan.md` et de `dossier.md`. Il ne rédige pas le sommaire : il est généré à l'étape 5. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 5 — Sommaire puis vérification (boucle jusqu'à OK) (appel claude)
 
@@ -240,7 +265,7 @@ Le script rédige `article.md` (frontmatter SEO, puis corps) à partir de `plan.
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape5_verification.py" "<expression>"
 ```
 
-Le script lance `toc.py` (sommaire) puis `verify.py`. Si `verify.py` signale des erreurs, il fait corriger l'article par le modèle, puis relance, jusqu'à 10 tours au maximum.
+Le script lance `toc.py` (sommaire) puis `verify.py`. Si `verify.py` signale des erreurs, il fait corriger l'article par le modèle, puis relance, jusqu'à 10 tours au maximum. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 - `[étape 5] OK` : le contenu est conforme. Le rapport final indique le nombre d'avertissements restants, et justifie chacun en une ligne.
 - `[étape 5] ÉCHEC` : le contenu n'est pas terminé. Relaie la ligne et arrête. Ne déclare pas le contenu terminé.
@@ -251,7 +276,7 @@ Le script lance `toc.py` (sommaire) puis `verify.py`. Si `verify.py` signale des
 "<racine_projet>/.venv-rag/Scripts/python.exe" "<racine_projet>/.claude/skills/create-content/scripts/etape6_couverture.py" "<expression>"
 ```
 
-Le script écrit `rag_data/content/work/<slug>/<slug>.png` (1200×630), sans appel au modèle. `/publish-content` l'utilise comme image mise en avant.
+Le script écrit `rag_data/content/work/<slug>/<slug>.png` (1200×630), sans appel au modèle. `/publish-content` l'utilise comme image mise en avant. Tu as le droit de créer des scripts dans `\rag_data\content\work\<slug>\scripts` pour t'aider à corriger des erreurs spécifiques à ce slug.
 
 ### Étape 7 — Mise à jour de l'index (`rag_data/content/INDEX.md`) (aucun appel claude)
 

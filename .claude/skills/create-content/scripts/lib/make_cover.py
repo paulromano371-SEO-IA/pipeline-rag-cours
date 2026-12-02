@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Genere l'image de couverture (image mise en avant WordPress) d'un article.
 
     make_cover.py <slug>
@@ -90,7 +103,18 @@ def read_frontmatter(slug: str) -> dict:
     end = raw.find("\n---", 3)
     if not raw.startswith("---") or end == -1:
         sys.exit("ERREUR : article.md sans frontmatter YAML valide.")
-    return yaml.safe_load(raw[3:end])
+    try:
+        return yaml.safe_load(raw[3:end])
+    except yaml.YAMLError:
+        # Frontmatter mal formé (ex. liste « related » non quotée) : on ne lit que les clés utiles.
+        fm = {}
+        for line in raw[3:end].splitlines():
+            key, sep, value = line.partition(":")
+            if sep and key.strip() in ("title", "keywords", "category"):
+                fm[key.strip()] = value.strip().strip('"')
+        if isinstance(fm.get("keywords"), str):
+            fm["keywords"] = [k.strip() for k in fm["keywords"].strip("[]").split(",") if k.strip()]
+        return fm
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:

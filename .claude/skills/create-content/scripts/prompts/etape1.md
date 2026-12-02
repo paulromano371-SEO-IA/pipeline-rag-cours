@@ -13,7 +13,7 @@ les facettes de ta famille d'intention figurent dans le tableau de `plan.md`.
 | Comparaison | axes de comparaison · forces et faiblesses de chaque option · cas d'usage de chacune · critère de choix |
 | Causalité (« pourquoi ») | mécanisme · cause racine · preuves et chiffres · conséquences · exceptions |
 | Optimisation / diagnostic | symptôme et mesure · cause probable · levier d'action · effet attendu · effets de bord |
-| Panorama | critère de classement · chaque élément (un par sous-requête) · comment choisir |
+| Panorama | critère de classement · chaque élément · comment choisir |
 
 Dans `plan.md`, section **« Facettes »**, écris le tableau complet :
 *facette du catalogue → sous-requête prévue → voisin qui la couvre (rempli à

@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Étape 1 de /create-content : facettes déduites de l'intention.
 
 Usage : etape1_facettes.py "<expression>"
@@ -64,7 +77,11 @@ def make_parser(facettes_attendues: list[str]):
             if len(cellules) != 4:
                 raise ValueError(f"ligne à 4 colonnes attendue : {ligne[:80]!r}")
         presentes = {fold(l.strip("|").split("|")[0]) for l in lignes_donnees}
-        manquantes = [f for f in facettes_attendues if f not in presentes]
+        # Un libellé court (« nature ») ou long (« nature / ce que c'est ») désigne la même facette.
+        manquantes = [
+            f for f in facettes_attendues
+            if not any(p and (p in fold(f) or fold(f) in p) for p in presentes)
+        ]
         if manquantes:
             raise ValueError(f"facettes du catalogue absentes du tableau : {manquantes}")
         for ligne in lignes_donnees:
