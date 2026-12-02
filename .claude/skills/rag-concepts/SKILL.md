@@ -1,6 +1,10 @@
 ---
 name: rag-concepts
-description: Extrait les concepts candidats de chaque chunk (produit par /rag-chunking), prépare le GraphRAG. Usage: /rag-concepts <pdf_condense_ou_document_id>. Sixième étape du pipeline RAG.
+description: >-
+  Extrait les concepts candidats de chaque chunk (produit par /rag-chunking),
+  prépare le GraphRAG.
+  Usage: /rag-concepts <pdf_condense_ou_document_id>.
+  Sixième étape du pipeline RAG.
 ---
 
 # /rag-concepts — Étape 6 du pipeline RAG
@@ -38,7 +42,7 @@ Liste les pdf de `corpuscondense/` prêts pour `/rag-concepts` :
 `indexation_vectorielle` à `done` dans `status.json`, et `extraction_concepts`
 pas encore `done`. Lecture seule.
 
-Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts, puis attends le choix de l'utilisateur :
+Recopie d'abord la sortie du script mot pour mot (critères de sélection, puis effets après traitement), hors de tout bloc de code, sans phrase d'introduction. Ensuite présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts, puis attends le choix de l'utilisateur :
 
 - **Sans `--all`** : attends le choix de l’utilisateur :
   - **Numéro** : relance la liste pour avoir l’état à jour, puis prends le pdf portant ce numéro. Numéro absent : signale-le et redemande.

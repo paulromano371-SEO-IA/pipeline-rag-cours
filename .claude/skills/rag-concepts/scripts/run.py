@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Etape /rag-concepts : chunks.json -> concepts.json (concepts candidats par chunk).
 
 Appelle `claude -p` headless une fois par chunk indexable (pas de cle API,
@@ -29,13 +42,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_rag_lib"))
 
 from chunk import Chunk
 from quality import is_noise_text
-from concepts import extract_concepts, ConceptExtractionError
+from concepts import ConceptExtractionError
+# Copie locale de extract_concepts, qui journalise les tokens dans usage.jsonl (voir lib/extraire_concepts.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from extraire_concepts import extraire_concepts
 import checks
 import paths
 import status as status_lib
-
-MODEL = "claude-haiku-5-5"
-EFFORT = "medium"
 
 
 def main() -> int:
@@ -139,7 +152,9 @@ def main() -> int:
             break
         attempts += 1
         try:
-            mentions = extract_concepts(chunk.text, model=MODEL, effort=EFFORT)
+            mentions = extraire_concepts(
+                chunk.text, document_id=work_dir.name, dossier=work_dir
+            )
         except ConceptExtractionError as exc:
             print(f"  chunk {chunk.index}: extraction ignoree ({exc})", file=sys.stderr)
             n_skipped += 1
