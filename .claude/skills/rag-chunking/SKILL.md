@@ -39,6 +39,8 @@ Lance, en premier plan :
 Liste les pdfs de `corpuscondense/` prêts pour `/rag-chunking` : `nottext`
 à `done` dans `status.json`, et `chunking` pas encore `done`. Lecture seule.
 
+Recopie d'abord la sortie du script, mot pour mot (critères de sélection, puis effets après découpage), **hors de tout bloc de code**, sans phrase d'introduction. La question vient ensuite.
+
 Présente la liste dans la réponse, en Markdown numéroté, **hors de tout bloc de code**, avec les noms exacts.
 
 - **Sans `--all`** : attends le choix de l’utilisateur :

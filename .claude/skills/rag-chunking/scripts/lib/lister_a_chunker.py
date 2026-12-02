@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Liste les pdfs a chunker pour /rag-chunking (commande sans argument).
 
 Usage:
@@ -44,6 +57,18 @@ def main() -> int:
         print(f"ERREUR: dossier introuvable: {paths.CORPUS_CONDENSE_DIR}", file=sys.stderr)
         return 1
 
+    # Les criteres affiches ici reflettent _est_a_chunker() : si l'un d'eux change,
+    # cette liste doit etre mise a jour.
+    print("**Critères de sélection** (un contenu doit remplir les trois) :")
+    print("- son dossier `rag_data/work/<document_id>/` contient un `status.json` ;")
+    print("- l'étape `nottext` vaut `done` dans `status.json` ;")
+    print("- l'étape `chunking` ne vaut pas encore `done` dans `status.json`.")
+    # Rappel des effets de la fin de la commande (run.py) : a tenir a jour avec elle.
+    print("\n**Après découpage d'un pdf** :")
+    print("- `chunks.json` est écrit dans `rag_data/work/<document_id>/` ;")
+    print("- l'étape `chunking` passe à `done` dans `status.json` : le pdf sort de cette liste ;")
+    print("- le pdf devient disponible pour `/rag-index` et `/rag-concepts`.\n")
+
     a_chunker = []
     for condense_pdf in sorted(paths.CORPUS_CONDENSE_DIR.glob("*.pdf")):
         document_id = paths.document_id_from_pdf(condense_pdf)
@@ -51,10 +76,10 @@ def main() -> int:
             a_chunker.append((condense_pdf.name, document_id))
 
     if not a_chunker:
-        print("Aucun livre a chunker.")
+        print("Aucun pdf a chunker.")
         return 0
 
-    print(f"Livres a chunker : {len(a_chunker)}")
+    print(f"Pdfs a chunker : {len(a_chunker)}")
     for numero, (nom, document_id) in enumerate(a_chunker, start=1):
         print(f"{numero}. {nom}")
         print(f"   document_id: {document_id}")
