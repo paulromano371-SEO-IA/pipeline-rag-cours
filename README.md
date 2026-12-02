@@ -1,6 +1,9 @@
 # ![](/images/logo.png)
 
-[![licence](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE) [![wiki](https://img.shields.io/badge/📖%20documentation-wiki-1f6feb)](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/wiki)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue.svg" alt="licence"></a>
+  <a href="https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/wiki"><img src="https://img.shields.io/badge/📖%20documentation-wiki-1f6feb" alt="wiki"></a>
+</p>
 
                  Rag4Wordpress est né de l'idée de rendre accessible l'apprentissage de l'IA.
 
