@@ -570,7 +570,7 @@ def main() -> int:
     if args.calibrate:
         for d in all_docs:
             d.load_chunks()
-            return calibrate(all_docs, build_plan(all_docs), args.calibrate)
+        return calibrate(all_docs, build_plan(all_docs), args.calibrate)
         # try:
             # return calibrate(all_docs, build_plan(all_docs), args.calibrate)
         # except TimeUp:
