@@ -13,7 +13,7 @@ Cette solution transforme des pdfs techniques complexes en **supports de cours c
 ## Sommaire
 
 - [Vue d'ensemble du pipeline](#vue-ensemble)
-- [Les 13 étapes](#etapes)
+- [Les 15 étapes](#etapes)
   - [1. `/cours-condense`](#etape-1)
   - [2. `/rag-extraction`](#etape-2)
   - [3. `/rag-nottext`](#etape-3)
@@ -24,9 +24,11 @@ Cette solution transforme des pdfs techniques complexes en **supports de cours c
   - [8. `/rag-integrity`](#etape-8)
   - [9. `/expressions-article`](#etape-9)
   - [10. `/create-content`](#etape-10)
-  - [11. `/publish-content`](#etape-11)
-  - [12. `/maillage`](#etape-12)
-  - [13. `/publish-maillage`](#etape-13)
+  - [11. `/modify-content`](#etape-11)
+  - [12. `/optimize-content`](#etape-12)
+  - [13. `/publish-content`](#etape-13)
+  - [14. `/maillage`](#etape-14)
+  - [15. `/publish-maillage`](#etape-15)
 - [Orchestrateur `/ragpipeline`](#orchestrateur)
 - [Outils d'analyse et d'exploration](#outils)
 - [Organisation des données](#organisation-des-donnees)
@@ -71,16 +73,22 @@ pdf (corpusdedepart/)
 10. /create-content  →  création d'un article web pédagogique (Markdown, frontmatter SEO, images)
       │
       ▼
-11. /publish-content →  publication d'un article en brouillon WordPress (images, texte alternatif, légendes)
+11. /modify-content  →  modification des blocs de code d'un article (commentaires et noms en français, langage indiqué)
       │
       ▼
-12. /maillage        →  propositions de liens internes entre articles
+12. /optimize-content →  optimisation de la lecture d'un article (titres, paragraphes, enchaînement des sections)
       │
       ▼
-13. /publish-maillage →  publication des liens internes dans les articles déjà en ligne
+13. /publish-content →  publication d'un article en brouillon WordPress (images, texte alternatif, légendes)
+      │
+      ▼
+14. /maillage        →  propositions de liens internes entre articles
+      │
+      ▼
+15. /publish-maillage →  publication des liens internes dans les articles déjà en ligne
 ```
 
-Les étapes 1 à 7 forment l'**ingestion** d'un pdf dans la base RAG. Les étapes 8 à 13 exploitent ensuite ce corpus : audit, rédaction d'articles, publication et maillage.
+Les étapes 1 à 7 forment l'**ingestion** d'un pdf dans la base RAG. Les étapes 8 à 15 exploitent ensuite ce corpus : audit, rédaction d'articles, modification du code, optimisation de la lecture, publication et maillage.
 
 Chaque étape est une commande indépendante (un skill Claude Code), invocable seule. Les étapes 1 à 7 peuvent être enchaînées automatiquement par l'orchestrateur `/ragpipeline`.
 
@@ -198,7 +206,35 @@ Sortie : `rag_data/content/work/<slug>/` (`article.md`, `dossier.md`, `dossier.j
 
 <a id="etape-11"></a>
 
-### 11. `/publish-content` - Publication sur WordPress · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/publish-content "Lien vers la commande publish-content")
+### 11. `/modify-content` - Modification des blocs de code · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/modify-content "Lien vers la commande modify-content")
+
+`/modify-content <slug>` (ou `<numéro>`, ou `--all`)
+
+Cette commande retravaille les blocs de code d'un article produit par `/create-content` (publié ou non). Elle sauvegarde d'abord l'article, puis lit ses illustrations pour protéger les expressions qui y sont visibles : elles ne sont jamais traduites ni renommées.
+
+- **Blocs de code** : chaque bloc est classé (python, fragment, REPL, Cypher, bash, JSON, YAML, prompt, sortie, texte, autre langage) puis traité selon son type : commentaires traduits, noms définis dans le code renommés en français, prompts entièrement traduits, langage indiqué sur les blocs qui n'en ont pas.
+- **Texte autour** : il n'est retouché que lorsqu'il décrit une modification du code (légendes d'illustration comprises), sans jamais mentionner que le code a été modifié.
+- **Contrôles** : l'article candidat est validé bloc par bloc, puis comparé à la sauvegarde. Il n'est écrit que si la comparaison est OK et si son contenu a changé.
+
+Un article modifié repasse en « non publié ».
+
+<a id="etape-12"></a>
+
+### 12. `/optimize-content` - Optimisation de la lecture · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/optimize-content "Lien vers la commande optimize-content")
+
+`/optimize-content <slug>` (ou `<numéro>`, ou `--all`)
+
+Cette commande améliore la lecture d'un article modifié par `/modify-content` (publié ou non). Elle relit chaque titre, chaque paragraphe et chaque section comme le ferait un internaute (H1, premier paragraphe, bloc essentiel, sommaire, H2) et relève les problèmes d'impression humaine.
+
+- **Réécriture** : seules les unités qui ont des problèmes (introduction, puis chaque section H2) sont réécrites, pour que les arguments d'une section s'enchaînent naturellement.
+- **Présentation** : les paragraphes ciblés sont mis en forme (gras, petits titres, listes à puces, découpages), en vérifiant que les mots n'ont pas changé.
+- **Protection** : l'article est sauvegardé dans `sauvegarde_avant_optimisation/` avant toute modification. Les blocs de code et les images ne sont jamais modifiés.
+
+Un article optimisé repasse en « non publié ».
+
+<a id="etape-13"></a>
+
+### 13. `/publish-content` - Publication sur WordPress · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/publish-content "Lien vers la commande publish-content")
 
 `/publish-content <slug>` (le slug est le nom du dossier sous `rag_data/content/work/`)
 
@@ -213,17 +249,17 @@ Cette commande envoie sur un site WordPress, via l'API REST, un article produit 
 
 ![](/images/exemple_contenu_web_avec_create_content.png) 
 
-<a id="etape-12"></a>
+<a id="etape-14"></a>
 
-### 12. `/maillage` - Propositions de maillage interne · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/maillage "Lien vers la commande maillage")
+### 14. `/maillage` - Propositions de maillage interne · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/maillage "Lien vers la commande maillage")
 
 `/maillage <slug>` (ou `<numéro>`, ou `--all`)
 
 Cette commande construit une base vectorielle et un graphe Kuzu **à part** ( totalement indépendant de celles des cours condensés) sur les articles web crées. Pour chaque article crée, repère les expressions de son texte qui peuvent servir d'ancres vers les autres articles, puis fait relire chaque paire d'articles liée. Un rapport par article est écrit dans `rag_data/maillage/work/<slug>/`. Ne modifie aucun article et ne touche pas à WordPress. Tout se passe en local avec les articles crées en local avec la commande ` /create-content `
 
-<a id="etape-13"></a>
+<a id="etape-15"></a>
 
-### 13. `/publish-maillage` - Insertion des liens sur WordPress · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/publish-maillage "Lien vers la commande publish-maillage")
+### 15. `/publish-maillage` - Insertion des liens sur WordPress · [🔗](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills/publish-maillage "Lien vers la commande publish-maillage")
 
 `/publish-maillage <slug>` (ou `<numéro>`, ou `--all`)
 
