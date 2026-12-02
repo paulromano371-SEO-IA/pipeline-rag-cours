@@ -17,7 +17,8 @@ __pycache__/
 .claude/scheduled_tasks.lock
 
 # Commande exclue de git (à la demande)
-.claude/skills/modify-content/
+.claude/skills/modify-content/SKILL.md
+.claude/skills/modify-content/scripts/
 .claude/skills/cours-condense/SKILL.md
 .claude/skills/cours-condense/scripts/
 
