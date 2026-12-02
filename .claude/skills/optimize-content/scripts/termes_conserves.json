@@ -1,0 +1,2262 @@
+[
+ {
+  "terme": "embedding",
+  "type": "anglicisme",
+  "definition": "représentation numérique d'un texte, utilisée par la recherche vectorielle"
+ },
+ {
+  "terme": "chunk",
+  "type": "anglicisme",
+  "definition": "fragment de texte découpé pour être indexé"
+ },
+ {
+  "terme": "chunking",
+  "type": "anglicisme",
+  "definition": "découpage d'un document en fragments (chunks)"
+ },
+ {
+  "terme": "retriever",
+  "type": "anglicisme",
+  "definition": "composant qui retrouve les fragments pertinents pour une question"
+ },
+ {
+  "terme": "RAG",
+  "type": "acronyme",
+  "definition": "Génération augmentée par récupération : technique où le modèle s'appuie sur des documents retrouvés dans une base avant de répondre."
+ },
+ {
+  "terme": "MRR",
+  "type": "acronyme",
+  "definition": "Mean Reciprocal Rank, une mesure qui indique à quelle position moyenne se trouve le premier résultat pertinent."
+ },
+ {
+  "terme": "token",
+  "type": "anglicisme",
+  "definition": "Unité de texte, souvent un mot ou une partie de mot, que le modèle lit et compte pour mesurer la taille d'un contexte."
+ },
+ {
+  "terme": "prompt",
+  "type": "anglicisme",
+  "definition": "Texte d'instructions ou de question envoyé à un modèle d'IA pour obtenir une réponse."
+ },
+ {
+  "terme": "overlap",
+  "type": "anglicisme",
+  "definition": "Partie de texte répétée entre deux fragments consécutifs, pour ne pas couper une information en deux."
+ },
+ {
+  "terme": "step-back prompting",
+  "type": "anglicisme",
+  "definition": "Technique qui reformule une question trop précise en question plus générale, pour mieux retrouver les documents pertinents."
+ },
+ {
+  "terme": "GraphRAG",
+  "type": "acronyme",
+  "definition": "Variante du RAG qui s'appuie sur un graphe de connaissances construit à partir des documents, pour relier les informations entre elles."
+ },
+ {
+  "terme": "parent document retriever",
+  "type": "anglicisme",
+  "definition": "Technique qui cherche la correspondance sur de petits fragments enfants, puis renvoie le grand fragment parent qui les contient."
+ },
+ {
+  "terme": "BM25",
+  "type": "acronyme",
+  "definition": "Méthode de recherche qui classe les documents selon la présence des mots de la question, en accordant plus de poids aux mots rares."
+ },
+ {
+  "terme": "Markdown",
+  "type": "anglicisme",
+  "definition": "Format de texte léger qui utilise des symboles simples (comme # pour un titre) pour structurer un document."
+ },
+ {
+  "terme": "HTML",
+  "type": "acronyme",
+  "definition": "Langage de balisage des pages web, qui décrit la structure d'une page (titres, paragraphes, liens)."
+ },
+ {
+  "terme": "LLM",
+  "type": "acronyme",
+  "definition": "Large Language Model, un modèle de langage entraîné sur de très grandes quantités de texte pour générer ou comprendre du langage."
+ },
+ {
+  "terme": "few-shot",
+  "type": "anglicisme",
+  "definition": "Technique qui consiste à donner au modèle quelques exemples dans le prompt avant de lui poser la question réelle."
+ },
+ {
+  "terme": "zero-shot",
+  "type": "anglicisme",
+  "definition": "Façon de poser une question au modèle sans aucun exemple dans le prompt, en comptant uniquement sur ses connaissances générales."
+ },
+ {
+  "terme": "GQL",
+  "type": "acronyme",
+  "definition": "Graph Query Language, un langage standard de requête pour les bases de graphe, en cours de définition."
+ },
+ {
+  "terme": "chatbot",
+  "type": "anglicisme",
+  "definition": "Agent conversationnel automatisé qui répond à des questions en langage naturel, souvent via une fenêtre de discussion."
+ },
+ {
+  "terme": "F1",
+  "type": "acronyme",
+  "definition": "Score qui combine la précision et le rappel en une seule valeur, pour mesurer la qualité d'un résultat."
+ },
+ {
+  "terme": "benchmark",
+  "type": "anglicisme",
+  "definition": "Test standardisé qui compare plusieurs modèles sur les mêmes tâches et les mêmes données."
+ },
+ {
+  "terme": "open source",
+  "type": "anglicisme",
+  "definition": "Se dit d'un logiciel ou d'un modèle dont le code ou les poids sont librement accessibles et utilisables."
+ },
+ {
+  "terme": "MTEB",
+  "type": "acronyme",
+  "definition": "Massive Text Embedding Benchmark, un classement public qui compare les modèles d'embedding sur plusieurs tâches."
+ },
+ {
+  "terme": "MIRACL",
+  "type": "acronyme",
+  "definition": "Benchmark qui mesure la qualité de la recherche d'information dans plusieurs langues."
+ },
+ {
+  "terme": "FAISS",
+  "type": "acronyme",
+  "definition": "Bibliothèque qui permet de rechercher rapidement les vecteurs les plus proches dans un grand index."
+ },
+ {
+  "terme": "GPU",
+  "type": "acronyme",
+  "definition": "Processeur graphique, très utilisé pour accélérer les calculs des modèles d'IA."
+ },
+ {
+  "terme": "FP8",
+  "type": "acronyme",
+  "definition": "Format de nombre codé sur 8 bits, qui réduit la mémoire et les calculs d'un modèle."
+ },
+ {
+  "terme": "ROC",
+  "type": "acronyme",
+  "definition": "Courbe qui montre comment un classifieur équilibre les vrais positifs et les faux positifs selon le seuil choisi."
+ },
+ {
+  "terme": "C-index",
+  "type": "acronyme",
+  "definition": "Mesure qui évalue la capacité d'un modèle de survie à classer correctement les individus selon l'ordre de leurs événements, en tenant compte de la censure."
+ },
+ {
+  "terme": "lasso",
+  "type": "acronyme",
+  "definition": "Méthode de régression qui ajoute une pénalité sur les coefficients pour en annuler certains et sélectionner les prédicteurs les plus utiles."
+ },
+ {
+  "terme": "log-rank",
+  "type": "anglicisme",
+  "definition": "Test statistique qui compare les courbes de survie de plusieurs groupes pour savoir si leurs différences sont significatives."
+ },
+ {
+  "terme": "spline",
+  "type": "anglicisme",
+  "definition": "Courbe lisse construite en reliant des morceaux de polynômes, dont les raccords sont réguliers."
+ },
+ {
+  "terme": "span",
+  "type": "anglicisme",
+  "definition": "Paramètre de la régression locale qui fixe la largeur du voisinage, c'est-à-dire la part des points utilisés pour chaque ajustement."
+ },
+ {
+  "terme": "RLHF",
+  "type": "acronyme",
+  "definition": "Apprentissage par renforcement à partir du retour humain, méthode qui apprend à un modèle de langage à mieux répondre grâce aux préférences exprimées par des humains."
+ },
+ {
+  "terme": "PPO",
+  "type": "acronyme",
+  "definition": "Algorithme d'apprentissage par renforcement qui met à jour un modèle par petites étapes contrôlées, pour éviter qu'il change trop brutalement."
+ },
+ {
+  "terme": "lidar",
+  "type": "acronyme",
+  "definition": "Capteur qui mesure les distances à l'aide de faisceaux laser, souvent utilisé par les véhicules autonomes pour percevoir leur environnement."
+ },
+ {
+  "terme": "pipeline",
+  "type": "anglicisme",
+  "definition": "Enchaînement d'étapes de traitement, comme une réduction suivie d'une régression, exécutées dans un ordre fixe."
+ },
+ {
+  "terme": "prefill",
+  "type": "anglicisme",
+  "definition": "Première phase où le modèle lit toute la requête d'entrée d'un coup avant de produire le premier token."
+ },
+ {
+  "terme": "KV",
+  "type": "acronyme",
+  "definition": "Clés et valeurs mémorisées pour chaque token déjà lu, stockées dans le cache KV pour éviter de tout recalculer."
+ },
+ {
+  "terme": "MCO",
+  "type": "acronyme",
+  "definition": "Moindres carrés ordinaires, méthode qui estime les coefficients d'une régression en minimisant la somme des écarts au carré."
+ },
+ {
+  "terme": "TSS",
+  "type": "acronyme",
+  "definition": "Somme totale des carrés, qui mesure la dispersion de la variable réponse autour de sa moyenne."
+ },
+ {
+  "terme": "RSS",
+  "type": "acronyme",
+  "definition": "Somme des carrés des résidus, qui mesure l'écart restant entre les valeurs observées et celles prédites par le modèle."
+ },
+ {
+  "terme": "MoE",
+  "type": "acronyme",
+  "definition": "Mixture of Experts, architecture où plusieurs réseaux spécialisés se partagent les calculs, et où un routeur n'en active que quelques-uns pour chaque token."
+ },
+ {
+  "terme": "Transformer",
+  "type": "anglicisme",
+  "definition": "Architecture de réseau de neurones fondée sur l'attention, qui traite un texte en enchaînant des blocs identiques."
+ },
+ {
+  "terme": "feed-forward",
+  "type": "anglicisme",
+  "definition": "Réseau à propagation avant, où l'information circule d'une couche à la suivante sans boucle de retour."
+ },
+ {
+  "terme": "ReLU",
+  "type": "acronyme",
+  "definition": "Fonction d'activation qui met à zéro les valeurs négatives et laisse passer les valeurs positives sans les modifier."
+ },
+ {
+  "terme": "MLP",
+  "type": "acronyme",
+  "definition": "Multi-Layer Perceptron, réseau de neurones composé de plusieurs couches entièrement connectées, qui transforme chaque vecteur indépendamment."
+ },
+ {
+  "terme": "cluster",
+  "type": "anglicisme",
+  "definition": "Groupe de données ou d'observations regroupées par un algorithme parce qu'elles se ressemblent."
+ },
+ {
+  "terme": "scree plot",
+  "type": "anglicisme",
+  "definition": "Graphique des valeurs propres classées par ordre décroissant, appelé éboulis en français."
+ },
+ {
+  "terme": "decode",
+  "type": "anglicisme",
+  "definition": "Phase de l'inférence où le modèle produit la réponse token par token."
+ },
+ {
+  "terme": "logits",
+  "type": "anglicisme",
+  "definition": "Scores bruts que le modèle attribue à chaque token possible, avant leur conversion en probabilités."
+ },
+ {
+  "terme": "roofline",
+  "type": "anglicisme",
+  "definition": "Graphique qui montre si un calcul est limité par la puissance de calcul du processeur ou par la vitesse de la mémoire."
+ },
+ {
+  "terme": "FP16",
+  "type": "acronyme",
+  "definition": "Format de nombre codé sur 16 bits, qui réduit la mémoire et les calculs par rapport au format 32 bits."
+ },
+ {
+  "terme": "softmax",
+  "type": "anglicisme",
+  "definition": "Fonction qui transforme une liste de scores en poids compris entre 0 et 1 dont la somme vaut 1."
+ },
+ {
+  "terme": "VRAM",
+  "type": "acronyme",
+  "definition": "Mémoire vive de la carte graphique, la plus grande mémoire d'un GPU, où sont stockés les poids du modèle et les caches."
+ },
+ {
+  "terme": "SRAM",
+  "type": "acronyme",
+  "definition": "Mémoire très rapide mais de petite taille, intégrée directement dans la puce du GPU."
+ },
+ {
+  "terme": "HBM",
+  "type": "acronyme",
+  "definition": "Mémoire à haute bande passante, empilée près du GPU, qui constitue la VRAM des cartes d'IA récentes."
+ },
+ {
+  "terme": "CUDA",
+  "type": "acronyme",
+  "definition": "Plateforme de calcul de NVIDIA qui permet de programmer les processeurs graphiques pour des calculs généraux."
+ },
+ {
+  "terme": "SM",
+  "type": "acronyme",
+  "definition": "Streaming Multiprocessor, unité de calcul d'un GPU qui regroupe plusieurs cœurs et une petite mémoire rapide."
+ },
+ {
+  "terme": "CUTLASS",
+  "type": "acronyme",
+  "definition": "Bibliothèque de NVIDIA fournissant des gabarits pour écrire des noyaux de calcul performants sur GPU."
+ },
+ {
+  "terme": "Cypher",
+  "type": "anglicisme",
+  "definition": "Langage de requête de la base Neo4j, qui décrit les motifs de nœuds et de relations à rechercher ou à créer."
+ },
+ {
+  "terme": "top-k",
+  "type": "anglicisme",
+  "definition": "Paramètre de génération qui limite le choix du prochain token aux k options les plus probables."
+ },
+ {
+  "terme": "top-p",
+  "type": "anglicisme",
+  "definition": "Paramètre de génération qui limite le choix du prochain token aux options dont la probabilité cumulée atteint un seuil p."
+ },
+ {
+  "terme": "UMAP",
+  "type": "acronyme",
+  "definition": "Méthode de réduction de dimension qui conserve la structure locale des données, souvent utilisée pour les visualiser en deux dimensions."
+ },
+ {
+  "terme": "t-SNE",
+  "type": "acronyme",
+  "definition": "Méthode de réduction de dimension qui place en deux dimensions les points proches dans l'espace d'origine, surtout utilisée pour visualiser des regroupements."
+ },
+ {
+  "terme": "PC",
+  "type": "acronyme",
+  "definition": "Abréviation de « principal component », utilisée pour nommer les composantes principales (PC1, PC2, etc.)."
+ },
+ {
+  "terme": "TPS",
+  "type": "acronyme",
+  "definition": "Tokens per second, nombre de tokens produits par seconde, qui désigne soit la vitesse perçue par un utilisateur, soit le débit total d'un service."
+ },
+ {
+  "terme": "ITL",
+  "type": "acronyme",
+  "definition": "Inter-token latency, temps qui sépare deux tokens successifs pendant la génération de la réponse."
+ },
+ {
+  "terme": "FLOPS",
+  "type": "acronyme",
+  "definition": "Floating point operations per second, nombre d'opérations sur des nombres à virgule effectuées chaque seconde, qui mesure la puissance de calcul d'un processeur."
+ },
+ {
+  "terme": "JSON",
+  "type": "acronyme",
+  "definition": "JavaScript Object Notation, format de texte structuré en paires clé-valeur, très utilisé pour échanger des données entre programmes."
+ },
+ {
+  "terme": "capacity factor",
+  "type": "anglicisme",
+  "definition": "Limite qui borne le nombre de tokens qu'un expert peut traiter, pour éviter qu'un seul expert absorbe tout le flux."
+ },
+ {
+  "terme": "token dropping",
+  "type": "anglicisme",
+  "definition": "Fait d'écarter les tokens qui dépassent la capacité d'un expert, pour que le calcul reste dans la limite fixée."
+ },
+ {
+  "terme": "EP",
+  "type": "acronyme",
+  "definition": "Expert parallelism, répartition des experts d'un MoE entre plusieurs GPU ; dans EP8, le chiffre indique le nombre de GPU."
+ },
+ {
+  "terme": "SVD",
+  "type": "acronyme",
+  "definition": "Singular Value Decomposition, ou décomposition en valeurs singulières : factorisation d'une matrice en trois facteurs, dont deux matrices orthogonales et une matrice diagonale, valable pour n'importe quelle matrice."
+ },
+ {
+  "terme": "data science",
+  "type": "anglicisme",
+  "definition": "Discipline qui combine statistiques, programmation et analyse de données pour en extraire des connaissances et des prédictions."
+ },
+ {
+  "terme": "XOR",
+  "type": "acronyme",
+  "definition": "Ou exclusif, opération logique qui vaut 1 seulement lorsque exactement une des deux entrées vaut 1, et qu'un seul perceptron ne peut pas reproduire."
+ },
+ {
+  "terme": "SVM",
+  "type": "acronyme",
+  "definition": "Support Vector Machine, méthode de classification qui sépare les classes par une frontière placée à marge maximale."
+ },
+ {
+  "terme": "LDA",
+  "type": "acronyme",
+  "definition": "Analyse discriminante linéaire, méthode de classification qui décrit chaque classe par une loi normale à dispersion commune, puis applique le théorème de Bayes."
+ },
+ {
+  "terme": "QDA",
+  "type": "acronyme",
+  "definition": "Analyse discriminante quadratique, variante de la LDA où chaque classe a sa propre dispersion, ce qui donne une frontière courbe."
+ },
+ {
+  "terme": "naïve Bayes",
+  "type": "anglicisme",
+  "definition": "Classifieur bayésien qui suppose que les variables sont indépendantes entre elles à l'intérieur de chaque classe."
+ },
+ {
+  "terme": "KNN",
+  "type": "acronyme",
+  "definition": "Abréviation de K-Nearest Neighbors, le nom anglais de la méthode des K plus proches voisins."
+ },
+ {
+  "terme": "ridge",
+  "type": "anglicisme",
+  "definition": "Méthode de régression qui pénalise la somme des carrés des coefficients, sans les annuler complètement."
+ },
+ {
+  "terme": "sparse",
+  "type": "anglicisme",
+  "definition": "Se dit d'un modèle dont la plupart des coefficients valent exactement zéro, donc qui n'utilise qu'un petit nombre de variables."
+ },
+ {
+  "terme": "dropout",
+  "type": "anglicisme",
+  "definition": "Technique d'entraînement qui désactive au hasard une partie des neurones cachés à chaque étape, pour limiter le surapprentissage d'un réseau."
+ },
+ {
+  "terme": "L2",
+  "type": "acronyme",
+  "definition": "Pénalité qui ajoute au critère d'entraînement la somme des carrés des coefficients, pour les empêcher de devenir trop grands."
+ },
+ {
+  "terme": "feature map",
+  "type": "anglicisme",
+  "definition": "Fonction qui transforme les données d'origine en de nouvelles coordonnées, pour les rendre plus faciles à séparer par une droite ou un plan."
+ },
+ {
+  "terme": "machine learning",
+  "type": "anglicisme",
+  "definition": "Ensemble de méthodes par lesquelles un programme apprend à partir de données, plutôt que de suivre des règles écrites à la main."
+ },
+ {
+  "terme": "EAGLE",
+  "type": "acronyme",
+  "definition": "Méthode de décodage spéculatif qui prédit les tokens de brouillon à partir des représentations internes du modèle lui-même, sans second modèle séparé."
+ },
+ {
+  "terme": "n-grammes",
+  "type": "anglicisme",
+  "definition": "Suite de n éléments consécutifs (mots ou tokens) extraite d'un texte, utilisée pour deviner ce qui vient ensuite."
+ },
+ {
+  "terme": "load balancing",
+  "type": "anglicisme",
+  "definition": "Ensemble des moyens qui répartissent la charge de travail entre plusieurs ressources, ici entre les experts d'un MoE pour qu'aucun ne reste inactif."
+ },
+ {
+  "terme": "underflow",
+  "type": "anglicisme",
+  "definition": "Situation où un nombre devient si petit que l'ordinateur ne parvient plus à le représenter et l'arrondit à zéro."
+ },
+ {
+  "terme": "top-1",
+  "type": "anglicisme",
+  "definition": "Cas particulier du routage top-k où le routeur ne garde qu'un seul expert par token, le calcul le plus léger mais sans second avis."
+ },
+ {
+  "terme": "gating network",
+  "type": "anglicisme",
+  "definition": "Réseau de décision placé dans une couche MoE, qui calcule un score par expert pour chaque token ; c'est le routeur."
+ },
+ {
+  "terme": "MSE",
+  "type": "acronyme",
+  "definition": "Erreur quadratique moyenne : moyenne des carrés des écarts entre les valeurs observées et les valeurs prédites, qui mesure la qualité d'un modèle de régression."
+ },
+ {
+  "terme": "finetuning",
+  "type": "anglicisme",
+  "definition": "Entraînement complémentaire d'un modèle déjà pré-entraîné sur des données plus ciblées, pour ajuster son style, son ton ou son vocabulaire."
+ },
+ {
+  "terme": "StandardScaler",
+  "type": "anglicisme",
+  "definition": "Outil de scikit-learn qui ramène chaque variable à une moyenne de 0 et un écart-type de 1, pour qu'elles soient comparables."
+ },
+ {
+  "terme": "RobustScaler",
+  "type": "anglicisme",
+  "definition": "Outil de scikit-learn qui met les variables à l'échelle à partir de la médiane et de l'écart interquartile, pour être moins sensible aux valeurs extrêmes."
+ },
+ {
+  "terme": "matrice de design",
+  "type": "anglicisme",
+  "definition": "Tableau qui range, pour chaque observation, les valeurs de chaque terme du modèle (colonne de 1, x, x², etc.), et sert au calcul de la régression."
+ },
+ {
+  "terme": "dense",
+  "type": "anglicisme",
+  "definition": "Se dit d'un modèle où chaque token sollicite l'ensemble des paramètres, par opposition à un modèle MoE qui n'en active qu'une partie."
+ },
+ {
+  "terme": "FFN",
+  "type": "acronyme",
+  "definition": "Feed-Forward Network, bloc d'un Transformer qui applique deux transformations linéaires séparées par une activation à chaque token, indépendamment des autres."
+ },
+ {
+  "terme": "DQN",
+  "type": "acronyme",
+  "definition": "Deep Q-Network, méthode qui utilise un réseau de neurones pour estimer la valeur de chaque action possible dans un état donné."
+ },
+ {
+  "terme": "A3C",
+  "type": "acronyme",
+  "definition": "Asynchronous Advantage Actor-Critic, méthode qui fait apprendre plusieurs copies de l'agent en parallèle pour aller plus vite."
+ },
+ {
+  "terme": "NumPy",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python de calcul sur des tableaux de nombres, utilisée ici pour créer et manipuler des matrices."
+ },
+ {
+  "terme": "momentum",
+  "type": "anglicisme",
+  "definition": "Technique d'optimisation qui ajoute à chaque pas une part de la direction précédente, comme un élan, pour franchir les bosses et sortir des creux locaux."
+ },
+ {
+  "terme": "GPT",
+  "type": "acronyme",
+  "definition": "Generative Pre-trained Transformer, famille de modèles de langage développée par OpenAI, dont GPT-4 est un exemple cité dans l'article."
+ },
+ {
+  "terme": "VLM",
+  "type": "acronyme",
+  "definition": "Modèle vision-langage, qui lit une image accompagnée d'une question écrite et répond par du texte."
+ },
+ {
+  "terme": "ViT",
+  "type": "acronyme",
+  "definition": "Vision Transformer, architecture qui découpe une image en petits morceaux et les traite comme une suite de jetons."
+ },
+ {
+  "terme": "DETR",
+  "type": "acronyme",
+  "definition": "Détecteur d'objets fondé sur un Transformer, qui repère et localise les objets présents dans une image."
+ },
+ {
+  "terme": "ViLT",
+  "type": "acronyme",
+  "definition": "Modèle vision-et-langage qui traite l'image et le texte ensemble pour répondre à une question sur une image."
+ },
+ {
+  "terme": "OCR",
+  "type": "acronyme",
+  "definition": "Reconnaissance optique de caractères, technique qui lit le texte présent dans une image."
+ },
+ {
+  "terme": "BLIP-2",
+  "type": "acronyme",
+  "definition": "Modèle qui relie un encodeur d'image et un LLM, déjà entraînés et gelés, grâce à un petit module entraînable."
+ },
+ {
+  "terme": "soft prompt",
+  "type": "anglicisme",
+  "definition": "Suite de valeurs apprises, placée devant la question pour guider le modèle sans être écrite en mots."
+ },
+ {
+  "terme": "FLARE",
+  "type": "acronyme",
+  "definition": "Méthode de récupération adaptative qui surveille la confiance du modèle pendant la génération pour décider quand chercher et anticiper ce dont la suite aura besoin."
+ },
+ {
+  "terme": "IterRetGen",
+  "type": "acronyme",
+  "definition": "Variante du RAG où un agent évalue un premier jet de réponse et déclenche une nouvelle recherche si ce jet est jugé insuffisant."
+ },
+ {
+  "terme": "CRAG",
+  "type": "acronyme",
+  "definition": "Variante du RAG qui vérifie la fiabilité des documents retrouvés et corrige la recherche lorsqu'ils semblent peu pertinents."
+ },
+ {
+  "terme": "Self-RAG",
+  "type": "acronyme",
+  "definition": "Variante du RAG où le modèle décide lui-même quand chercher et juge la qualité de ses propres réponses."
+ },
+ {
+  "terme": "RAPTOR",
+  "type": "acronyme",
+  "definition": "Méthode qui organise les fragments de texte en arbre de résumés, pour raisonner à plusieurs niveaux de détail."
+ },
+ {
+  "terme": "ReAct",
+  "type": "acronyme",
+  "definition": "Méthode où le modèle alterne pensée, action et observation, en tenant compte des retours des outils qu'il appelle."
+ },
+ {
+  "terme": "CoT-SC",
+  "type": "acronyme",
+  "definition": "Variante de la chaîne de pensée qui génère plusieurs raisonnements et retient la réponse la plus souvent obtenue."
+ },
+ {
+  "terme": "Tree of Thoughts",
+  "type": "anglicisme",
+  "definition": "Méthode de planification qui explore plusieurs pistes de raisonnement ramifiées, organisées en arbre."
+ },
+ {
+  "terme": "self-ask with search",
+  "type": "anglicisme",
+  "definition": "Motif où le modèle se pose des sous-questions et lance une recherche pour chacune avant de formuler la réponse finale."
+ },
+ {
+  "terme": "deep research",
+  "type": "anglicisme",
+  "definition": "Agent qui mène une investigation ouverte en planifiant ses recherches, en interrogeant plusieurs sources et en synthétisant les résultats."
+ },
+ {
+  "terme": "persona",
+  "type": "anglicisme",
+  "definition": "Rôle ou personnalité attribué à l'agent dans son prompt pour orienter son comportement et son style."
+ },
+ {
+  "terme": "API",
+  "type": "acronyme",
+  "definition": "Interface de programmation, qui permet à un programme d'interroger un service externe, par exemple une source de données ou un outil de recherche."
+ },
+ {
+  "terme": "Tensor Cores",
+  "type": "anglicisme",
+  "definition": "Unités de calcul spécialisées d'un GPU qui accélèrent les multiplications de matrices utilisées par les modèles d'IA."
+ },
+ {
+  "terme": "T5",
+  "type": "acronyme",
+  "definition": "Modèle de Google qui traite chaque tâche comme une transformation de texte en texte, ici utilisé comme évaluateur léger dans CRAG."
+ },
+ {
+  "terme": "embedder",
+  "type": "anglicisme",
+  "definition": "Composant ou modèle qui transforme un texte en embedding, c'est-à-dire en représentation numérique."
+ },
+ {
+  "terme": "MDE",
+  "type": "acronyme",
+  "definition": "Minimum Detectable Effect, le plus petit effet qu'un test peut détecter avec une puissance donnée, fixé avant l'expérience pour calculer la taille d'échantillon."
+ },
+ {
+  "terme": "FP",
+  "type": "acronyme",
+  "definition": "False Positive, faux positif : cas où le test déclare un effet alors que H0 est vraie."
+ },
+ {
+  "terme": "test A/A",
+  "type": "anglicisme",
+  "definition": "Test où les deux groupes reçoivent la même version, sans différence réelle, pour vérifier que la méthode ne fabrique pas de faux effets."
+ },
+ {
+  "terme": "scoring",
+  "type": "anglicisme",
+  "definition": "Calcul d'une note de risque attribuée à chaque individu à partir de ses caractéristiques, pour aider à décider, par exemple, d'accorder un crédit."
+ },
+ {
+  "terme": "agent",
+  "type": "anglicisme",
+  "definition": "Programme qui enchaîne des actions, appelle des outils et garde un historique pour atteindre un objectif, au-delà d'une simple réponse."
+ },
+ {
+  "terme": "curation",
+  "type": "anglicisme",
+  "definition": "Travail de sélection, de nettoyage et de mise en forme des données avant de les utiliser pour entraîner un modèle."
+ },
+ {
+  "terme": "R²",
+  "type": "acronyme",
+  "definition": "Coefficient de détermination, qui indique la part de la variation de la variable à expliquer que le modèle parvient à restituer."
+ },
+ {
+  "terme": "LSTM",
+  "type": "acronyme",
+  "definition": "Long Short-Term Memory, type de réseau récurrent doté de portes qui décident quelles informations garder ou oublier."
+ },
+ {
+  "terme": "GRU",
+  "type": "acronyme",
+  "definition": "Gated Recurrent Unit, variante simplifiée du LSTM qui utilise des portes pour contrôler le passage de l'information."
+ },
+ {
+  "terme": "TTFT",
+  "type": "acronyme",
+  "definition": "Délai entre l'envoi d'une requête et l'apparition du premier token de la réponse, qui mesure l'attente ressentie par l'utilisateur."
+ },
+ {
+  "terme": "TTFB",
+  "type": "acronyme",
+  "definition": "Time to first byte, délai avant la réception du premier octet d'une réponse, utilisé ici comme équivalent du TTFT en synthèse vocale."
+ },
+ {
+  "terme": "P90",
+  "type": "acronyme",
+  "definition": "90e percentile, valeur en dessous de laquelle se situent 90 % des mesures, utilisé pour fixer une cible de latence."
+ },
+ {
+  "terme": "SDK",
+  "type": "acronyme",
+  "definition": "Kit de développement logiciel, ensemble de outils fournis par un fournisseur pour appeler son service depuis un programme."
+ },
+ {
+  "terme": "TLS",
+  "type": "acronyme",
+  "definition": "Protocole de chiffrement qui sécurise les échanges entre un client et un serveur, et dont la négociation initiale ajoute un délai."
+ },
+ {
+  "terme": "HTTP",
+  "type": "acronyme",
+  "definition": "Protocole de communication sur lequel reposent les échanges entre un navigateur ou une application et un serveur web."
+ },
+ {
+  "terme": "WebSocket",
+  "type": "anglicisme",
+  "definition": "Protocole qui maintient une connexion continue entre client et serveur, pour échanger des données en temps réel sans rouvrir de session."
+ },
+ {
+  "terme": "MMLU",
+  "type": "acronyme",
+  "definition": "Massive Multitask Language Understanding, banc d'essai général qui mesure les connaissances d'un modèle sur de nombreux domaines."
+ },
+ {
+  "terme": "HELM",
+  "type": "acronyme",
+  "definition": "Holistic Evaluation of Language Models, classement tiers qui évalue les modèles de langage sur plusieurs critères à la fois."
+ },
+ {
+  "terme": "LoRA",
+  "type": "acronyme",
+  "definition": "Low-Rank Adaptation, méthode d'ajustement léger qui garde les poids du modèle gelés et n'entraîne que deux petites matrices ajoutées."
+ },
+ {
+  "terme": "BERT",
+  "type": "acronyme",
+  "definition": "Modèle de Google pré-entraîné sur du texte, souvent ajusté ensuite pour des tâches de classification."
+ },
+ {
+  "terme": "CPU",
+  "type": "acronyme",
+  "definition": "Processeur central d'un ordinateur, plus lent que le GPU pour les calculs massifs des réseaux de neurones."
+ },
+ {
+  "terme": "SQL",
+  "type": "acronyme",
+  "definition": "Structured Query Language, langage standard pour interroger et modifier les bases de données relationnelles."
+ },
+ {
+  "terme": "XML",
+  "type": "acronyme",
+  "definition": "Extensible Markup Language, format de texte structuré par balises, utilisé pour échanger des données."
+ },
+ {
+  "terme": "max pooling",
+  "type": "anglicisme",
+  "definition": "Opération qui ne garde que la valeur maximale d'une petite zone, pour réduire la taille des données en gardant les traits les plus marquants."
+ },
+ {
+  "terme": "model collapse",
+  "type": "anglicisme",
+  "definition": "Dégradation d'un modèle entraîné sur ses propres données synthétiques, qui finit par perdre la variété de ce qu'il produit."
+ },
+ {
+  "terme": "FlashAttention",
+  "type": "anglicisme",
+  "definition": "Noyau de calcul qui accélère le mécanisme d'attention sur GPU sans en modifier le résultat."
+ },
+ {
+  "terme": "clustering",
+  "type": "anglicisme",
+  "definition": "Méthode qui regroupe automatiquement des données parce qu'elles se ressemblent, sans étiquettes préalables."
+ },
+ {
+  "terme": "DPO",
+  "type": "acronyme",
+  "definition": "Direct Preference Optimization, méthode qui entraîne un modèle à favoriser les réponses préférées à partir de paires classées de la meilleure à la moins bonne."
+ },
+ {
+  "terme": "RLVR",
+  "type": "acronyme",
+  "definition": "Apprentissage par renforcement à récompenses vérifiables, où le modèle est optimisé vers le score d'un évaluateur que l'on sait construire et contrôler."
+ },
+ {
+  "terme": "UCB",
+  "type": "acronyme",
+  "definition": "Upper Confidence Bound, règle de bandit qui choisit à chaque essai l'option dont la valeur estimée, augmentée d'une marge d'incertitude, est la plus élevée."
+ },
+ {
+  "terme": "A2C",
+  "type": "acronyme",
+  "definition": "Advantage Actor-Critic, algorithme d'apprentissage par renforcement sur la politique, plus simple à déboguer mais souvent plus lent que la PPO."
+ },
+ {
+  "terme": "bandit",
+  "type": "anglicisme",
+  "definition": "Problème où il faut choisir entre plusieurs options (appelées bras) pour maximiser les gains, en apprenant de leurs résultats au fil des essais."
+ },
+ {
+  "terme": "test A/B",
+  "type": "anglicisme",
+  "definition": "Comparaison de deux versions d'un service dont le trafic est réparti entre elles, pour mesurer laquelle donne les meilleurs résultats."
+ },
+ {
+  "terme": "proxy",
+  "type": "anglicisme",
+  "definition": "Indicateur mesurable utilisé à la place d'un objectif difficile à mesurer directement, et qui peut s'éloigner du vrai but visé."
+ },
+ {
+  "terme": "PSI",
+  "type": "acronyme",
+  "definition": "Population Stability Index, indice qui mesure à quel point la distribution d'une variable a changé entre deux périodes."
+ },
+ {
+  "terme": "KL",
+  "type": "acronyme",
+  "definition": "Divergence de Kullback-Leibler, mesure de l'écart entre deux distributions de probabilités."
+ },
+ {
+  "terme": "leave-one-out",
+  "type": "anglicisme",
+  "definition": "Variante de la validation croisée où chaque observation sert tour à tour de jeu de test, seule, pendant que le modèle est entraîné sur toutes les autres."
+ },
+ {
+  "terme": "BLUE",
+  "type": "acronyme",
+  "definition": "Best Linear Unbiased Estimator, qui désigne le meilleur estimateur linéaire sans biais, c'est-à-dire celui de variance minimale dans cette classe."
+ },
+ {
+  "terme": "SFU",
+  "type": "acronyme",
+  "definition": "Unité de fonctions spéciales d'un GPU, qui accélère des calculs comme sin, cos ou log."
+ },
+ {
+  "terme": "MIG",
+  "type": "acronyme",
+  "definition": "Multi-Instance GPU, fonction qui découpe un GPU en plusieurs instances isolées, chacune disposant d'une part du calcul."
+ },
+ {
+  "terme": "SXM",
+  "type": "acronyme",
+  "definition": "Format de montage NVIDIA où le GPU est fixé directement sur la carte d'un serveur, plutôt que sur une carte d'extension classique."
+ },
+ {
+  "terme": "XGBoost",
+  "type": "acronyme",
+  "definition": "Bibliothèque d'apprentissage automatique qui combine de nombreux petits arbres de décision entraînés les uns après les autres, très utilisée sur les données tabulaires."
+ },
+ {
+  "terme": "query",
+  "type": "anglicisme",
+  "definition": "Vecteur qui représente la question posée par un token pendant le calcul de l'attention, comparé aux clés des autres tokens."
+ },
+ {
+  "terme": "Mamba",
+  "type": "anglicisme",
+  "definition": "Architecture de réseau de neurones qui traite une séquence en la résumant dans un état mémorisé, présentée ici comme une alternative aux blocs transformeurs."
+ },
+ {
+  "terme": "framework",
+  "type": "anglicisme",
+  "definition": "Ensemble d'outils logiciels qui fournit la structure de base pour construire, entraîner et utiliser un modèle d'IA."
+ },
+ {
+  "terme": "Keras",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui permet de construire et d'entraîner des réseaux de neurones à partir de couches prêtes à l'emploi."
+ },
+ {
+  "terme": "stacking",
+  "type": "anglicisme",
+  "definition": "Technique d'ensemble où un modèle de second niveau apprend à combiner les prédictions de plusieurs modèles de premier niveau."
+ },
+ {
+  "terme": "L1",
+  "type": "acronyme",
+  "definition": "Pénalité qui ajoute au critère d'entraînement la somme des valeurs absolues des coefficients, ce qui peut annuler certains d'entre eux."
+ },
+ {
+  "terme": "QR",
+  "type": "acronyme",
+  "definition": "Décomposition d'une matrice en le produit d'une matrice orthogonale Q et d'une matrice triangulaire R, utilisée pour résoudre les moindres carrés de façon numériquement stable."
+ },
+ {
+  "terme": "ensemble learning",
+  "type": "anglicisme",
+  "definition": "Approche qui combine plusieurs modèles pour obtenir une prédiction plus fiable que celle de chacun pris seul."
+ },
+ {
+  "terme": "bagging",
+  "type": "anglicisme",
+  "definition": "Méthode qui entraîne plusieurs modèles sur des échantillons tirés au hasard, puis combine leurs prédictions."
+ },
+ {
+  "terme": "boosting",
+  "type": "anglicisme",
+  "definition": "Méthode qui entraîne des modèles les uns après les autres, chacun corrigeant les erreurs du précédent."
+ },
+ {
+  "terme": "lookahead decoding",
+  "type": "anglicisme",
+  "definition": "Méthode de décodage spéculatif qui génère elle-même des suites de tokens pendant l'inférence pour proposer des brouillons, sans second modèle."
+ },
+ {
+  "terme": "self-speculative decoding",
+  "type": "anglicisme",
+  "definition": "Variante du décodage spéculatif où le même modèle sert à proposer les tokens de brouillon puis à les valider."
+ },
+ {
+  "terme": "VIF",
+  "type": "acronyme",
+  "definition": "Facteur d'inflation de la variance, qui mesure à quel point la corrélation entre prédicteurs gonfle l'incertitude d'un coefficient."
+ },
+ {
+  "terme": "Q-Q plot",
+  "type": "anglicisme",
+  "definition": "Graphique qui compare les quantiles des résidus à ceux d'une loi normale, pour voir si les points suivent la droite théorique."
+ },
+ {
+  "terme": "community summaries",
+  "type": "anglicisme",
+  "definition": "Expression anglaise désignant les résumés de communautés, c'est-à-dire des textes rédigés sur un groupe d'entités liées dans un graphe."
+ },
+ {
+  "terme": "odds",
+  "type": "anglicisme",
+  "definition": "Rapport entre la probabilité qu'un événement arrive et celle qu'il n'arrive pas, souvent utilisé en statistique à la place de la probabilité seule."
+ },
+ {
+  "terme": "CE",
+  "type": "acronyme",
+  "definition": "Cross-entropy (entropie croisée) : mesure de l'écart entre les probabilités prédites par le modèle et les réponses réellement observées, que l'entraînement cherche à réduire."
+ },
+ {
+  "terme": "GAM",
+  "type": "acronyme",
+  "definition": "Modèle additif généralisé, qui relie chaque prédicteur à la réponse par une fonction lisse tout en gardant une lecture séparée pour chaque prédicteur."
+ },
+ {
+  "terme": "IQR",
+  "type": "acronyme",
+  "definition": "Écart interquartile, étendue entre le premier et le troisième quartile, utilisée pour repérer les valeurs extrêmes."
+ },
+ {
+  "terme": "outlier",
+  "type": "anglicisme",
+  "definition": "Point de données qui s'écarte nettement des autres observations, à repérer avant d'ajuster le modèle."
+ },
+ {
+  "terme": "CLS",
+  "type": "acronyme",
+  "definition": "Jeton spécial placé en tête d'un texte dont la représentation finale résume l'ensemble de la phrase, utilisé pour la classification."
+ },
+ {
+  "terme": "Adam",
+  "type": "acronyme",
+  "definition": "Algorithme d'optimisation (Adaptive Moment Estimation) qui ajuste le pas d'apprentissage de chaque paramètre à partir de moyennes glissantes des gradients."
+ },
+ {
+  "terme": "CLIP",
+  "type": "acronyme",
+  "definition": "Contrastive Language-Image Pre-training, modèle qui place images et légendes dans un même espace pour mesurer leur ressemblance."
+ },
+ {
+  "terme": "Q-Former",
+  "type": "acronyme",
+  "definition": "Petit module entraînable qui relie un encodeur d'image à un LLM figé en lui transmettant les informations utiles de l'image."
+ },
+ {
+  "terme": "U-Net",
+  "type": "anglicisme",
+  "definition": "Architecture de réseau de neurones en forme de U, qui compresse puis reconstruit une image, très utilisée pour la génération d'images."
+ },
+ {
+  "terme": "Stable Diffusion",
+  "type": "anglicisme",
+  "definition": "Modèle de génération d'images à partir d'un texte, qui travaille dans un espace latent compact."
+ },
+ {
+  "terme": "BBH",
+  "type": "acronyme",
+  "definition": "BIG-Bench Hard, ensemble de tâches difficiles de raisonnement servant de test standardisé pour les modèles de langage."
+ },
+ {
+  "terme": "groundedness",
+  "type": "anglicisme",
+  "definition": "Mesure de l'ancrage d'une réponse dans le contexte fourni, c'est-à-dire la part de la réponse qui est réellement appuyée sur les documents récupérés."
+ },
+ {
+  "terme": "prompting",
+  "type": "anglicisme",
+  "definition": "Art de construire les consignes et le texte envoyés à un modèle pour orienter sa réponse."
+ },
+ {
+  "terme": "NoSQL",
+  "type": "acronyme",
+  "definition": "Famille de bases de données qui ne reposent pas sur le modèle relationnel de tables du SQL, souvent utilisées pour stocker des documents ou des données non structurées."
+ },
+ {
+  "terme": "SELF-ROUTE",
+  "type": "acronyme",
+  "definition": "Approche hybride qui laisse le modèle décider s'il peut répondre avec les fragments récupérés ou s'il a besoin du document complet."
+ },
+ {
+  "terme": "float32",
+  "type": "anglicisme",
+  "definition": "Format de nombre à virgule flottante codé sur 32 bits, qui occupe 4 octets et sert de point de départ avant une compression."
+ },
+ {
+  "terme": "int8",
+  "type": "acronyme",
+  "definition": "Format de nombre entier codé sur 8 bits, utilisé pour compresser les vecteurs ou les poids d'un modèle."
+ },
+ {
+  "terme": "BGE",
+  "type": "acronyme",
+  "definition": "Famille de modèles d'embedding open source, citée ici à travers le modèle BGE-small-en-v1.5."
+ },
+ {
+  "terme": "assisted generation",
+  "type": "anglicisme",
+  "definition": "Nom donné par Hugging Face à la méthode où un petit modèle assistant propose des tokens que le modèle principal valide."
+ },
+ {
+  "terme": "backend",
+  "type": "anglicisme",
+  "definition": "Moteur d'exécution qui effectue réellement les calculs d'un outil, par opposition à l'interface que l'utilisateur manipule."
+ },
+ {
+  "terme": "YAML",
+  "type": "acronyme",
+  "definition": "Format de fichier de configuration écrit avec des clés et des valeurs organisées par indentation, facile à lire pour un humain."
+ },
+ {
+  "terme": "Pydantic",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui décrit la forme attendue des données à partir de classes, et vérifie qu'une réponse y correspond."
+ },
+ {
+  "terme": "pandas",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui manipule des tableaux de données, par exemple pour compter ou additionner des valeurs."
+ },
+ {
+  "terme": "DataFrame",
+  "type": "anglicisme",
+  "definition": "Tableau de données à lignes et colonnes nommées, manipulé avec la bibliothèque pandas."
+ },
+ {
+  "terme": "function calling",
+  "type": "anglicisme",
+  "definition": "Mécanisme par lequel le modèle choisit une fonction à appeler et ses arguments, sans l'exécuter lui-même."
+ },
+ {
+  "terme": "JSON schema",
+  "type": "anglicisme",
+  "definition": "Description formelle, au format JSON, de la forme attendue des paramètres d'un outil, que le modèle lit pour s'en servir."
+ },
+ {
+  "terme": "LangGraph",
+  "type": "anglicisme",
+  "definition": "Bibliothèque qui modélise une application d'agent comme un graphe de nœuds et d'arêtes, avec cycles et points de contrôle."
+ },
+ {
+  "terme": "AutoGen",
+  "type": "anglicisme",
+  "definition": "Framework de Microsoft pour construire des systèmes où plusieurs agents conversent entre eux pour accomplir une tâche."
+ },
+ {
+  "terme": "CrewAI",
+  "type": "anglicisme",
+  "definition": "Framework qui organise plusieurs agents en équipe, chacun avec un rôle défini, pour réaliser une tâche commune."
+ },
+ {
+  "terme": "text2cypher",
+  "type": "anglicisme",
+  "definition": "Approche qui traduit une question en langage naturel en requête Cypher exécutable sur une base de graphe."
+ },
+ {
+  "terme": "Reflexion",
+  "type": "anglicisme",
+  "definition": "Méthode où l'agent rédige une réflexion écrite après chaque échec, puis la relit avant de réessayer, sans réentraîner le modèle."
+ },
+ {
+  "terme": "A2A",
+  "type": "acronyme",
+  "definition": "Protocole ouvert qui permet à des agents développés par des équipes différentes de dialoguer entre eux."
+ },
+ {
+  "terme": "Neo4j",
+  "type": "anglicisme",
+  "definition": "Base de données orientée graphe, qui stocke les données sous forme de nœuds et de relations."
+ },
+ {
+  "terme": "FN",
+  "type": "acronyme",
+  "definition": "False Negative, faux négatif : cas où le détecteur ne signale pas une invention réelle, alors qu'il devrait la repérer."
+ },
+ {
+  "terme": "chain-of-thought",
+  "type": "anglicisme",
+  "definition": "Suite d'étapes intermédiaires qu'un modèle écrit avant de donner sa réponse finale, pour mieux raisonner."
+ },
+ {
+  "terme": "TPU",
+  "type": "acronyme",
+  "definition": "Tensor Processing Unit, processeur spécialisé de Google pour les calculs des réseaux de neurones, cité ici pour l'entraînement de BERT."
+ },
+ {
+  "terme": "PyTorch",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python de calcul tensoriel et de réseaux de neurones, utilisée ici pour écrire la perte et la boucle d'entraînement."
+ },
+ {
+  "terme": "Transformers",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Hugging Face qui donne accès aux modèles pré-entraînés et à leurs tokeniseurs."
+ },
+ {
+  "terme": "log-softmax",
+  "type": "anglicisme",
+  "definition": "Version logarithmique du softmax, qui transforme des scores en log-probabilités, utilisée pour calculer la perte de distillation."
+ },
+ {
+  "terme": "warmup",
+  "type": "anglicisme",
+  "definition": "Phase de démarrage où le taux d'apprentissage augmente progressivement depuis une valeur faible, pour stabiliser les premières étapes d'entraînement."
+ },
+ {
+  "terme": "from scratch",
+  "type": "anglicisme",
+  "definition": "Expression qui désigne l'entraînement d'un modèle entièrement à partir de zéro, sans réutiliser de poids déjà appris."
+ },
+ {
+  "terme": "RAGAS",
+  "type": "acronyme",
+  "definition": "Framework qui calcule des métriques d'évaluation de RAG, en s'appuyant sur un LLM pour juger les réponses."
+ },
+ {
+  "terme": "nDCG",
+  "type": "acronyme",
+  "definition": "Mesure de qualité de classement qui valorise les documents pertinents placés en tête de liste, avec des degrés de pertinence gradués."
+ },
+ {
+  "terme": "MAP",
+  "type": "acronyme",
+  "definition": "Précision moyenne : moyenne des précisions calculées à chaque rang où apparaît un document pertinent, puis moyennée sur les requêtes."
+ },
+ {
+  "terme": "ground truth",
+  "type": "anglicisme",
+  "definition": "Vérité de référence, réponse attendue fixée à l'avance et utilisée pour comparer les réponses produites par le système."
+ },
+ {
+  "terme": "LLM as a judge",
+  "type": "anglicisme",
+  "definition": "Approche où un LLM sert à noter la qualité d'une réponse, au lieu d'un humain ou d'une règle fixe."
+ },
+ {
+  "terme": "multi-hop",
+  "type": "anglicisme",
+  "definition": "Question qui exige de relier plusieurs documents ou plusieurs étapes de raisonnement pour trouver la réponse."
+ },
+ {
+  "terme": "ARES",
+  "type": "acronyme",
+  "definition": "Système d'évaluation de RAG qui entraîne un classifieur au lieu d'utiliser des consignes fixes, et fournit des intervalles de confiance."
+ },
+ {
+  "terme": "BEIR",
+  "type": "acronyme",
+  "definition": "Banc d'essai de recherche d'information qui regroupe plusieurs tâches et jeux de données pour comparer des retrievers."
+ },
+ {
+  "terme": "TruLens",
+  "type": "anglicisme",
+  "definition": "Outil open source d'évaluation et de suivi des applications LLM, dont les pipelines RAG."
+ },
+ {
+  "terme": "DeepEval",
+  "type": "anglicisme",
+  "definition": "Bibliothèque d'évaluation de LLM qui propose des métriques prêtes à l'emploi pour les systèmes RAG."
+ },
+ {
+  "terme": "LangChain",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui fournit des briques pour construire des applications LLM, comme les appels au modèle et la récupération de documents."
+ },
+ {
+  "terme": "Ollama",
+  "type": "anglicisme",
+  "definition": "Outil qui télécharge et fait tourner des modèles d'IA en local, accessibles ensuite par une API."
+ },
+ {
+  "terme": "llama.cpp",
+  "type": "anglicisme",
+  "definition": "Programme qui exécute des modèles quantifiés sur un ordinateur personnel, avec un contrôle fin des réglages."
+ },
+ {
+  "terme": "LM Studio",
+  "type": "anglicisme",
+  "definition": "Application de bureau avec interface graphique pour télécharger et lancer des modèles d'IA en local."
+ },
+ {
+  "terme": "vLLM",
+  "type": "anglicisme",
+  "definition": "Moteur de service de modèles de langage optimisé pour répondre à de nombreuses requêtes simultanées sur des serveurs."
+ },
+ {
+  "terme": "MPS",
+  "type": "acronyme",
+  "definition": "Metal Performance Shaders, couche d'Apple qui permet à PyTorch d'utiliser le GPU d'un Mac."
+ },
+ {
+  "terme": "Q4_K_M",
+  "type": "acronyme",
+  "definition": "Niveau de quantification courant qui compresse les poids du modèle sur environ 4 bits par valeur."
+ },
+ {
+  "terme": "statsmodels",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python de statistique qui ajuste des modèles de régression et affiche un résumé détaillé des résultats."
+ },
+ {
+  "terme": "scikit-learn",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python d'apprentissage automatique qui crée, entraîne et utilise des modèles avec une interface commune (fit, predict)."
+ },
+ {
+  "terme": "Seaborn",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui trace des graphiques statistiques, comme un nuage de points accompagné de sa droite de régression."
+ },
+ {
+  "terme": "OLS",
+  "type": "acronyme",
+  "definition": "Ordinary Least Squares, nom anglais de la méthode des moindres carrés ordinaires (MCO), utilisé comme classe dans statsmodels."
+ },
+ {
+  "terme": "MAE",
+  "type": "acronyme",
+  "definition": "Mean Absolute Error, erreur absolue moyenne : moyenne des écarts absolus entre les valeurs observées et les valeurs prédites."
+ },
+ {
+  "terme": "RMSE",
+  "type": "acronyme",
+  "definition": "Root Mean Squared Error, racine de l'erreur quadratique moyenne, qui s'exprime dans la même unité que la variable étudiée."
+ },
+ {
+  "terme": "p-value",
+  "type": "anglicisme",
+  "definition": "Valeur qui indique la probabilité d'obtenir un résultat aussi extrême si l'effet réel était nul ; plus elle est petite, plus le coefficient est jugé significatif."
+ },
+ {
+  "terme": "one-hot",
+  "type": "anglicisme",
+  "definition": "Encodage qui transforme une variable catégorielle en une colonne de 0 et 1 par catégorie possible."
+ },
+ {
+  "terme": "ISLP",
+  "type": "acronyme",
+  "definition": "Paquet Python qui fournit des outils d'apprentissage statistique, dont ModelSpec pour construire la matrice d'un modèle."
+ },
+ {
+  "terme": "notebook",
+  "type": "anglicisme",
+  "definition": "Document interactif qui mêle texte, code et résultats, et qui s'exécute cellule par cellule."
+ },
+ {
+  "terme": "matplotlib",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui trace des graphiques, comme les nuages de points et leurs étiquettes."
+ },
+ {
+  "terme": "ACP",
+  "type": "acronyme",
+  "definition": "Analyse en composantes principales, méthode qui résume plusieurs variables corrélées en quelques axes."
+ },
+ {
+  "terme": "einsum",
+  "type": "anglicisme",
+  "definition": "Notation de NumPy qui décrit chaque axe d'un tenseur par une lettre, pour écrire un produit sans boucle explicite."
+ },
+ {
+  "terme": "workflow",
+  "type": "anglicisme",
+  "definition": "Enchaînement d'étapes automatisées qu'un outil exécute dans un ordre défini, sans intervention humaine à chaque étape."
+ },
+ {
+  "terme": "hallucination",
+  "type": "anglicisme",
+  "definition": "Réponse fausse ou inventée qu'un modèle présente avec assurance, sans appui dans les documents fournis."
+ },
+ {
+  "terme": "Arize Phoenix",
+  "type": "anglicisme",
+  "definition": "Outil open source qui observe les traces des applications LLM pour relier les scores aux requêtes réelles."
+ },
+ {
+  "terme": "faithfulness",
+  "type": "anglicisme",
+  "definition": "Nom anglais de la métrique de fidélité, repris comme nom de classe dans RAGAS pour mesurer l'ancrage d'une réponse dans le contexte."
+ },
+ {
+  "terme": "duck typing",
+  "type": "anglicisme",
+  "definition": "Principe Python selon lequel on juge un objet à ses méthodes plutôt qu'à sa classe : s'il sait faire le travail, il est accepté."
+ },
+ {
+  "terme": "dunder",
+  "type": "anglicisme",
+  "definition": "Surnom des méthodes magiques, dont le nom commence et finit par deux tirets bas, comme __init__ ou __str__."
+ },
+ {
+  "terme": "MRO",
+  "type": "acronyme",
+  "definition": "Method Resolution Order, ordre dans lequel Python cherche une méthode parmi une classe et ses classes parentes."
+ },
+ {
+  "terme": "ABC",
+  "type": "acronyme",
+  "definition": "Abstract Base Class, classe de base abstraite qui impose aux sous-classes d'écrire certaines méthodes."
+ },
+ {
+  "terme": "PCA",
+  "type": "acronyme",
+  "definition": "Principal Component Analysis, nom anglais de l'ACP, utilisé comme nom de classe dans scikit-learn."
+ },
+ {
+  "terme": "FactoMineR",
+  "type": "anglicisme",
+  "definition": "Bibliothèque R d'analyse multivariée qui calcule l'ACP avec la fonction PCA."
+ },
+ {
+  "terme": "Jupyter",
+  "type": "anglicisme",
+  "definition": "Environnement de notebook interactif qui exécute le code cellule par cellule, souvent avec Python."
+ },
+ {
+  "terme": "RMSprop",
+  "type": "anglicisme",
+  "definition": "Algorithme d'optimisation qui adapte le pas de chaque paramètre à partir d'une moyenne glissante des gradients récents."
+ },
+ {
+  "terme": "KerasTuner",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Keras qui automatise la recherche des hyperparamètres d'un modèle."
+ },
+ {
+  "terme": "tuner",
+  "type": "anglicisme",
+  "definition": "Composant de KerasTuner qui lance les essais d'hyperparamètres et retient la meilleure combinaison."
+ },
+ {
+  "terme": "MNIST",
+  "type": "acronyme",
+  "definition": "Jeu de données d'images de chiffres écrits à la main, utilisé comme référence pour tester des modèles de classification."
+ },
+ {
+  "terme": "grounding",
+  "type": "anglicisme",
+  "definition": "Technique qui fait reposer chaque affirmation d'une réponse sur un passage source identifiable que l'on peut pointer."
+ },
+ {
+  "terme": "reranking",
+  "type": "anglicisme",
+  "definition": "Second classement, plus fin, des passages récupérés, appliqué avant de les transmettre au modèle pour ne garder que les plus pertinents."
+ },
+ {
+  "terme": "HyDE",
+  "type": "acronyme",
+  "definition": "Hypothetical Document Embeddings, méthode qui génère une réponse hypothétique puis cherche les documents les plus proches de ce texte."
+ },
+ {
+  "terme": "prompt engineering",
+  "type": "anglicisme",
+  "definition": "Discipline qui consiste à concevoir les consignes envoyées à un modèle d'IA pour obtenir des réponses plus fiables et plus utiles."
+ },
+ {
+  "terme": "RGB",
+  "type": "acronyme",
+  "definition": "Benchmark qui mesure la robustesse d'un système RAG face au bruit, aux informations contradictoires et aux réponses absentes des documents."
+ },
+ {
+  "terme": "RAGChecker",
+  "type": "anglicisme",
+  "definition": "Framework d'évaluation de RAG qui décompose réponses et contextes en affirmations pour localiser précisément les erreurs."
+ },
+ {
+  "terme": "string matching",
+  "type": "anglicisme",
+  "definition": "Technique de comparaison de chaînes de caractères qui repère les noms identiques ou presque identiques, pour regrouper les variantes d'une même entité."
+ },
+ {
+  "terme": "Structured Outputs",
+  "type": "anglicisme",
+  "definition": "Fonction d'API qui oblige le modèle à produire une réponse conforme à un format défini à l'avance, comme un schéma JSON."
+ },
+ {
+  "terme": "GDS",
+  "type": "acronyme",
+  "definition": "Graph Data Science, bibliothèque de Neo4j qui fournit des algorithmes de graphe, dont celui de Leiden."
+ },
+ {
+  "terme": "map-reduce",
+  "type": "anglicisme",
+  "definition": "Méthode qui découpe un traitement en une étape map, appliquée séparément à chaque partie, puis une étape reduce qui agrège les résultats."
+ },
+ {
+  "terme": "HybridRAG",
+  "type": "acronyme",
+  "definition": "Variante du RAG qui combine dans un même pipeline une recherche dans un graphe et une recherche vectorielle."
+ },
+ {
+  "terme": "LlamaIndex",
+  "type": "anglicisme",
+  "definition": "Cadre logiciel qui relie un modèle de langage à des données privées, comme des fichiers texte, des PDF ou des tableaux, pour construire des applications de recherche."
+ },
+ {
+  "terme": "PropertyGraphIndex",
+  "type": "anglicisme",
+  "definition": "Index de graphe de LlamaIndex qui stocke des entités, des relations et leurs propriétés pour pouvoir interroger ces liens ensuite."
+ },
+ {
+  "terme": "Hugging Face",
+  "type": "anglicisme",
+  "definition": "Plateforme qui héberge des modèles d'IA et des bibliothèques pour les télécharger, les entraîner et les utiliser."
+ },
+ {
+  "terme": "driver",
+  "type": "anglicisme",
+  "definition": "Bibliothèque qui assure la connexion entre un programme et une base de données, comme le driver Python de Neo4j."
+ },
+ {
+  "terme": "Docker",
+  "type": "anglicisme",
+  "definition": "Plateforme qui fait tourner des applications dans des conteneurs isolés, faciles à lancer sur n'importe quelle machine."
+ },
+ {
+  "terme": "SLA",
+  "type": "acronyme",
+  "definition": "Service Level Agreement, contrat qui fixe les niveaux de service attendus d'un prestataire envers son client."
+ },
+ {
+  "terme": "knowledge graph",
+  "type": "anglicisme",
+  "definition": "Structure de données qui représente des entités et leurs relations sous forme de graphe, pour stocker un savoir sous forme exploitable."
+ },
+ {
+  "terme": "KG",
+  "type": "acronyme",
+  "definition": "Abréviation de knowledge graph (graphe de connaissances), utilisée ici dans le titre d'une section."
+ },
+ {
+  "terme": "TensorFlow",
+  "type": "anglicisme",
+  "definition": "Bibliothèque de Google pour construire et entraîner des réseaux de neurones."
+ },
+ {
+  "terme": "pgvector",
+  "type": "anglicisme",
+  "definition": "Extension de PostgreSQL qui ajoute le stockage et la recherche de vecteurs à une base relationnelle classique."
+ },
+ {
+  "terme": "PostgreSQL",
+  "type": "anglicisme",
+  "definition": "Système de base de données relationnelle open source, auquel l'extension pgvector ajoute la recherche vectorielle."
+ },
+ {
+  "terme": "Elasticsearch",
+  "type": "anglicisme",
+  "definition": "Moteur de recherche distribué sur des documents, qui a ajouté la recherche vectorielle à ses fonctions."
+ },
+ {
+  "terme": "GNN",
+  "type": "acronyme",
+  "definition": "Graph Neural Network, réseau de neurones qui apprend directement à partir d'un graphe en tenant compte de ses nœuds et de leurs liens."
+ },
+ {
+  "terme": "Llama Guard",
+  "type": "anglicisme",
+  "definition": "Modèle de Meta spécialisé dans le filtrage des entrées et des sorties d'un LLM, qui juge si un texte est sûr ou non."
+ },
+ {
+  "terme": "Hugging Face Evaluate",
+  "type": "anglicisme",
+  "definition": "Bibliothèque de Hugging Face qui regroupe des outils d'évaluation de modèles, comme les mesures de biais."
+ },
+ {
+  "terme": "BERTviz",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui affiche les poids d'attention d'un modèle BERT sous forme de vues interactives."
+ },
+ {
+  "terme": "Ecco",
+  "type": "anglicisme",
+  "definition": "Outil de visualisation des modèles de langage, cité ici comme autre outil du même genre que BERTviz."
+ },
+ {
+  "terme": "SEP",
+  "type": "acronyme",
+  "definition": "Jeton spécial placé entre deux phrases d'une même entrée pour marquer leur séparation."
+ },
+ {
+  "terme": "deep learning",
+  "type": "anglicisme",
+  "definition": "Ensemble de méthodes d'apprentissage fondées sur des réseaux de neurones profonds, composés de nombreuses couches successives."
+ },
+ {
+  "terme": "knowledge distillation",
+  "type": "anglicisme",
+  "definition": "Nom anglais de la distillation de connaissances, qui transfère le savoir d'un grand modèle vers un modèle plus petit."
+ },
+ {
+  "terme": "hinge loss",
+  "type": "anglicisme",
+  "definition": "Fonction de perte qui pénalise les points mal classés ou situés trop près de la frontière, et qui est utilisée par le classifieur à vecteurs de support."
+ },
+ {
+  "terme": "kernel trick",
+  "type": "anglicisme",
+  "definition": "Astuce qui permet de séparer les classes dans un espace enrichi sans calculer les nouvelles coordonnées, en ne passant que par une fonction de similarité entre paires de points."
+ },
+ {
+  "terme": "accuracy",
+  "type": "anglicisme",
+  "definition": "Exactitude : part des prédictions correctes parmi l'ensemble des observations évaluées."
+ },
+ {
+  "terme": "holdout",
+  "type": "anglicisme",
+  "definition": "Méthode de découpage qui réserve une seule fois une part des données pour la validation et le test, sans rotation entre plusieurs découpages."
+ },
+ {
+  "terme": "fine-grained",
+  "type": "anglicisme",
+  "definition": "Terme qui désigne un MoE à experts fins : beaucoup de petits experts, dont seule une petite fraction est activée pour chaque token."
+ },
+ {
+  "terme": "patch",
+  "type": "anglicisme",
+  "definition": "Petit carré d'une image, par exemple de 16 × 16 pixels, traité comme un jeton par un Vision Transformer."
+ },
+ {
+  "terme": "SFT",
+  "type": "acronyme",
+  "definition": "Supervised Fine-Tuning, ou finetuning supervisé : entraînement complémentaire d'un modèle sur des paires invite-réponse attendue."
+ },
+ {
+  "terme": "RFT",
+  "type": "acronyme",
+  "definition": "Reinforcement Fine-Tuning, ou finetuning par renforcement : ajustement d'un modèle à partir de sorties notées par des experts."
+ },
+ {
+  "terme": "TRL",
+  "type": "acronyme",
+  "definition": "Bibliothèque de Hugging Face qui fournit des outils pour entraîner et ajuster des modèles de langage, dont le finetuning supervisé."
+ },
+ {
+  "terme": "bf16",
+  "type": "acronyme",
+  "definition": "Format de nombre à virgule codé sur 16 bits, qui réduit la mémoire et accélère les calculs pendant l'entraînement."
+ },
+ {
+  "terme": "gradient checkpointing",
+  "type": "anglicisme",
+  "definition": "Technique qui recalcule certaines valeurs intermédiaires au lieu de les stocker, pour économiser de la mémoire pendant l'entraînement."
+ },
+ {
+  "terme": "packing",
+  "type": "anglicisme",
+  "definition": "Regroupement de plusieurs exemples courts dans une même séquence d'entraînement, pour mieux utiliser la longueur maximale."
+ },
+ {
+  "terme": "instruction tuning",
+  "type": "anglicisme",
+  "definition": "Ajustement d'un modèle sur des paires de consignes et de réponses, pour qu'il suive mieux les instructions données."
+ },
+ {
+  "terme": "Sentence Transformers",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui entraîne et utilise des modèles d'embedding pour comparer la ressemblance de textes."
+ },
+ {
+  "terme": "RNN",
+  "type": "acronyme",
+  "definition": "Recurrent Neural Network, réseau de neurones qui traite une séquence élément par élément en gardant un état mémorisé."
+ },
+ {
+  "terme": "causal language modeling",
+  "type": "anglicisme",
+  "definition": "Entraînement où le modèle apprend à prédire le mot suivant en ne voyant que les mots qui le précèdent."
+ },
+ {
+  "terme": "MLM",
+  "type": "acronyme",
+  "definition": "Masked Language Modeling, entraînement où des mots sont cachés dans le texte et où le modèle doit les retrouver."
+ },
+ {
+  "terme": "RoBERTa",
+  "type": "anglicisme",
+  "definition": "Variante de BERT entraînée avec une méthode d'apprentissage améliorée."
+ },
+ {
+  "terme": "SpanBERT",
+  "type": "anglicisme",
+  "definition": "Variante de BERT qui cache des segments entiers de texte plutôt qu'un seul mot."
+ },
+ {
+  "terme": "SciBERT",
+  "type": "anglicisme",
+  "definition": "Variante de BERT adaptée au vocabulaire et aux textes scientifiques."
+ },
+ {
+  "terme": "DistilBERT",
+  "type": "anglicisme",
+  "definition": "Version allégée de BERT, obtenue par distillation, plus petite et plus rapide."
+ },
+ {
+  "terme": "Whisper",
+  "type": "anglicisme",
+  "definition": "Modèle de reconnaissance vocale qui transforme un enregistrement audio en texte."
+ },
+ {
+  "terme": "lifelines",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python dédiée à l'analyse de survie, qui permet notamment d'ajuster un modèle de Cox."
+ },
+ {
+  "terme": "PCR",
+  "type": "acronyme",
+  "definition": "Régression sur composantes principales : méthode qui remplace les prédicteurs par quelques composantes non corrélées, puis applique une régression ordinaire sur ces composantes."
+ },
+ {
+  "terme": "PEFT",
+  "type": "acronyme",
+  "definition": "Finetuning à paramètres efficients, famille de méthodes qui n'entraînent qu'une petite partie des paramètres d'un modèle."
+ },
+ {
+  "terme": "QLoRA",
+  "type": "acronyme",
+  "definition": "Variante de LoRA qui charge le modèle de base en précision réduite (4 bits) puis entraîne des adaptateurs LoRA par-dessus."
+ },
+ {
+  "terme": "prefix tuning",
+  "type": "anglicisme",
+  "definition": "Méthode qui entraîne des tenseurs ajoutés dans les états cachés de toutes les couches, sans modifier les poids du modèle."
+ },
+ {
+  "terme": "prompt tuning",
+  "type": "anglicisme",
+  "definition": "Méthode qui entraîne un tenseur placé devant les embeddings d'entrée pour guider le modèle, sans toucher à ses poids."
+ },
+ {
+  "terme": "instruct",
+  "type": "anglicisme",
+  "definition": "Version d'un modèle affinée pour suivre des consignes, par opposition à la version « base » qui n'a pas reçu cet affinage."
+ },
+ {
+  "terme": "Unsloth",
+  "type": "anglicisme",
+  "definition": "Bibliothèque qui accélère et allège l'ajustement de modèles de langage sur des GPU."
+ },
+ {
+  "terme": "Axolotl",
+  "type": "anglicisme",
+  "definition": "Outil d'ajustement de modèles de langage piloté par des fichiers de configuration."
+ },
+ {
+  "terme": "quantization",
+  "type": "anglicisme",
+  "definition": "Réduction de la précision des poids d'un modèle, par exemple de 16 à 8 bits, pour diminuer sa taille en mémoire et son coût de calcul."
+ },
+ {
+  "terme": "QAT",
+  "type": "acronyme",
+  "definition": "Quantization-Aware Training, entraînement conscient de la quantification : le modèle apprend en tenant compte dès le départ de la baisse de précision."
+ },
+ {
+  "terme": "MXFP8",
+  "type": "acronyme",
+  "definition": "Format de nombre à virgule codé sur 8 bits, qui calcule un facteur d'échelle par bloc de 32 valeurs pour limiter l'effet d'une plage réduite."
+ },
+ {
+  "terme": "réplica",
+  "type": "anglicisme",
+  "definition": "Copie d'un service ou d'un modèle déployée sur un autre serveur, pour absorber une partie du trafic lors d'un pic de requêtes."
+ },
+ {
+  "terme": "soft labels",
+  "type": "anglicisme",
+  "definition": "Étiquettes souples : distribution complète des probabilités produite par le grand modèle, à la place d'une seule bonne classe."
+ },
+ {
+  "terme": "DistilGPT-2",
+  "type": "anglicisme",
+  "definition": "Version distillée de GPT-2, plus légère et plus maniable, citée comme exemple de modèle obtenu par distillation."
+ },
+ {
+  "terme": "IMDb",
+  "type": "acronyme",
+  "definition": "Base de données en ligne sur les films, dont le jeu de critiques étiquetées positives ou négatives sert de test classique en classification de sentiments."
+ },
+ {
+  "terme": "teacher forcing",
+  "type": "anglicisme",
+  "definition": "Méthode d'entraînement où le modèle reçoit à chaque étape le vrai mot suivant du texte, pour apprendre à le prédire mot après mot."
+ },
+ {
+  "terme": "SSE",
+  "type": "acronyme",
+  "definition": "Sum of Squared Errors, somme des carrés des écarts entre les valeurs observées et les valeurs prédites par le modèle."
+ },
+ {
+  "terme": "SSD",
+  "type": "acronyme",
+  "definition": "Disque de stockage à mémoire flash, nettement plus rapide qu'un disque dur mécanique."
+ },
+ {
+  "terme": "RAM",
+  "type": "acronyme",
+  "definition": "Mémoire vive de l'ordinateur hôte, où sont chargées les données des programmes en cours, plus lente que la VRAM du GPU."
+ },
+ {
+  "terme": "agent retriever",
+  "type": "anglicisme",
+  "definition": "Capacité de recherche présentée comme un outil que le système choisit selon la question, avec une étiquette lue par le modèle et un corps exécuté ensuite."
+ },
+ {
+  "terme": "linkage",
+  "type": "anglicisme",
+  "definition": "Règle qui calcule la distance entre deux groupes d'observations, et détermine quels groupes se fusionnent en premier dans un clustering hiérarchique."
+ },
+ {
+  "terme": "K-means",
+  "type": "anglicisme",
+  "definition": "Nom anglais de la méthode des k-moyennes, qui répartit les observations en K groupes autour de leurs centres moyens."
+ },
+ {
+  "terme": "PLS",
+  "type": "acronyme",
+  "definition": "Partial Least Squares, ou moindres carrés partiels : méthode de régression qui construit des combinaisons de prédicteurs en tenant compte de la réponse."
+ },
+ {
+  "terme": "features",
+  "type": "anglicisme",
+  "definition": "Mot anglais qui désigne les variables d'entrée d'un modèle, aussi appelées prédicteurs."
+ },
+ {
+  "terme": "intercept",
+  "type": "anglicisme",
+  "definition": "Ordonnée à l'origine d'une régression, c'est-à-dire la valeur prédite lorsque toutes les entrées valent zéro."
+ },
+ {
+  "terme": "LOOCV",
+  "type": "acronyme",
+  "definition": "Validation croisée leave-one-out, où chaque observation sert tour à tour de jeu de test pendant que le modèle est entraîné sur les autres."
+ },
+ {
+  "terme": "Amazon Neptune",
+  "type": "anglicisme",
+  "definition": "Service de base de données de graphe géré par Amazon, qui peut stocker des triplets et leurs relations."
+ },
+ {
+  "terme": "TigerGraph",
+  "type": "anglicisme",
+  "definition": "Base de données orientée graphe, citée comme autre solution pour stocker un graphe de connaissances."
+ },
+ {
+  "terme": "tanh",
+  "type": "acronyme",
+  "definition": "Fonction tangente hyperbolique, qui ramène chaque valeur entre -1 et 1 et sert ici à calculer l'état candidat."
+ },
+ {
+  "terme": "SciPy",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python de calcul scientifique qui fournit notamment les lois de probabilité utilisées pour construire des intervalles de confiance."
+ },
+ {
+  "terme": "one-shot",
+  "type": "anglicisme",
+  "definition": "Technique qui donne au modèle un seul exemple dans le prompt avant de lui poser la question réelle."
+ },
+ {
+  "terme": "two-shot",
+  "type": "anglicisme",
+  "definition": "Technique qui donne au modèle deux exemples dans le prompt avant de lui poser la question réelle."
+ },
+ {
+  "terme": "pyGAM",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui ajuste des modèles additifs généralisés, avec une syntaxe qui reprend la structure de la formule."
+ },
+ {
+  "terme": "TF-IDF",
+  "type": "acronyme",
+  "definition": "Méthode de pondération qui donne un poids élevé aux mots fréquents dans un document mais rares dans l'ensemble des documents."
+ },
+ {
+  "terme": "autograd",
+  "type": "anglicisme",
+  "definition": "Module de PyTorch qui calcule automatiquement les gradients d'un calcul, sans que l'on ait à écrire les dérivées à la main."
+ },
+ {
+  "terme": "JAX",
+  "type": "acronyme",
+  "definition": "Bibliothèque Python de calcul numérique et de différentiation automatique, développée par Google et utilisée surtout en recherche."
+ },
+ {
+  "terme": "AlexNet",
+  "type": "anglicisme",
+  "definition": "Réseau convolutif présenté en 2012, dont le succès sur GPU a relancé l'intérêt pour les réseaux profonds."
+ },
+ {
+  "terme": "tokenizer",
+  "type": "anglicisme",
+  "definition": "Composant qui découpe un texte en tokens et les convertit en identifiants numériques que le modèle peut traiter."
+ },
+ {
+  "terme": "LongLLMLingua",
+  "type": "anglicisme",
+  "definition": "Méthode de compression de contexte qui retire les jetons peu utiles en tenant compte de la question posée, et réordonne les documents."
+ },
+ {
+  "terme": "Apache Spark",
+  "type": "anglicisme",
+  "definition": "Moteur de calcul distribué qui répartit un traitement de grandes masses de données entre plusieurs machines."
+ },
+ {
+  "terme": "Dask",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui parallélise les calculs sur de grands jeux de données en les découpant en morceaux traités séparément."
+ },
+ {
+  "terme": "Apache Lucene",
+  "type": "anglicisme",
+  "definition": "Bibliothèque de recherche plein texte sur laquelle reposent des moteurs de recherche, utilisée pour indexer de gros volumes de documents."
+ },
+ {
+  "terme": "HNSW",
+  "type": "acronyme",
+  "definition": "Méthode de recherche approchée des plus proches voisins qui va bien plus vite qu'une recherche exacte, au prix d'une légère perte de précision."
+ },
+ {
+  "terme": "Flat",
+  "type": "anglicisme",
+  "definition": "Index qui compare la requête à tous les vecteurs de la base, sans approximation, donc avec un résultat exact mais plus lent."
+ },
+ {
+  "terme": "cross-encoder",
+  "type": "anglicisme",
+  "definition": "Modèle qui lit la requête et un passage ensemble pour calculer leur similarité, plus précis mais plus lent qu'un bi-encodeur."
+ },
+ {
+  "terme": "Bag of Words",
+  "type": "anglicisme",
+  "definition": "Représentation d'un texte comme un simple compte des mots qu'il contient, sans tenir compte de leur ordre."
+ },
+ {
+  "terme": "ColBERT",
+  "type": "acronyme",
+  "definition": "Modèle de recherche qui représente chaque mot par un vecteur et compare requête et document mot à mot en fin de calcul."
+ },
+ {
+  "terme": "DPR",
+  "type": "acronyme",
+  "definition": "Dense Passage Retriever, méthode de recherche dense qui encode séparément la question et les passages à l'aide de deux encodeurs."
+ },
+ {
+  "terme": "SPLADE",
+  "type": "acronyme",
+  "definition": "Méthode de recherche apprise qui produit des vecteurs creux, où chaque dimension correspond à un mot du vocabulaire."
+ },
+ {
+  "terme": "Word2Vec",
+  "type": "anglicisme",
+  "definition": "Méthode qui apprend à chaque mot un vecteur fixe à partir de son contexte dans de grands textes."
+ },
+ {
+  "terme": "GloVe",
+  "type": "acronyme",
+  "definition": "Global Vectors, méthode qui apprend des vecteurs de mots à partir des cooccurrences de mots dans un corpus."
+ },
+ {
+  "terme": "ChromaDB",
+  "type": "anglicisme",
+  "definition": "Base de données vectorielle open source qui stocke les embeddings et permet de rechercher les plus proches voisins."
+ },
+ {
+  "terme": "pointwise",
+  "type": "anglicisme",
+  "definition": "Mode de reranking où le modèle note chaque document isolément, indépendamment des autres."
+ },
+ {
+  "terme": "pairwise",
+  "type": "anglicisme",
+  "definition": "Mode de reranking où le modèle compare deux documents à la fois pour dire lequel est le plus pertinent."
+ },
+ {
+  "terme": "listwise",
+  "type": "anglicisme",
+  "definition": "Mode de reranking où le modèle reçoit une liste entière de documents et la classe d'un seul coup."
+ },
+ {
+  "terme": "MAS",
+  "type": "acronyme",
+  "definition": "Multi-Agent System, en français système multiagent : ensemble d'agents qui interagissent de façon coordonnée pour résoudre une tâche."
+ },
+ {
+  "terme": "Python",
+  "type": "anglicisme",
+  "definition": "Langage de programmation dans lequel le code de l'article calcule la statistique Z."
+ },
+ {
+  "terme": "GPT-2",
+  "type": "acronyme",
+  "definition": "Modèle de langage d'OpenAI, décodeur seul qui prédit le jeton suivant, décliné en plusieurs tailles dont la version XL à 48 couches."
+ },
+ {
+  "terme": "ChatGPT",
+  "type": "anglicisme",
+  "definition": "Agent conversationnel grand public développé par OpenAI, qui répond en langage naturel à partir d'un modèle de langage GPT."
+ },
+ {
+  "terme": "vectordb",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui range des textes sous forme de vecteurs et retrouve ceux qui ressemblent le plus à une requête."
+ },
+ {
+  "terme": "Solr",
+  "type": "anglicisme",
+  "definition": "Plateforme de recherche textuelle open source, qui peut aussi gérer des vecteurs selon les versions."
+ },
+ {
+  "terme": "OpenSearch",
+  "type": "anglicisme",
+  "definition": "Moteur de recherche open source issu d'Elasticsearch, qui peut combiner recherche textuelle et recherche vectorielle."
+ },
+ {
+  "terme": "Weaviate",
+  "type": "anglicisme",
+  "definition": "Base de données vectorielle qui permet de combiner recherche par sens et recherche par mots-clés."
+ },
+ {
+  "terme": "Milvus",
+  "type": "anglicisme",
+  "definition": "Base de données vectorielle open source conçue pour stocker et rechercher de grands volumes d'embeddings."
+ },
+ {
+  "terme": "AUC",
+  "type": "acronyme",
+  "definition": "Aire sous la courbe ROC, nombre entre 0 et 1 qui résume la qualité d'un classifieur pour tous les seuils à la fois."
+ },
+ {
+  "terme": "GLM",
+  "type": "acronyme",
+  "definition": "Modèle linéaire généralisé, cadre statistique qui étend la régression linéaire à des réponses binaires ou de comptage, utilisé ici via sm.GLM."
+ },
+ {
+  "terme": "TCO",
+  "type": "acronyme",
+  "definition": "Coût total de possession : somme des dépenses d'infrastructure et du temps d'ingénierie nécessaires pour faire fonctionner un service."
+ },
+ {
+  "terme": "neocloud",
+  "type": "anglicisme",
+  "definition": "Fournisseur de cloud récent, spécialisé dans la location de GPU pour les charges d'IA."
+ },
+ {
+  "terme": "hyperscaler",
+  "type": "anglicisme",
+  "definition": "Grand fournisseur de cloud qui exploite d'immenses centres de données, comme AWS ou GCP."
+ },
+ {
+  "terme": "Kubernetes",
+  "type": "anglicisme",
+  "definition": "Outil qui orchestre des conteneurs et répartit les applications sur plusieurs serveurs."
+ },
+ {
+  "terme": "SGLang",
+  "type": "anglicisme",
+  "definition": "Moteur d'inférence open source qui fait tourner des modèles de langage sur GPU pour les servir à des utilisateurs."
+ },
+ {
+  "terme": "TensorRT-LLM",
+  "type": "anglicisme",
+  "definition": "Bibliothèque de NVIDIA qui optimise et exécute les grands modèles de langage sur ses GPU."
+ },
+ {
+  "terme": "Triton Inference Server",
+  "type": "anglicisme",
+  "definition": "Serveur de NVIDIA qui met des modèles d'IA à disposition des applications et gère leurs requêtes."
+ },
+ {
+  "terme": "diffusers",
+  "type": "anglicisme",
+  "definition": "Bibliothèque de Hugging Face qui permet d'utiliser et d'entraîner des modèles de génération d'images."
+ },
+ {
+  "terme": "Llama",
+  "type": "anglicisme",
+  "definition": "Famille de modèles de langage ouverts développée par Meta."
+ },
+ {
+  "terme": "DeepSeek",
+  "type": "anglicisme",
+  "definition": "Famille de modèles de langage ouverts développée par la société chinoise du même nom, dont V3 et R1."
+ },
+ {
+  "terme": "RSE",
+  "type": "acronyme",
+  "definition": "Erreur type résiduelle, racine carrée de RSS/(n-2), qui estime l'écart moyen entre les réponses observées et la vraie droite."
+ },
+ {
+  "terme": "AIC",
+  "type": "acronyme",
+  "definition": "Critère d'information d'Akaike, qui compare des modèles en récompensant l'ajustement et en pénalisant le nombre de paramètres."
+ },
+ {
+  "terme": "BIC",
+  "type": "acronyme",
+  "definition": "Critère d'information bayésien, proche de l'AIC mais qui pénalise davantage le nombre de prédicteurs."
+ },
+ {
+  "terme": "Cp",
+  "type": "acronyme",
+  "definition": "Critère de Mallows, qui estime l'erreur de test d'un modèle à partir de son RSS et de son nombre de prédicteurs, pour comparer des sous-ensembles."
+ },
+ {
+  "terme": "Nemotron",
+  "type": "anglicisme",
+  "definition": "Famille de modèles de langage ouverts développée par NVIDIA, citée ici à travers Nemotron 3 Nano comme exemple de modèle hybride."
+ },
+ {
+  "terme": "gensim",
+  "type": "anglicisme",
+  "definition": "Bibliothèque Python qui entraîne des modèles d'embeddings de mots comme Word2Vec en quelques lignes de code."
+ },
+ {
+  "terme": "skip-gram",
+  "type": "anglicisme",
+  "definition": "Architecture de Word2Vec qui part du mot central pour prédire les mots de son contexte."
+ },
+ {
+  "terme": "InfoNCE",
+  "type": "acronyme",
+  "definition": "Fonction de perte contrastive qui maximise la similarité avec la phrase liée et minimise celle avec les autres phrases du lot."
+ },
+ {
+  "terme": "MultiNLI",
+  "type": "acronyme",
+  "definition": "Jeu de données de 433 000 paires de phrases annotées selon qu'elles s'impliquent, se contredisent ou restent neutres."
+ },
+ {
+  "terme": "TransE",
+  "type": "acronyme",
+  "definition": "Méthode d'embedding de graphe qui représente chaque relation par un vecteur tel que la tête plus la relation soit proche de la queue."
+ },
+ {
+  "terme": "ATTH",
+  "type": "acronyme",
+  "definition": "Méthode d'embedding de graphe qui préserve les structures hiérarchiques en plaçant les données dans un espace hyperbolique."
+ },
+ {
+  "terme": "z-score",
+  "type": "anglicisme",
+  "definition": "Normalisation qui ramène les valeurs d'une variable à une moyenne de 0 et un écart-type de 1."
+ },
+ {
+  "terme": "A100",
+  "type": "acronyme",
+  "definition": "Carte graphique professionnelle de NVIDIA, utilisée dans les serveurs pour faire tourner les grands modèles."
+ },
+ {
+  "terme": "H100",
+  "type": "acronyme",
+  "definition": "Carte graphique de NVIDIA, plus récente que l'A100, citée ici dans la légende d'un graphique de performance."
+ },
+ {
+  "terme": "GPT-3",
+  "type": "acronyme",
+  "definition": "Modèle de langage d'OpenAI dont la variante Davinci compte 175 milliards de paramètres."
+ },
+ {
+  "terme": "Q-learning",
+  "type": "anglicisme",
+  "definition": "Méthode d'apprentissage par renforcement qui estime, pour chaque couple état-action, la récompense future espérée, stockée dans une table que l'on peut remplacer par un réseau de neurones."
+ },
+ {
+  "terme": "label",
+  "type": "anglicisme",
+  "definition": "Étiquette attendue associée à une entrée, qui sert de cible pendant l'entraînement d'un modèle."
+ },
+ {
+  "terme": "GEO",
+  "type": "acronyme",
+  "definition": "Generative Engine Optimization : optimisation de la visibilité d'une marque dans les réponses produites par les assistants et moteurs génératifs."
+ },
+ {
+  "terme": "Gemma",
+  "type": "anglicisme",
+  "definition": "Famille de modèles de langage ouverts développée par Google, citée ici à travers un cas d'hallucination."
+ },
+ {
+  "terme": "Phi-3-mini",
+  "type": "anglicisme",
+  "definition": "Petit modèle de langage ouvert développé par Microsoft, cité ici avec un score d'environ 60 % sur MMLU."
+ },
+ {
+  "terme": "answer relevancy",
+  "type": "anglicisme",
+  "definition": "Métrique RAGAS qui vérifie si la réponse répond à la question posée, sans être évasive ni hors sujet."
+ },
+ {
+  "terme": "context precision",
+  "type": "anglicisme",
+  "definition": "Métrique qui mesure la part des morceaux de contexte récupérés qui servent réellement à répondre."
+ },
+ {
+  "terme": "context recall",
+  "type": "anglicisme",
+  "definition": "Métrique qui mesure la part de l'information nécessaire que la récupération a bien trouvée, par rapport à une référence."
+ },
+ {
+  "terme": "manifold learning",
+  "type": "anglicisme",
+  "definition": "Famille de méthodes qui supposent que des données de grande dimension reposent sur une forme courbe de dimension plus faible, et cherchent à la déplier."
+ },
+ {
+  "terme": "nats",
+  "type": "anglicisme",
+  "definition": "Unité d'information mesurée avec le logarithme naturel, qui s'emploie à la place des bits quand on calcule une divergence ou une perte en IA."
+ },
+ {
+  "terme": "KLDivLoss",
+  "type": "anglicisme",
+  "definition": "Classe de PyTorch qui calcule la divergence de Kullback-Leibler entre des log-probabilités et des probabilités cibles, utilisée comme perte d'entraînement."
+ },
+ {
+  "terme": "TruthfulQA",
+  "type": "anglicisme",
+  "definition": "Benchmark qui vérifie si un modèle répond avec véracité à des questions où une réponse fausse mais répandue tente souvent de l'emporter."
+ },
+ {
+  "terme": "HellaSwag",
+  "type": "anglicisme",
+  "definition": "Benchmark qui teste le bon sens d'un modèle en lui demandant de choisir la suite la plus plausible d'une situation du quotidien."
+ },
+ {
+  "terme": "bootstrap",
+  "type": "anglicisme",
+  "definition": "Méthode statistique qui crée de nouveaux échantillons en tirant au hasard, avec remise, dans les données d'origine."
+ },
+ {
+  "terme": "NVLink",
+  "type": "anglicisme",
+  "definition": "Liaison à haut débit de NVIDIA qui relie entre elles les cartes graphiques d'un même serveur."
+ },
+ {
+  "terme": "InfiniBand",
+  "type": "anglicisme",
+  "definition": "Réseau à très haut débit et faible latence qui relie des serveurs entre eux, souvent dans des centres de calcul."
+ },
+ {
+  "terme": "B200",
+  "type": "acronyme",
+  "definition": "Carte graphique professionnelle de NVIDIA, de génération Blackwell, utilisée pour faire tourner les grands modèles de langage."
+ },
+ {
+  "terme": "Qwen",
+  "type": "anglicisme",
+  "definition": "Famille de modèles de langage ouverts développée par Alibaba, citée ici à travers Qwen 2.5 comme architecture d'élève distillé."
+ },
+ {
+  "terme": "chunked prefill",
+  "type": "anglicisme",
+  "definition": "Découpage de la grande entrée en morceaux, exécutés en même temps que le decode, pour qu'une longue séquence ne bloque pas le moteur."
+ },
+ {
+  "terme": "PagedAttention",
+  "type": "anglicisme",
+  "definition": "Méthode qui découpe le cache KV en pages de taille fixe, repérées par une table de correspondance, pour qu'il puisse vivre dans une mémoire fragmentée."
+ },
+ {
+  "terme": "Medusa",
+  "type": "anglicisme",
+  "definition": "Méthode de décodage spéculatif qui ajoute au modèle cible quelques têtes de prédiction supplémentaires pour proposer plusieurs tokens à la fois."
+ },
+ {
+  "terme": "all-reduce",
+  "type": "anglicisme",
+  "definition": "Opération de communication qui additionne les résultats partiels de tous les GPU puis redistribue le total à chacun d'eux."
+ },
+ {
+  "terme": "NVSwitch",
+  "type": "anglicisme",
+  "definition": "Puce de NVIDIA qui relie entre eux tous les GPU d'un même serveur pour qu'ils communiquent à haut débit."
+ },
+ {
+  "terme": "FP4",
+  "type": "acronyme",
+  "definition": "Format de nombre à virgule codé sur 4 bits, qui réduit encore la mémoire et les calculs par rapport au FP8."
+ },
+ {
+  "terme": "INT4",
+  "type": "acronyme",
+  "definition": "Format d'entier codé sur 4 bits, utilisé pour compresser fortement les poids d'un modèle."
+ },
+ {
+  "terme": "Dynamo",
+  "type": "anglicisme",
+  "definition": "NVIDIA Dynamo, orchestrateur distribué qui gère le routage du cache KV, la désagrégation et le parallélisme multi-nœuds au-dessus des moteurs d'inférence."
+ },
+ {
+  "terme": "KVBM",
+  "type": "acronyme",
+  "definition": "KV Block Manager, composant de NVIDIA Dynamo qui déplace les blocs de cache KV entre la VRAM, la RAM et les stockages plus lents."
+ },
+ {
+  "terme": "LMCache",
+  "type": "anglicisme",
+  "definition": "Outil qui stocke et réutilise le cache KV de séquences qui ne commencent pas au même préfixe."
+ },
+ {
+  "terme": "CacheBlend",
+  "type": "anglicisme",
+  "definition": "Méthode qui réutilise des caches KV de passages hors préfixe pour éviter de les recalculer."
+ },
+ {
+  "terme": "TP",
+  "type": "acronyme",
+  "definition": "Tensor parallelism, ou parallélisme tensoriel : répartition des tenseurs de chaque couche d'un modèle entre plusieurs GPU."
+ },
+ {
+  "terme": "PP",
+  "type": "acronyme",
+  "definition": "Pipeline parallelism, ou parallélisme de pipeline : répartition des couches d'un modèle entre plusieurs GPU, en étages successifs."
+ },
+ {
+  "terme": "xPyD",
+  "type": "acronyme",
+  "definition": "Notation qui indique le nombre de moteurs de prefill (x) et de decode (y) d'un déploiement désagrégé, par exemple 5P3D."
+ },
+ {
+  "terme": "batching",
+  "type": "anglicisme",
+  "definition": "Regroupement de plusieurs requêtes traitées ensemble sur un même GPU pour améliorer le débit global."
+ },
+ {
+  "terme": "APOC",
+  "type": "acronyme",
+  "definition": "Bibliothèque de procédures pour Neo4j qui étend Cypher avec des fonctions utilitaires, dont apoc.meta.data() pour décrire la base."
+ },
+ {
+  "terme": "openCypher",
+  "type": "anglicisme",
+  "definition": "Initiative ouverte qui promeut Cypher comme standard commun d'interrogation des bases de graphe."
+ }
+]

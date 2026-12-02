@@ -1,0 +1,1058 @@
+[
+ {
+  "nom": "titre",
+  "definition": "titre peu clair, trop long, ou qui ne tient pas sa promesse"
+ },
+ {
+  "nom": "lecture",
+  "definition": "phrase trop longue, tournure floue, mot mal choisi, coquille. Concerne la phrase, jamais le paragraphe entier (voir paragraphe_lourd)"
+ },
+ {
+  "nom": "coherence",
+  "definition": "argument qui ne suit pas le précédent, passage hors sujet, idée sans lien avec le titre de la section"
+ },
+ {
+  "nom": "origine_inconnue",
+  "definition": "terme, chiffre, exemple ou référence qui apparaît sans être introduit"
+ },
+ {
+  "nom": "reference_source",
+  "definition": "mention d'un livre, d'un pdf, d'un ouvrage ou d'une source (interdit dans l'article)"
+ },
+ {
+  "nom": "anglicisme",
+  "definition": "mot anglais non expliqué, qui ne figure pas dans la liste des termes conservés. Les termes conservés et les termes présents dans le code ou les images ne sont jamais signalés"
+ },
+ {
+  "nom": "exemple_non_signale",
+  "definition": "exemple inventé présenté comme un fait réel, sans dire qu'il est fictif"
+ },
+ {
+  "nom": "legende",
+  "definition": "légende d'image peu claire, ou qui ne dit pas quoi regarder"
+ },
+ {
+  "nom": "code_pedagogie",
+  "definition": "texte autour d'un bloc de code trop technique, ou sans explication avant ou après"
+ },
+ {
+  "nom": "unites_incoherentes",
+  "definition": "une même grandeur (taille, chevauchement, nombre) est donnée dans des unités différentes ou contradictoires, ce qui empêche le lecteur de comparer les exemples"
+ },
+ {
+  "nom": "terminologie_instable",
+  "definition": "le même concept est désigné par plusieurs mots différents, ce qui fait douter le lecteur que ce sont bien des choses identiques"
+ },
+ {
+  "nom": "paragraphe_lourd",
+  "type": "presentation",
+  "definition": "paragraphe trop long pour être lu d'un coup : plus de 4 phrases ou plus de 4 lignes à l'écran"
+ },
+ {
+  "nom": "plusieurs_idees_dans_un_bloc",
+  "type": "presentation",
+  "definition": "un même paragraphe enchaîne deux idées distinctes ou plus, sans séparation visuelle"
+ },
+ {
+  "nom": "comparaison_en_prose",
+  "type": "presentation",
+  "definition": "des éléments comparables (avantages, inconvénients, tailles, étapes) sont écrits dans une phrase au lieu d'une liste"
+ },
+ {
+  "nom": "pas_de_respiration",
+  "type": "presentation",
+  "definition": "une section longue n'a aucun repère visuel (sous-titre en gras) pour découper les idées"
+ },
+ {
+  "nom": "langue_melangee",
+  "definition": "Le texte passe du français à l'anglais sans raison apparente (commentaires de code ou sorties affichées en anglais), ce qui oblige le lecteur à changer de langue en cours de lecture."
+ },
+ {
+  "nom": "metrique_sans_repere",
+  "definition": "Des scores chiffrés (exactitude, rappel, fidélité) sont donnés sans échelle ni valeur de référence, ce qui empêche le lecteur de savoir si un résultat est bon ou mauvais."
+ },
+ {
+  "nom": "homonymie_ambigue",
+  "definition": "Un même mot désigne deux notions différentes dans le même passage, comme « modèle » pour le modèle de langage et pour le modèle du graphe, ce qui fait hésiter le lecteur sur le sens."
+ },
+ {
+  "nom": "decompte_incoherent",
+  "definition": "Un nombre annoncé dans le texte ou une légende (« trois entrées », « quatre ingrédients ») ne correspond pas aux éléments réellement listés, ce qui empêche le lecteur de suivre le raisonnement."
+ },
+ {
+  "nom": "emphase_excessive",
+  "definition": "Trop de passages en gras dans un même texte diluent l'effet d'accent, si bien que le lecteur ne sait plus quelle idée retenir en priorité."
+ },
+ {
+  "nom": "sommaire_desynchronise",
+  "definition": "Une entrée du sommaire ne reprend pas fidèlement le titre de la section correspondante, ce qui désoriente le lecteur qui navigue par liens."
+ },
+ {
+  "nom": "numerotation_cellules",
+  "definition": "Les numéros de cellules In [n] se répètent ou ne suivent pas l'ordre d'un bloc à l'autre, alors que le texte annonce qu'ils indiquent la cellule, ce qui brouille le lecteur sur l'ordre d'exécution."
+ },
+ {
+  "nom": "illustration_absente",
+  "definition": "Une section annonce une lecture concrète d'une sortie logicielle sans montrer aucun extrait, si bien que le lecteur ne sait pas à quoi ressemblent les signes décrits."
+ },
+ {
+  "nom": "code_annonce_absent",
+  "definition": "Une section consacrée à un calcul logiciel annonce la démarche sans montrer de code ni de commande, si bien que le lecteur ne sait pas comment reproduire le calcul."
+ },
+ {
+  "nom": "fin_sans_conclusion",
+  "definition": "L'article se termine sur une liste d'outils sans reprendre les réponses promises en introduction, ce qui laisse le lecteur sans synthèse finale."
+ },
+ {
+  "nom": "code_casse",
+  "definition": "Un bloc de code est coupé au milieu d'une instruction ou d'un nom de fonction, si bien que le lecteur ne peut pas le copier-coller tel quel pour le faire fonctionner."
+ },
+ {
+  "nom": "valeur_incoherente",
+  "definition": "Une même valeur de configuration (mot de passe, identifiant, port) est donnée avec des valeurs différentes à deux endroits du guide, ce qui fait hésiter le lecteur sur celle à utiliser."
+ },
+ {
+  "nom": "format_decrit_different_du_code",
+  "definition": "Le texte annonce qu'une étape produit un certain format de sortie (par exemple du JSON) alors que le code présenté produit autre chose (par exemple des requêtes Cypher), ce qui désoriente le lecteur."
+ },
+ {
+  "nom": "diagnostic_inadapte",
+  "definition": "Le geste de diagnostic présenté pour repérer le problème ne permet pas de le voir, si bien que le lecteur croit pouvoir le tester alors que l'outil illustré détecte un autre problème."
+ },
+ {
+  "nom": "notation_instable",
+  "definition": "Une même grandeur mathématique change de symbole ou de forme d'un passage à l'autre (X majuscule puis x minuscule, indice f_a), sans explication, ce qui fait douter le lecteur que ce soit la même chose."
+ },
+ {
+  "nom": "densite_confondue_probabilite",
+  "definition": "La densité f_k(x) est écrite comme une probabilité Pr(X = x | Y = k) alors qu'elle se lit comme une hauteur de cloche, ce qui brouille ce que le lecteur doit comprendre de cette grandeur."
+ },
+ {
+  "nom": "niveau_annonce_inadapte",
+  "definition": "Le niveau annoncé en en-tête (débutant) ne correspond pas au vocabulaire et aux notions utilisés sans explication, comme le noyau radial, la distribution conditionnelle ou l'erreur de Bayes, ce qui peut décourager un lecteur débutant."
+ },
+ {
+  "nom": "analogie_non_reprise",
+  "definition": "Une analogie posée en introduction (ici le thermostat) n'est jamais reprise ni reliée au perceptron dans la suite, si bien que le lecteur ne voit pas à quoi elle sert."
+ },
+ {
+  "nom": "symbole_reutilise",
+  "definition": "Une même lettre (F, f ou g) désigne des fonctions différentes d'un passage à l'autre sans rappel, ou change de rôle extérieur/intérieur, si bien que le lecteur ne sait plus de quelle fonction on parle."
+ },
+ {
+  "nom": "reponse_promise_absente",
+  "definition": "La question posée dès l'introduction (la dérivée de sin(x²)) n'est jamais traitée dans le corps de l'article, si bien que le lecteur ne voit pas la réponse annoncée."
+ },
+ {
+  "nom": "exemple_sans_chiffres",
+  "definition": "Un exemple est annoncé comme illustration d'un modèle, mais il reste sans valeur chiffrée ni résultat, si bien que le lecteur ne voit pas concrètement ce que le modèle produit."
+ },
+ {
+  "nom": "verification_sans_critere",
+  "definition": "Une vérification est demandée sans qu'on indique quel écart est acceptable, si bien que le lecteur ne sait pas quand il peut conclure que son comptage respecte l'hypothèse."
+ },
+ {
+  "nom": "methode_sans_illustration",
+  "definition": "La méthode centrale de l'article n'est montrée par aucune figure ni exemple chiffré, seulement par une analogie, si bien que le lecteur débutant doit imaginer seul le glissement du voisinage."
+ },
+ {
+  "nom": "figure_hors_propos",
+  "definition": "Une figure placée juste après un paragraphe illustre une autre idée que celle défendue dans ce paragraphe, si bien que le lecteur cherche en vain le lien entre le texte et le schéma."
+ },
+ {
+  "nom": "lien_interne_casse",
+  "definition": "Une entrée du champ « related » n'est pas l'identifiant d'un article (ici « théorème de Bayes » au lieu d'un slug), ce qui fait échouer le lien vers l'article associé pour le lecteur qui navigue."
+ },
+ {
+  "nom": "promesse_intro_partielle",
+  "definition": "L'introduction promet de montrer ce que la naïveté coûte au lecteur, mais le corps n'en donne jamais de conséquence concrète, si bien que cette moitié de la promesse reste sans réponse."
+ },
+ {
+  "nom": "formule_centrale_absente",
+  "definition": "Le titre et l'introduction annoncent un développement de Taylor avec des termes construits à partir des dérivées, mais la formule générale n'est jamais écrite, si bien que le lecteur ne voit pas comment ces termes sont obtenus."
+ },
+ {
+  "nom": "figure_valeurs_decalees",
+  "definition": "La figure présente des valeurs de paramètre (p = 0,3 et 0,5) différentes de celles de l'exemple du texte (0,5, 0,7 et 0,9), si bien que le lecteur ne peut pas relier la courbe au calcul qu'il vient de lire."
+ },
+ {
+  "nom": "calcul_non_detaille",
+  "definition": "Une section annonce un calcul (ici le rang d'une matrice 4 × 5), donne directement le résultat sans montrer les étapes de réduction, et le lecteur ne peut donc pas vérifier le calcul par lui-même."
+ },
+ {
+  "nom": "figure_annoncee_absente",
+  "definition": "Le texte décrit ou cite des schémas (DeepSeek, Qwen3) qui ne sont pas insérés dans l'article, si bien que le lecteur ne peut pas voir ce dont on parle."
+ },
+ {
+  "nom": "resume_desaligne_du_corps",
+  "definition": "Le résumé en tête annonce des éléments (ici les facteurs qui font varier le taux, dont la longueur de la proposition) qui ne correspondent pas à ceux que développe le corps de l'article, ce qui brouille ce que le lecteur doit retenir."
+ },
+ {
+  "nom": "critere_de_choix_flou",
+  "definition": "Une règle pour décider combien d'axes garder (la courbe qui « s'aplatit », « autant qu'il faut ») est donnée sans seuil ni valeur de référence, si bien que le lecteur ne sait pas à quel moment s'arrêter."
+ },
+ {
+  "nom": "generalisation_sans_exemple",
+  "definition": "Le titre et le texte généralisent (« tous les LLM récents », « les grands LLM ») sans nommer aucun modèle ni chiffre qui étaye l'affirmation, si bien que le lecteur ne peut pas la vérifier."
+ },
+ {
+  "nom": "resultat_numerique_faux",
+  "definition": "Un résultat chiffré présenté comme vérifié est faux lorsque le lecteur refait le calcul, ce qui le fait douter de toute la démonstration."
+ },
+ {
+  "nom": "note_de_redaction_visible",
+  "definition": "Une note de modification du rédacteur ou du relecteur reste affichée en fin d'article, ce qui sort le lecteur du contenu et lui montre le processus de rédaction."
+ },
+ {
+  "nom": "figure_redondante",
+  "definition": "Deux figures presque identiques, ici celles du problème XOR séparées de quelques lignes, montrent deux fois la même idée sans rien ajouter, ce qui alourdit la lecture."
+ },
+ {
+  "nom": "comparaison_non_homogene",
+  "definition": "Les lignes d'un tableau comparatif ne reposent pas sur la même base de mesure (valeur exacte pour certains GPU, plafond « jusqu'à » ou valeur approchée pour d'autres), si bien que le lecteur ne peut pas comparer fidèlement les lignes entre elles."
+ },
+ {
+  "nom": "classification_incomplete",
+  "definition": "Le texte annonce trois façons de répéter une recherche mais n'en décrit qu'une, si bien que le lecteur ne sait pas ce qui distingue les deux autres."
+ },
+ {
+  "nom": "contrepartie_non_justifiee",
+  "definition": "Un tableau comparatif attribue à CRAG une contrepartie (latence accrue, dépendance à l'évaluateur) que le corps de l'article n'explique jamais, si bien que le lecteur ne peut pas la vérifier."
+ },
+ {
+  "nom": "ordre_de_grandeur_absent",
+  "definition": "Un coût ou une contrainte (mémoire, calcul, débit) est évoqué sans aucun chiffre ni ordre de grandeur, si bien que le lecteur ne peut pas juger son poids réel."
+ },
+ {
+  "nom": "redondance_phrase",
+  "definition": "Une phrase répète presque mot pour mot la précédente sans rien ajouter, ce qui alourdit la lecture du paragraphe."
+ },
+ {
+  "nom": "affirmation_sans_contre_exemple",
+  "definition": "Une affirmation contre-intuitive (deux variables de covariance nulle mais liées) est posée sans exemple concret ni cas chiffré, si bien que le lecteur ne peut ni la vérifier ni la comprendre."
+ },
+ {
+  "nom": "reperes_temporels_flous",
+  "definition": "Des affirmations relatives au temps (« aujourd'hui », « le plus grand modèle ») sont données sans date de référence, si bien que le lecteur ne sait pas si elles sont encore vraies au moment où il lit."
+ },
+ {
+  "nom": "rendu_formule_parasite",
+  "definition": "Le symbole monétaire $ est interprété comme un délimiteur de formule mathématique, si bien que les mots placés entre deux $ s'affichent en formule au lieu de rester dans la phrase."
+ },
+ {
+  "nom": "renvoi_vers_autre_article",
+  "definition": "Une notion nécessaire à la compréhension (les percentiles, la distinction entre phases de calcul et de mémoire) est seulement renvoyée à un autre article, si bien que le lecteur qui ne l'a pas lu reste sans définition sur cette page."
+ },
+ {
+  "nom": "chiffre_sans_conditions",
+  "definition": "Une durée ou un coût chiffré est donné sans préciser la taille du modèle ni les conditions de la mesure, si bien que le lecteur ne peut pas juger si la comparaison vaut pour son propre cas."
+ },
+ {
+  "nom": "alternative_non_nommee",
+  "definition": "Une solution est recommandée sans aucun nom de produit ni de méthode (« des solutions gérées existent aussi »), si bien que le lecteur ne sait pas quoi tester concrètement."
+ },
+ {
+  "nom": "figure_contradictoire_texte",
+  "definition": "La figure de l'arbre de décision range le cas « score dans les bornes » parmi les dérives possibles, alors que le texte dit qu'une dérive se signale par un score hors des bornes, si bien que le lecteur ne sait plus quelle lecture retenir."
+ },
+ {
+  "nom": "hypothese_hors_liste",
+  "definition": "Une condition nécessaire (l'inversibilité de X^T X) apparaît après la liste présentée comme complète des hypothèses, puis disparaît du résumé final, si bien que le lecteur ne sait pas combien de conditions retenir."
+ },
+ {
+  "nom": "etapes_non_nommees",
+  "definition": "Le texte annonce les trois étapes d'un calcul sans les nommer, si bien que le lecteur ne sait pas à quelle étape correspond chaque terme de la formule."
+ },
+ {
+  "nom": "tableau_contredit_texte",
+  "definition": "Le texte et un tableau de l'article donnent des informations contradictoires sur un même fait (le format FP8 est présenté comme apparu avec Hopper, mais le tableau l'attribue au L4 de Lovelace), si bien que le lecteur ne sait pas laquelle croire."
+ },
+ {
+  "nom": "archetype_incoherent",
+  "definition": "Un élément rangé dans un archétype (embeddings, reconnaissance vocale) ne correspond pas à la définition donnée de cet archétype, ce qui brouille le lecteur sur ce qu'est vraiment une génération autorégressive."
+ },
+ {
+  "nom": "code_argument_inexact",
+  "definition": "Un appel de fonction dans un bloc de code utilise un argument qui n'existe pas dans l'API citée (head_dim pour MultiHeadAttention, qui attend key_dim), si bien que le lecteur qui copie le code obtient une erreur."
+ },
+ {
+  "nom": "code_erreur_non_corrigee",
+  "definition": "Un bloc de code contient une erreur (ici la ligne qui lit W2 au lieu de W3) qui fausse la sortie affichée, sans correction, si bien que le lecteur qui copie le code obtient un résultat trompeur."
+ },
+ {
+  "nom": "lien_taux_gain_non_chiffre",
+  "definition": "Le taux d'acceptation est présenté comme le facteur décisif et une méthode d'estimation est décrite, mais aucun exemple chiffré ne combine taux, coût du brouillon et débit, si bien que le lecteur ne peut pas refaire le calcul sur son cas."
+ },
+ {
+  "nom": "gain_negatif_non_nomme",
+  "definition": "Le texte décrit des cas où le surcoût dépasse le gain sans dire que la génération peut alors être plus lente qu'un décodage classique, si bien que le lecteur ne voit pas le risque de ralentissement."
+ },
+ {
+  "nom": "origine_sans_auteur",
+  "definition": "Le titre annonce l'origine de l'idée (1991), mais le corps ne dit ni qui l'a formalisée ni sous quel travail identifiable, si bien que le lecteur ne peut pas retrouver cette origine."
+ },
+ {
+  "nom": "definition_incoherente_formule",
+  "definition": "La définition du biais (un écart entre ce qu'un modèle peut représenter et la réalité) ne correspond pas à la formule donnée juste après, où le biais est l'écart entre la prédiction moyenne et la valeur vraie, ce qui brouille le lecteur sur ce que mesure réellement ce terme."
+ },
+ {
+  "nom": "courbe_nommee_a_contresens",
+  "definition": "Le nom « courbe d'apprentissage » sert ici à désigner une courbe d'erreur en fonction de la complexité du modèle, alors que ce terme désigne d'ordinaire l'erreur en fonction de la taille des données, ce qui brouille le lecteur sur ce qu'il regarde."
+ },
+ {
+  "nom": "argument_non_discriminant",
+  "definition": "Un argument présenté comme un avantage d'une méthode (ici le théorème central limite pour les MCO) vaut aussi pour l'autre méthode, si bien que le lecteur ne voit plus ce qui les distingue."
+ },
+ {
+  "nom": "test_sans_procedure",
+  "definition": "Un test est présenté comme simple pour vérifier une condition, mais aucune procédure ni mesure n'est indiquée, si bien que le lecteur ne sait pas comment le réaliser."
+ },
+ {
+  "nom": "analogie_sans_correspondance",
+  "definition": "Une analogie (l'atelier, ses pièces et ses outils) est donnée sans préciser ce qui correspond aux tokens, aux experts et au routeur, si bien que le lecteur ne sait pas quoi en retenir pour le MoE."
+ },
+ {
+  "nom": "technique_non_decrite",
+  "definition": "Une technique présentée comme l'une des options à comparer reste sans description ni mécanisme, si bien que le lecteur ne peut ni la comprendre ni la mettre en balance avec les autres."
+ },
+ {
+  "nom": "bloc_code_non_delimite",
+  "definition": "Un exemple de données structurées (JSON) n'est pas encadré par des balises de bloc de code, si bien que Markdown l'affiche comme du texte courant et que ses accolades et guillemets se mêlent aux phrases."
+ },
+ {
+  "nom": "imports_manquants",
+  "definition": "Les fonctions appelées dans les blocs de code (load_data, summarize, MS, VIF) ne sont ni importées ni expliquées, si bien que le lecteur qui copie le code obtient une erreur dès les premières lignes."
+ },
+ {
+  "nom": "faq_incomplete",
+  "definition": "La section « Questions fréquentes » ne contient qu'une seule question, ce qui donne l'impression d'une liste tronquée en fin d'article."
+ },
+ {
+  "nom": "gain_affirme_sans_mesure",
+  "definition": "Un gain de qualité est affirmé (« améliore sensiblement », « dépasse largement ») sans mesure ni ordre de grandeur, si bien que le lecteur ne peut pas juger son ampleur."
+ },
+ {
+  "nom": "sortie_melee_au_code",
+  "definition": "Les lignes de sortie (0 et array([4., -1.])) sont écrites dans le même bloc de code que les instructions, sans marqueur, si bien que le lecteur qui copie le bloc obtient une erreur de syntaxe."
+ },
+ {
+  "nom": "virgule_decimale_ambigue",
+  "definition": "Une virgule décimale dans une liste séparée par des virgules, comme [1,5, −0,5], se confond avec les séparateurs, si bien que le lecteur ne sait pas combien d'éléments contient la ligne."
+ },
+ {
+  "nom": "matrice_source_absente",
+  "definition": "Un exemple de système est résolu à partir d'une matrice dont seul l'inverse est donné, si bien que le lecteur ne peut pas vérifier que la solution satisfait le système."
+ },
+ {
+  "nom": "lien_related_hors_sujet",
+  "definition": "Une entrée du champ related renvoie vers un article sans rapport avec le contenu de cette page, si bien que le lecteur qui suit le lien s'éloigne du sujet."
+ },
+ {
+  "nom": "variable_non_definie",
+  "definition": "Un bloc de code utilise une variable ou un champ (comme chunks_finaux, question ou document[\"text\"]) qui n'a été défini dans aucun bloc précédent, si bien que le lecteur qui copie le code obtient une erreur."
+ },
+ {
+  "nom": "modele_embedding_incoherent",
+  "definition": "Le code construit l'index avec un modèle d'embeddings (768 dimensions) puis l'interroge avec un autre (1 536 dimensions), alors que le texte affirme qu'il faut garder le même modèle, si bien que le lecteur ne sait plus quelle règle suivre."
+ },
+ {
+  "nom": "plage_de_decision_manquante",
+  "definition": "Les seuils de choix selon le volume laissent une plage de documents (entre 100 000 et un million) sans recommandation, si bien que le lecteur ne sait pas quel modèle prendre pour son corpus."
+ },
+ {
+  "nom": "taille_du_modele_confondue",
+  "definition": "« Modèle plus grand » et « dimension » sont employés comme s'ils se confondaient, alors que la dimension n'influe pas sur la latence, si bien que le lecteur ne sait pas quel réglage ralentit réellement la réponse."
+ },
+ {
+  "nom": "sens_de_variation_inverse",
+  "definition": "Une métrique de performance est présentée comme montant alors qu'un bon réglage la fait baisser (la latence inter-tokens), si bien que le lecteur ne sait pas dans quel sens juger son résultat."
+ },
+ {
+  "nom": "commande_multiligne_cassee",
+  "definition": "Une commande shell répartie sur plusieurs lignes n'a pas de caractère de continuation (\\), si bien que le lecteur qui copie le bloc obtient une erreur."
+ },
+ {
+  "nom": "mise_en_garde_repetee",
+  "definition": "La même précaution (vérifier le nom des options dans la documentation de sa version) revient dans plusieurs sections, ce qui dilue son importance et alourdit la lecture."
+ },
+ {
+  "nom": "convention_de_masque_inversee",
+  "definition": "Le sens du 0 est inversé entre la formule (0 = position autorisée) et la figure ou la phrase qui la commente (0 = position masquée), si bien que le lecteur ne sait plus quelle valeur signifie visible."
+ },
+ {
+  "nom": "renvoi_fichier_interne",
+  "definition": "Le texte renvoie à un dossier ou à un fichier de travail que le lecteur ne peut pas ouvrir, ce qui le prive du code annoncé."
+ },
+ {
+  "nom": "bibliotheque_non_precisee",
+  "definition": "Le code mélange deux syntaxes d'API (axis=-1 avec NumPy, dim=1 en méthode de tenseur) sans dire quelle bibliothèque est utilisée, ce qui empêche le lecteur de savoir quelle écriture reprendre."
+ },
+ {
+  "nom": "exemple_hors_fil_conducteur",
+  "definition": "Un exemple tiré d'un autre domaine (remboursement de commande, capitales) surgit alors que tout l'article suit le jeu de données de films, sans signalement, si bien que le lecteur ne sait pas s'il doit transposer l'exemple à son propre cas."
+ },
+ {
+  "nom": "ordre_raisonnement_score_inverse",
+  "definition": "Le prompt demande de fournir le raisonnement avant le score, alors que le schéma Pydantic déclare le score avant le raisonnement, ce qui brouille le lecteur sur l'ordre attendu de la réponse du juge."
+ },
+ {
+  "nom": "consigne_contredit_texte",
+  "definition": "La consigne du juge contredit le texte : celui-ci dit que le juge ne doit pas évaluer la vérité du monde mais seulement l'ancrage dans les documents, alors que le prompt lui demande de contrôler la réponse contre les connaissances établies et les données vérifiables."
+ },
+ {
+  "nom": "critere_filtre_different_du_code",
+  "definition": "Le critère de filtrage annoncé dans le texte (réponse finale correcte) ne correspond pas à celui du pseudo-code (note d'un modèle de récompense au-dessus d'un seuil), si bien que le lecteur ne sait pas quel critère appliquer."
+ },
+ {
+  "nom": "framework_melange",
+  "definition": "Le texte enchaîne des blocs de code écrits avec PyTorch, Keras puis le Trainer de Hugging Face sans dire comment ces morceaux s'articulent ni lequel reprendre, si bien que le lecteur ne sait pas quelle chaîne suivre pour sa propre boucle."
+ },
+ {
+  "nom": "metrique_inadaptee_au_modele",
+  "definition": "Une métrique de classification (matrice de confusion) est proposée pour juger un modèle qui produit du texte token par token, si bien que le lecteur ne sait pas comment mesurer la ressemblance entre élève et enseignant."
+ },
+ {
+  "nom": "attribution_vague",
+  "definition": "Un constat est attribué à « des études » sans qu'aucune source ne soit située, si bien que le lecteur ne peut pas vérifier l'affirmation ni savoir d'où elle vient."
+ },
+ {
+  "nom": "grandeur_comparee_differente_du_code",
+  "definition": "Le texte dit que la perte compare les logits des deux modèles, alors que le code la calcule sur des distributions de probabilités obtenues par softmax, si bien que le lecteur ne sait pas quelle grandeur est réellement comparée."
+ },
+ {
+  "nom": "code_sans_lien_avec_section",
+  "definition": "Le bloc de code placé dans une section ne montre pas la procédure annoncée (ici la sélection des k experts), mais des opérations tensorielles génériques, si bien que le lecteur ne voit pas où ce mécanisme est codé."
+ },
+ {
+  "nom": "terme_de_regulation_absent",
+  "definition": "Le titre de section annonce une perte qui régule la répartition des experts, mais aucune pénalité ni formule n'est écrite, si bien que le lecteur ne sait pas comment le routeur est corrigé."
+ },
+ {
+  "nom": "diagnostic_contredit_symptome",
+  "definition": "Le symptôme décrit (les deux pertes qui baissent) est associé à un diagnostic (sous-apprentissage) qui le contredit, si bien que le lecteur ne sait plus comment lire ses courbes."
+ },
+ {
+  "nom": "etape_masquee_dans_code",
+  "definition": "Une étape annoncée dans le texte (remise à zéro des gradients) est remplacée par des points de suspension dans le bloc de code, si bien que le lecteur ne sait pas où la placer."
+ },
+ {
+  "nom": "commande_notebook_non_precisee",
+  "definition": "Un bloc de code commence par une commande %pip propre aux notebooks Jupyter sans que le texte le signale, si bien que le lecteur qui copie le bloc dans un script Python obtient une erreur de syntaxe."
+ },
+ {
+  "nom": "evaluation_circulaire",
+  "definition": "Les réponses de référence du jeu d'évaluation sont produites par le pipeline qu'on cherche à évaluer, si bien que le lecteur ne voit plus à quelle vérité indépendante la mesure est comparée."
+ },
+ {
+  "nom": "juge_identique_au_generateur",
+  "definition": "Le texte recommande un juge différent du LLM de génération, mais le code évalue avec le même modèle que celui qui produit les réponses, si bien que le lecteur ne sait plus quelle règle suivre."
+ },
+ {
+  "nom": "phrase_de_repli_differente",
+  "definition": "La phrase de secours annoncée dans le texte (« Je ne sais pas ») diffère de celle écrite dans le prompt (« I don't know »), si bien que le lecteur ne sait pas quelle réponse attendre du modèle."
+ },
+ {
+  "nom": "cas_intermediaire_non_traite",
+  "definition": "Le texte définit trois classes de documents (correct, incorrect, ambigu) mais ne dit jamais quelle action suit le cas ambigu, si bien que le lecteur ne sait pas comment le traiter."
+ },
+ {
+  "nom": "modele_moe_non_nomme",
+  "definition": "L'introduction promet de télécharger un modèle MoE, mais le guide ne nomme aucun modèle de ce type et n'utilise que des modèles denses dans ses commandes, si bien que le lecteur ne sait pas lequel télécharger."
+ },
+ {
+  "nom": "commande_bloquante_non_signalee",
+  "definition": "Une commande du bloc de code (ollama serve) reste active et bloque le terminal sans que le texte précise de l'ouvrir dans une autre fenêtre, si bien que les commandes suivantes ne s'exécutent jamais pour le lecteur qui copie le bloc tel quel."
+ },
+ {
+  "nom": "installation_incomplete",
+  "definition": "Les paquets nécessaires aux exemples (statsmodels, ISLP) ne sont ni listés comme à installer ni accompagnés d'une commande d'installation, si bien que le lecteur ne peut pas lancer le code."
+ },
+ {
+  "nom": "prediction_hors_plage_observee",
+  "definition": "Le code de prédiction utilise des valeurs (de -3 à 3) qui sortent de la plage des données, alors que le texte met en garde contre l'extrapolation, si bien que le lecteur ne sait pas quelles valeurs fournir."
+ },
+ {
+  "nom": "affirmation_inexacte",
+  "definition": "Une règle générale est présentée comme vraie (un seul manquant bloque tout calcul de moyenne) alors que le code utilisé l'ignore, si bien que le lecteur comprend mal le comportement de l'outil."
+ },
+ {
+  "nom": "config_contredit_conseil",
+  "definition": "L'exemple de configuration cible toutes les projections d'attention et des experts alors que le texte conseille de commencer par l'attention seule, si bien que le lecteur ne sait pas quelle liste de modules reprendre."
+ },
+ {
+  "nom": "reglages_hors_code",
+  "definition": "Des réglages d'entraînement (taux d'apprentissage, taille de lot, warmup) sont annoncés comme ceux de l'exemple sans apparaître dans le bloc de code montré, si bien que le lecteur ne peut pas les retrouver ni les vérifier."
+ },
+ {
+  "nom": "hypothese_precision_memoire",
+  "definition": "Le calcul de mémoire suppose des poids en pleine précision et annonce un échec sur 16 Go alors que 15 Go y tiennent et que la solution charge le modèle en 4 bits, si bien que le lecteur ne sait pas quel chiffre retenir."
+ },
+ {
+  "nom": "parametre_inutilise",
+  "definition": "Une fonction reçoit un paramètre (charger_en_4bit) qui n'est jamais utilisé, ce qui laisse croire au lecteur qu'il existe un choix alors que le comportement est toujours le même."
+ },
+ {
+  "nom": "double_configuration_adaptateur",
+  "definition": "Les adaptateurs LoRA sont déclarés à deux endroits (get_peft_model puis peft_config passé au SFTTrainer), si bien que le lecteur ne sait pas s'il doit configurer LoRA une seule fois."
+ },
+ {
+  "nom": "regle_tirage_non_decrite",
+  "definition": "La section sur la température annonce que le cible décide sur les probabilités et que la sortie reste la sienne, mais ne décrit pas la règle d'acceptation avec tirage aléatoire et la renvoie à plus tard, si bien que le lecteur ne sait pas comment le cible valide un token tiré au hasard."
+ },
+ {
+  "nom": "repere_de_code_orphelin",
+  "definition": "Un marqueur de renvoi comme « # (1) » apparaît dans un bloc de code sans qu'aucune explication numérotée ne lui corresponde, si bien que le lecteur ne sait pas à quoi il se rapporte."
+ },
+ {
+  "nom": "mesure_decrite_sans_formule",
+  "definition": "Une grandeur clé, ici la qualité de représentation, n'est décrite que comme une distance visuelle sans formule ni valeur de lecture, si bien que le lecteur ne peut ni la calculer ni la comparer d'une variable à l'autre."
+ },
+ {
+  "nom": "terme_technique_detourne",
+  "definition": "Un mot technique au sens précis (« contribution ») sert à désigner une autre grandeur (la position de la pointe sur un axe), si bien que le lecteur ne sait pas quelle mesure il doit réellement lire."
+ },
+ {
+  "nom": "equation_incomplete",
+  "definition": "L'équation affichée pour un sous-groupe omet un prédicteur présent dans le modèle, si bien que le lecteur ne peut pas reproduire la prédiction avec les coefficients donnés."
+ },
+ {
+  "nom": "non_significatif_pris_pour_nul",
+  "definition": "Une p-value non significative est lue comme une absence d'effet ou d'information alors qu'elle ne prouve pas que la variable est inutile, si bien que le lecteur écarte à tort une variable."
+ },
+ {
+  "nom": "code_juste_puis_faux",
+  "definition": "Une même expression de code est présentée comme la bonne implémentation dans une section puis comme une erreur dans une autre, si bien que le lecteur ne sait plus s'il doit la reprendre."
+ },
+ {
+  "nom": "forme_de_sortie_contradictoire",
+  "definition": "La forme de sortie de l'attention est donnée comme n × dᵥ dans l'essentiel, puis comme identique à celle de l'entrée dans la vérification, si bien que le lecteur ne sait pas quelle dimension attendre."
+ },
+ {
+  "nom": "temperature_grandeur_instable",
+  "definition": "La température est appliquée aux prédictions brutes dans un bloc de code puis aux probabilités passées au logarithme dans un autre, sans dire que ces deux écritures sont équivalentes, si bien que le lecteur ne sait pas à quelle grandeur l'appliquer."
+ },
+ {
+  "nom": "contenu_invite_different_du_code",
+  "definition": "Le texte décrit le contenu de l'invite de réflexion (instruction d'origine, demande d'une réponse concise) que la requête construite par le code ne contient pas, si bien que le lecteur ne sait pas quoi reprendre."
+ },
+ {
+  "nom": "commentaire_code_desynchronise",
+  "definition": "Un commentaire du bloc de code renvoie à une fonction (call_model) qui n'existe nulle part dans ce bloc, si bien que le lecteur cherche en vain l'aide qu'on lui décrit."
+ },
+ {
+  "nom": "accroche_contredit_mecanisme",
+  "definition": "L'accroche dit que l'agent repart de zéro après un échec, alors que la suite explique que ses réflexions s'accumulent et sont relues, si bien que le lecteur ne sait pas si l'agent garde une mémoire."
+ },
+ {
+  "nom": "passages_fusionnes_sans_separateur",
+  "definition": "Le texte annonce deux passages récupérés, mais le code les colle bout à bout dans un seul élément sans séparateur, si bien que le lecteur ne voit plus où finit le premier passage."
+ },
+ {
+  "nom": "exemple_de_code_absent",
+  "definition": "Un exemple de classe est décrit dans le texte (le contrat MyFoodPrefs, l'héritage multiple de MyClassC) sans que son bloc de code soit montré, si bien que le lecteur ne peut ni le lire ni le reproduire."
+ },
+ {
+  "nom": "gras_imbrique",
+  "definition": "Un gras placé à l'intérieur d'un autre gras ferme le premier trop tôt, si bien que le rendu affiche des astérisques ou un passage en gras tronqué."
+ },
+ {
+  "nom": "question_assistant_residuelle",
+  "definition": "Une question adressée à l'assistant (« Veux-tu que je détaille… ») reste en fin d'article, ce qui sort le lecteur du texte et lui fait croire à une conversation."
+ },
+ {
+  "nom": "unite_entrainement_confondue",
+  "definition": "Époques, itérations et mini-lots sont employés comme s'ils comptaient la même chose, alors que le code compte des itérations sur tout le jeu de données, si bien que le lecteur ne sait pas quoi augmenter pour allonger l'entraînement."
+ },
+ {
+  "nom": "constante_non_justifiee",
+  "definition": "Un coefficient de calcul (multiplier le nombre d'époques par 1,2) est appliqué dans le code sans règle ni explication, si bien que le lecteur ne sait pas s'il doit le reprendre."
+ },
+ {
+  "nom": "critere_annonce_non_mesure",
+  "definition": "Le texte dit reconnaître la correction à la baisse de l'erreur d'entraînement, mais le code ne mesure que l'erreur sur le jeu de test, si bien que le lecteur ne voit pas où lire ce signal."
+ },
+ {
+  "nom": "sens_de_notation_oppose",
+  "definition": "Le juge note le degré d'hallucination (1 = pire), alors que les seuils de lecture portent sur la fidélité (plus haut = mieux) sans relier les deux échelles, si bien que le lecteur ne sait pas dans quel sens lire son score."
+ },
+ {
+  "nom": "mecanisme_sans_nom",
+  "definition": "Un mécanisme est décrit (jeton de support, évaluateur de pertinence) sans qu'aucun nom de méthode ou d'architecture ne soit donné, si bien que le lecteur ne peut ni le retrouver ni le rechercher."
+ },
+ {
+  "nom": "hypothese_sur_mauvais_objet",
+  "definition": "L'hypothèse de normalité est attribuée aux données brutes alors qu'elle porte sur les résidus de la régression, si bien que le lecteur vérifie la mauvaise grandeur avec son histogramme."
+ },
+ {
+  "nom": "consigne_etape_non_expliquee",
+  "definition": "Le prompt demande au modèle une étape (analyser la complexité de chaque phrase) absente de la description du découpage, si bien que le lecteur ne sait pas à quoi sert cette analyse ni s'il doit la reprendre."
+ },
+ {
+  "nom": "jeu_de_test_different_entre_sections",
+  "definition": "Le jeu de test change de taille et d'origine entre deux sections (20 questions générées, puis un benchmark de 17 exemples pour les scores finaux) sans explication, si bien que le lecteur ne sait pas quel jeu de données les scores mesurent."
+ },
+ {
+  "nom": "perimetre_annonce_contredit_corps",
+  "definition": "Le texte annonce que l'article s'arrête à l'extraction, avec l'évaluation et le nettoyage présentés comme des étapes ultérieures, alors que les sections de dédoublonnage et de contrôle qualité traitent précisément ces étapes, si bien que le lecteur ne sait plus ce que couvre réellement l'article."
+ },
+ {
+  "nom": "relation_non_ecrite",
+  "definition": "Des relations utilisées par les requêtes (HAS_SLA, OF_TYPE) ou des nœuds (Company, ClauseType) ne sont jamais créés par le code d'import, si bien que le lecteur qui copie les fonctions obtient des résultats vides."
+ },
+ {
+  "nom": "syntaxe_shell_non_precisee",
+  "definition": "Un bloc de commande en syntaxe bash (caractère de continuation \\, variable $HOME) est donné sans préciser le shell, si bien que le lecteur sous PowerShell ne peut pas le copier tel quel."
+ },
+ {
+  "nom": "contradiction_interne",
+  "definition": "Deux passages du même article donnent des conseils opposés sur un même cas (GraphRAG sous-performe sur les questions abstraites, puis est recommandé pour les questions de thème), si bien que le lecteur ne sait plus quand utiliser la méthode."
+ },
+ {
+  "nom": "sens_de_relation_inverse",
+  "definition": "Le texte décrit une relation dans un sens (TensorFlow est relié à BERT) alors que la requête suit le sens inverse (Model vers Tool), si bien que le lecteur qui reproduit le graphe n'obtient pas le résultat attendu."
+ },
+ {
+  "nom": "seuils_volume_chevauches",
+  "definition": "Deux seuils de volume se recouvrent (pgvector jusqu'à des dizaines de millions de vecteurs, puis « au-delà de millions » pour une base dédiée), si bien que le lecteur ne sait pas quelle solution retenir pour un corpus de quelques millions à quelques dizaines de millions de vecteurs."
+ },
+ {
+  "nom": "reglage_sans_emplacement",
+  "definition": "Un réglage nécessaire (accès au modèle GPT-4o, taille des fragments) est annoncé sans indiquer où le renseigner dans le projet, si bien que le lecteur ne peut pas lancer l'indexation avec le réglage voulu."
+ },
+ {
+  "nom": "json_invalide_dans_consigne",
+  "definition": "La consigne donne un exemple de liste écrit avec des apostrophes simples, que json.loads ne sait pas lire, si bien que le lecteur qui copie le code obtient une erreur de décodage dès la première réponse de l'acteur."
+ },
+ {
+  "nom": "format_sortie_juge_absent",
+  "definition": "Le code lit la réponse du critique comme un JSON contenant best_score, selected et feedback, alors que la consigne ne décrit jamais ce format, si bien que le lecteur ne sait pas quoi demander au juge."
+ },
+ {
+  "nom": "lien_related_auto_reference",
+  "definition": "Le champ related contient l'entrée de l'article lui-même (l-approche-llm-as-a-judge-pour-mesurer-la-fidelite), si bien que le lecteur qui suit ce lien revient sur la page qu'il lit déjà."
+ },
+ {
+  "nom": "alternative_rejetee_sans_test",
+  "definition": "Une alternative (l'erreur quadratique) est écartée par un argument de principe, sans être appliquée à l'exemple du client, si bien que le lecteur ne voit pas concrètement en quoi elle noterait mal la réponse."
+ },
+ {
+  "nom": "notation_conventionnelle_detournee",
+  "definition": "Une lettre au sens conventionnel établi (σ pour la sigmoïde) désigne ici une autre fonction, le softmax, sans avertissement, ce qui surprend le lecteur qui connaît la convention."
+ },
+ {
+  "nom": "symbole_multi_role",
+  "definition": "Une même lettre (y, m) désigne une étiquette, un vecteur de scores, un nombre d'exemples ou un nombre de classes selon la formule, sans rappel, si bien que le lecteur ne sait plus ce que représente la variable."
+ },
+ {
+  "nom": "question_sans_reponse_dans_le_corps",
+  "definition": "Une question posée en cours de texte, comme faut-il garder les étiquettes réelles quand on distille, reçoit une réponse partielle ou absente, si bien que le lecteur ne sait pas quoi conclure sur ce point."
+ },
+ {
+  "nom": "cible_grandeur_instable",
+  "definition": "La cible de l'élève est décrite comme des logits dans le tableau et comme une distribution de probabilités dans le texte, si bien que le lecteur ne sait pas quelle grandeur l'élève doit réellement imiter."
+ },
+ {
+  "nom": "langage_de_bloc_incoherent",
+  "definition": "Un bloc de code est étiqueté « prompt » alors qu'il contient du code Python (imports Pydantic), si bien que le lecteur ne sait pas quel langage il lit ni comment le copier."
+ },
+ {
+  "nom": "commentaire_code_contredit_consigne",
+  "definition": "Le commentaire du code parle de « questions hypothétiques » alors que la consigne demande des questions factuelles et directes, si bien que le lecteur ne sait pas quel type de question attendre."
+ },
+ {
+  "nom": "exemple_introduit_puis_abandonne",
+  "definition": "L'exemple des avis clients classés en positif, neutre ou négatif est posé en début de section puis remplacé par un autre cas (questions-réponses Wikipédia) sans lien, si bien que le lecteur ne sait pas quel exemple suivre."
+ },
+ {
+  "nom": "etape_titre_non_developpee",
+  "definition": "Le titre annonce qu'il faut entraîner l'élève sur les exemples triés, mais le corps ne décrit ni la procédure d'entraînement ni le format des paires utilisées, si bien que le lecteur ne sait pas comment passer de l'exemple à l'élève."
+ },
+ {
+  "nom": "exemple_ignore_regle_posee",
+  "definition": "Le texte présente le tri comme indispensable juste avant, mais le code de l'exemple conserve toutes les paires générées sans aucun filtre, si bien que le lecteur ne voit pas comment appliquer ce conseil."
+ },
+ {
+  "nom": "seuil_sans_source",
+  "definition": "Des seuils chiffrés (70 % et 80 %) sont présentés comme des repères de production sans origine ni précision qu'ils dépendent du cas d'usage, si bien que le lecteur peut les prendre pour des normes établies."
+ },
+ {
+  "nom": "reponse_exemple_absente",
+  "definition": "L'exemple annonce une réponse sur la forêt amazonienne et donne un score de 6 affirmations sur 7, mais ni la réponse ni les affirmations ne sont montrées, si bien que le lecteur ne voit pas quelle affirmation a été jugée non étayée."
+ },
+ {
+  "nom": "sens_du_parametre_contradictoire",
+  "definition": "Le même paramètre (C) est présenté tantôt comme élargissant la marge, tantôt comme la rétrécissant, sans règle claire pour savoir dans quel sens le régler, si bien que le lecteur ne sait pas quel réglage choisir."
+ },
+ {
+  "nom": "promesse_de_simplicite_contredite",
+  "definition": "Le résumé annonce que le choix des paramètres se fait en une seule ligne de code, alors que le bloc montré occupe plusieurs lignes de mise en place, si bien que le lecteur s'attend à une opération plus simple qu'elle ne l'est."
+ },
+ {
+  "nom": "hypothese_mal_definie",
+  "definition": "L'exogénéité est réduite à « résidus centrés sur zéro », une condition que la méthode garantit déjà quand le modèle contient une constante, si bien que le lecteur croit vérifier une hypothèse qu'il ne teste pas."
+ },
+ {
+  "nom": "figure_partiellement_commentee",
+  "definition": "Une figure à plusieurs panneaux n'est commentée que pour certains d'entre eux, si bien que le lecteur ne sait pas quoi chercher dans les autres."
+ },
+ {
+  "nom": "decoupage_ordre_non_precise",
+  "definition": "Le texte ne dit pas si les exemples sont répartis au hasard ou par tranches (validation_split prend la fin des données sans mélange), si bien que le lecteur ignore quels exemples se retrouvent dans le jeu de validation."
+ },
+ {
+  "nom": "borne_metrique_inexacte",
+  "definition": "Le R² est présenté comme compris entre 0 et 1 sans préciser qu'il peut devenir négatif sur des données de test, si bien que le lecteur qui obtient une valeur négative ne sait pas l'interpréter."
+ },
+ {
+  "nom": "sortie_attendue_non_reproductible",
+  "definition": "Des valeurs de sortie attendues (R² d'entraînement de 0,95 et de test de 0,97) sont données sans que les données ni le niveau de bruit soient fournis, si bien que le lecteur ne peut pas vérifier qu'il obtient le même résultat."
+ },
+ {
+  "nom": "aveu_de_lacune",
+  "definition": "Des encadrés « Piège » rédigés à la première personne avouent une lacune de l'auteur (pas de définition formelle, pas d'architecture nommée) alors que le texte voisin présente la même notion comme acquise, si bien que le lecteur ne sait pas quelle affirmation retenir."
+ },
+ {
+  "nom": "poids_surinterprete",
+  "definition": "Un poids d'attention élevé est présenté comme preuve que le modèle s'appuie sur un mot, alors que la section finale avertit qu'un poids élevé ne prouve pas la compréhension, si bien que le lecteur ne sait pas quelle lecture retenir d'une carte de poids."
+ },
+ {
+  "nom": "nom_de_tache_decale",
+  "definition": "Le nom d'un exercice d'entraînement (prédiction de la phrase suivante) ne correspond pas à ce que l'exercice décrit juste après (deviner si deux phrases sont liées), ce qui fait douter le lecteur de ce qui est réellement appris."
+ },
+ {
+  "nom": "prerequis_modele_non_dit",
+  "definition": "Le code de reclassement suppose un modèle BERT doté d'une tête de classification déjà entraînée, mais le texte ne parle que d'un BERT préentraîné, ce qui fait croire au lecteur que les scores produits sont directement utilisables."
+ },
+ {
+  "nom": "risque_confondu_probabilite",
+  "definition": "Le risque instantané est présenté comme une « chance » que l'événement survienne, alors que c'est un taux par unité de temps qui peut dépasser 1, si bien que le lecteur le prend à tort pour une probabilité."
+ },
+ {
+  "nom": "grandeur_mal_nommee",
+  "definition": "Une grandeur est désignée par un nom qui ne correspond pas à ce qu'elle mesure (mpg, miles par gallon, qui mesure une autonomie, est appelée « consommation »), si bien que le lecteur risque de lire ses valeurs dans le mauvais sens."
+ },
+ {
+  "nom": "exemple_change_entre_intro_et_corps",
+  "definition": "L'exemple posé dans l'introduction (presse et radio) reprend dans le corps avec un prédicteur en plus (télévision) sans que le texte le signale, si bien que le lecteur ne sait pas s'il s'agit du même cas."
+ },
+ {
+  "nom": "marqueur_source_residuel",
+  "definition": "Des marqueurs de traçabilité du type <!--src:S063--> restent dans le corps de l'article, si bien que tout affichage qui ne masque pas les commentaires HTML laisse au lecteur des codes incompréhensibles au milieu du texte."
+ },
+ {
+  "nom": "echelle_de_notation_instable",
+  "definition": "Le juge est présenté tantôt avec un verdict binaire (0 ou 1), tantôt avec un score continu de 0 à 1, sans dire quelle échelle retenir, si bien que le lecteur ne sait pas à quoi comparer son résultat."
+ },
+ {
+  "nom": "convention_de_calcul_incoherente",
+  "definition": "Une même grandeur statistique est calculée selon deux conventions différentes (variance avec n − 1, puis variance égale à 1 après standardisation sans précision), si bien que le lecteur qui refait le calcul n'obtient pas les valeurs annoncées."
+ },
+ {
+  "nom": "exemple_anglais_non_traduit",
+  "definition": "Un exemple est donné en anglais (la phrase « this food is good I love it » et le pronom « it ») sans traduction ni explication en français, si bien que le lecteur francophone ne voit pas quel mot désigne quel référent."
+ },
+ {
+  "nom": "egalite_mathematique_fausse",
+  "definition": "Une égalité de formule n'est pas juste : la probabilité d'une suite de mots est égalée à son seul dernier facteur conditionnel puis au produit complet, si bien que le lecteur qui refait le calcul ne retrouve pas la même valeur."
+ },
+ {
+  "nom": "repl_continuation_mal_marquee",
+  "definition": "Dans un exemple de session interactive, les lignes de suite d'un appel sur plusieurs lignes sont marquées >>> au lieu de ..., si bien que le lecteur qui recopie le bloc dans un interpréteur obtient une erreur de syntaxe."
+ },
+ {
+  "nom": "analogie_quantite_contredite",
+  "definition": "L'analogie de la bibliothèque n'ouvre qu'une seule fiche par question, alors que le modèle active huit experts par token, ce qui brouille le lecteur sur le nombre d'éléments sollicités."
+ },
+ {
+  "nom": "question_de_reference_absente",
+  "definition": "Un résultat est rapporté comme la réponse à « la même question » sans que cette question soit jamais énoncée, si bien que le lecteur ne sait pas à quoi le comparer."
+ },
+ {
+  "nom": "puces_mise_en_forme_incoherente",
+  "definition": "Les éléments d'une même liste à puces ne suivent pas la même mise en forme (certains débutent en gras, d'autres non), ce qui fausse le repère visuel entre des éléments comparables."
+ },
+ {
+  "nom": "contre_exemple_mal_construit",
+  "definition": "Le contre-exemple censé montrer qu'un ensemble n'est pas stable utilise un vecteur qui n'appartient pas à cet ensemble, si bien que le lecteur ne voit plus ce qui est réellement testé."
+ },
+ {
+  "nom": "definition_incomplete",
+  "definition": "Une définition présentée comme complète omet des règles requises (ici plusieurs axiomes d'un espace vectoriel), si bien que le lecteur croit qu'une structure suffit alors qu'elle ne suffit pas."
+ },
+ {
+  "nom": "notation_ensemble_degradee",
+  "definition": "L'ensemble des réels est écrit R2 ou R3 sans exposant ni symbole dédié, alors que les formules voisines utilisent LaTeX, si bien que le lecteur peut lire ces notations comme des noms de variables ou de mots."
+ },
+ {
+  "nom": "exemple_hors_condition",
+  "definition": "L'exemple censé illustrer le départage par la variance compare la moyenne et la médiane sans vérifier qu'elles sont toutes deux sans biais, si bien que le lecteur ne sait pas si le critère s'applique."
+ },
+ {
+  "nom": "simplification_presentee_comme_exacte",
+  "definition": "Une valeur idéalisée (0,5 pour chaque couleur à la roulette, alors que le zéro modifie légèrement les chances) est présentée comme exacte sans être signalée, si bien que le lecteur retient un chiffre faux pour le cas réel."
+ },
+ {
+  "nom": "contraste_non_developpe",
+  "definition": "Une section annoncée comme un contraste ne développe qu'un des deux termes (la probabilité conditionnelle tient en une phrase, sans formule ni exemple), si bien que le lecteur ne voit pas en quoi les deux notions diffèrent."
+ },
+ {
+  "nom": "commentaire_code_contradit_resultat",
+  "definition": "Un commentaire du bloc de code annonce un résultat (P(A ou B) = 1/2) que la ligne exécutée ne produit pas (2/3), si bien que le lecteur ne sait pas quelle valeur attendre en lançant le code."
+ },
+ {
+  "nom": "version_obsolete_sans_alternative",
+  "definition": "Un bloc de code est présenté comme valable seulement pour d'anciennes versions d'une bibliothèque, sans que la syntaxe à utiliser pour les versions actuelles soit donnée, si bien que le lecteur qui dispose d'une version récente ne sait pas comment reprendre le calcul."
+ },
+ {
+  "nom": "idee_repetee_entre_sections",
+  "definition": "Une même idée revient presque à l'identique dans deux sections distinctes, ce qui donne au lecteur l'impression de relire le même passage sans rien gagner."
+ },
+ {
+  "nom": "liste_annoncee_incomplete",
+  "definition": "La carte d'ensemble annonce des briques (recherche hybride, transformation de requête, étape de récupération) que le corps ne développe jamais, si bien que le lecteur ne sait pas à quoi elles servent."
+ },
+ {
+  "nom": "architecture_exemple_differente",
+  "definition": "Le bloc de code illustre les tailles de couches avec un classifieur récurrent (SentimentRNN) alors que la section et l'article décrivent des blocs transformeurs, si bien que le lecteur ne sait pas si ces réglages valent pour la pile qu'il découvre."
+ },
+ {
+  "nom": "renvoi_interne_inexact",
+  "definition": "Un renvoi interne (« le système de l'exemple du début ») désigne un élément qui ne se trouve pas à l'endroit annoncé, si bien que le lecteur ne retrouve pas le système mentionné."
+ },
+ {
+  "nom": "conclusion_surinterpretee",
+  "definition": "Le rejet de H0 au seuil de 5 % est présenté comme une incompatibilité absolue avec la proportion de 25 %, alors que le test ne fournit qu'un indice contre H0, si bien que le lecteur surestime la force de la conclusion."
+ },
+ {
+  "nom": "fonction_definie_non_testee",
+  "definition": "Une fonction est définie dans un bloc de code sans jamais être appelée ni sa sortie montrée, si bien que le lecteur ne voit pas qu'elle donne le même résultat que la version NumPy."
+ },
+ {
+  "nom": "vocabulaire_concavite_inverse",
+  "definition": "Le terme « concave » est employé pour la forme en ∪ (convexe) alors que le lecteur le comprend d'ordinaire pour la forme en ∩, ce qui inverse le sens de la notion et brouille la lecture du graphe."
+ },
+ {
+  "nom": "indentation_bloc_code",
+  "definition": "Toutes les lignes d'un bloc de code commencent par deux espaces en trop, si bien que le lecteur qui copie le code obtient une erreur d'indentation dès la première ligne."
+ },
+ {
+  "nom": "seuil_de_decision_different",
+  "definition": "La frontière est définie par un score égal à zéro dans le texte, mais le code la trace là où la prédiction vaut 0,5 sans expliquer cette conversion, si bien que le lecteur ne sait pas quel seuil retenir."
+ },
+ {
+  "nom": "modele_teste_non_nomme",
+  "definition": "Les exemples de réponses sont produits par un modèle (« gemma_lm », « un modèle plus récent ») que le texte ne nomme ni ne date, si bien que le lecteur ne sait pas quel modèle a répondu."
+ },
+ {
+  "nom": "code_fonction_decalee_du_texte",
+  "definition": "Le bloc de code calcule une autre fonction ou un autre intervalle que l'exemple du paragraphe qui le précède, si bien que le lecteur ne peut pas relier les résultats du code à l'exemple qu'il vient de lire."
+ },
+ {
+  "nom": "preuve_partielle_presentee_comme_complete",
+  "definition": "Un calcul présenté comme confirmant une propriété (ici un déterminant positif) ne suffit pas à la garantir sans les autres conditions, si bien que le lecteur croit qu'un seul nombre positif prouve la définie-positivité."
+ },
+ {
+  "nom": "chaine_mal_fermee",
+  "definition": "Une chaîne de caractères est mal fermée dans un bloc de code (guillemets triples suivis d'un guillemet en trop), si bien que le lecteur qui copie le code obtient une erreur de syntaxe dès le chargement."
+ },
+ {
+  "nom": "analogie_physique_inexacte",
+  "definition": "Une analogie physique (l'ombre d'une lampe posée au-dessus d'une table) présente une ombre comme une projection orthogonale, alors qu'une lampe proche produit une ombre oblique, si bien que le lecteur retient une image géométrique fausse."
+ },
+ {
+  "nom": "promesse_de_suite_non_tenue",
+  "definition": "Le texte renvoie à un développement ultérieur (« que nous verrons plus bas ») qui n'apparaît jamais, si bien que le lecteur attend une explication qui ne vient pas."
+ },
+ {
+  "nom": "numerotation_etapes_code",
+  "definition": "Les commentaires numérotés d'un bloc de code commencent à « 2 » sans « 1 », si bien que le lecteur se demande si une étape a été oubliée."
+ },
+ {
+  "nom": "etape_absente_du_code",
+  "definition": "Le texte décrit une étape de la procédure (réglage sur un ensemble de validation) que le code présenté ne réalise pas, si bien que le lecteur croit avoir suivi une méthode complète."
+ },
+ {
+  "nom": "candidat_retenu_non_compare",
+  "definition": "Une loi retenue comme la meilleure (moyenne 0,5, écart-type 0,5) n'est pas parmi les deux lois comparées dans le texte, si bien que le lecteur ne voit pas comment elle a été sélectionnée."
+ },
+ {
+  "nom": "origine_du_nom_inexacte",
+  "definition": "Le texte attribue le nom « logistique » à la transformation en log-cote, alors qu'il vient de la fonction logistique, si bien que le lecteur retient une origine fausse du nom du modèle."
+ },
+ {
+  "nom": "description_code_contredite",
+  "definition": "Le texte décrit le comportement d'un bloc de code (ici « déterministe ») alors que le code montré fait l'inverse (random.randint), si bien que le lecteur ne sait plus quelle est la véritable source du hasard."
+ },
+ {
+  "nom": "pourcentage_sans_base",
+  "definition": "Un pourcentage est donné sans la grandeur de référence dont il dépend (ici les ventes moyennes), si bien que le lecteur ne peut ni le recalculer ni juger son ampleur."
+ },
+ {
+  "nom": "generalite_contredite_par_condition",
+  "definition": "Une règle présentée comme valable « quelle que soit » la loi d'origine est restreinte plus loin par une condition (variance finie), si bien que le lecteur retient une règle trop large."
+ },
+ {
+  "nom": "notation_loi_ambigue",
+  "definition": "La loi de la moyenne est notée N(µ, σ/√n) alors que la notation usuelle N(µ, σ²) prend la variance comme second paramètre, si bien que le lecteur ne sait pas s'il faut lire un écart-type ou une variance."
+ },
+ {
+  "nom": "axes_du_tenseur_non_expliques",
+  "definition": "L'ordre des dimensions de l'entrée (lot, canaux, longueur) n'est jamais expliqué, si bien que le lecteur ne sait pas quoi lire dans la forme (10, 5, 3) du tenseur."
+ },
+ {
+  "nom": "poids_scalaire_sur_vecteur",
+  "definition": "Le texte décrit chaque mot, qui est un vecteur d'embedding, comme multiplié par un seul poids, alors que le noyau porte un poids par dimension et par canal, si bien que le lecteur ne voit pas comment le calcul s'applique à un vecteur."
+ },
+ {
+  "nom": "repartition_sans_chiffre",
+  "definition": "Une part du total (la majorité des poids d'un LLM, le rang de deuxième composant en taille) est affirmée sans aucun chiffre ni ordre de grandeur, si bien que le lecteur ne peut pas juger l'écart réel entre les composants."
+ },
+ {
+  "nom": "distance_similarite_confondues",
+  "definition": "Les notions de distance et de similarité sont employées comme synonymes, alors que la première diminue quand deux contenus se rapprochent et la seconde augmente, si bien que le lecteur ne sait pas dans quel sens lire un score."
+ },
+ {
+  "nom": "mecanisme_actif_partiel_absent",
+  "definition": "La notion centrale d'un modèle qui n'active qu'une partie de ses poids par token n'est ni décrite ni nommée, si bien que le lecteur ne sait pas quelles architectures réelles sont concernées."
+ },
+ {
+  "nom": "remede_attribue_au_mauvais_probleme",
+  "definition": "Le texte présente l'addition du LSTM comme protection contre les gradients explosifs alors qu'elle vise surtout les gradients évanescents, si bien que le lecteur retient un remède inexact pour l'instabilité de l'entraînement."
+ },
+ {
+  "nom": "relation_entre_portes_annoncee",
+  "definition": "Le texte dit que la porte de réinitialisation du GRU est reliée à la porte de mise à jour, mais les deux formules présentées sont indépendantes et la relation n'est jamais montrée, si bien que le lecteur ne voit pas comment les portes se combinent."
+ },
+ {
+  "nom": "dimensions_matrices_absentes",
+  "definition": "Les dimensions de la matrice de données X et des matrices U, S et V ne sont jamais indiquées, si bien que le lecteur ne sait pas quelle forme attendre ni si l'identité UᵀU = I porte sur une matrice carrée ou non."
+ },
+ {
+  "nom": "avantage_technique_sans_mecanisme",
+  "definition": "L'avantage de stabilité numérique de la SVD est affirmé sans dire pourquoi le calcul explicite de la covariance la dégrade, si bien que le lecteur ne peut ni le vérifier ni le transposer à d'autres cas."
+ },
+ {
+  "nom": "analogie_orientation_inversee",
+  "definition": "L'analogie de l'ombre place la lumière le long des axes de plus grande variance, ce qui fait croire que l'ombre garde l'étirement du nuage, alors que c'est la direction la moins dispersée qui doit être écartée."
+ },
+ {
+  "nom": "donnee_manquante_au_calcul",
+  "definition": "Un résultat chiffré (une précision de 0,08) dépend d'une donnée absente du texte (le nombre total de fraudes), si bien que le lecteur ne peut pas le refaire."
+ },
+ {
+  "nom": "boucle_qualifiee_a_contresens",
+  "definition": "Une boucle qui amplifie l'erreur (le contenu inventé qui revient dans les corpus) est nommée « rétroaction négative », alors que ce terme désigne une boucle qui corrige, si bien que le lecteur comprend l'inverse du mécanisme décrit."
+ },
+ {
+  "nom": "symbole_non_defini",
+  "definition": "Une lettre de formule (h dans P(w | h), V pour le vocabulaire) est utilisée sans jamais être définie, si bien que le lecteur ne sait pas ce qu'elle représente."
+ },
+ {
+  "nom": "schema_correspondance_incoherente",
+  "definition": "Le triangle associe chaque côté à une métrique alors qu'il y a quatre métriques, dont deux rattachées au même sommet, si bien que le lecteur ne sait plus où ranger chacune d'elles."
+ },
+ {
+  "nom": "numerotation_axes_incoherente",
+  "definition": "Le vecteur de la figure est étiqueté u2 tout en étant décrit comme la direction principale du nuage, alors que le texte présente le premier axe comme celui qui capte le plus de variance, si bien que le lecteur ne sait pas quel axe porte le numéro 1."
+ },
+ {
+  "nom": "base_de_variance_implicite",
+  "definition": "Un pourcentage de variance est calculé sur la seule somme des composantes affichées, sans dire que les données n'ont que ces dimensions, si bien que le lecteur prend 93 % pour une part de la variance totale réelle."
+ },
+ {
+  "nom": "distances_visuelles_trompeuses",
+  "definition": "Le texte présente la proximité entre amas d'un nuage t-SNE ou UMAP comme une mesure fiable de similarité, sans prévenir que ces distances globales ne sont pas interprétables, si bien que le lecteur risque de mal lire le graphique."
+ },
+ {
+  "nom": "affirmation_surgarantie",
+  "definition": "Une consigne est présentée comme garantissant la fidélité du modèle, alors qu'un prompt ne fait que l'orienter, si bien que le lecteur croit à une protection absolue."
+ },
+ {
+  "nom": "definition_qui_derive",
+  "definition": "L'exactitude est définie d'abord comme la concordance avec une vérité extérieure, puis comme une réponse correcte et complète à la question, si bien que le lecteur ne sait plus quel critère mesurer."
+ },
+ {
+  "nom": "compromis_penalite_non_explique",
+  "definition": "L'article présente la pénalité comme une façon de stabiliser les coefficients sans dire qu'elle introduit un biais, si bien que le lecteur ne voit pas le compromis qui justifie de régler λ, et la mention « le biais reste faible » dans le tableau reste sans explication."
+ },
+ {
+  "nom": "nom_de_variable_trompeur",
+  "definition": "La variable regressionRidgeCV contient en fait un ElasticNetCV, alors que le texte parle de régression Ridge sans mentionner RidgeCV, si bien que le lecteur ne sait pas quel estimateur il copie."
+ },
+ {
+  "nom": "categories_non_exclusives",
+  "definition": "Le test de la section « La question de test pour trancher » ne dit pas quoi faire quand une phrase est à la fois fausse dans le monde et non soutenue par le texte, alors que l'article affirme qu'une réponse peut relever des deux cas, si bien que le lecteur ne sait pas quelle étiquette retenir."
+ },
+ {
+  "nom": "grille_absente_du_juge",
+  "definition": "La grille en trois cas (intrinsèque, extrinsèque, soutenue) est proposée pour un juge LLM, mais la consigne ne lui demande qu'un score continu sans jamais indiquer le type d'erreur, si bien que le lecteur ne peut pas appliquer la grille automatiquement."
+ },
+ {
+  "nom": "exemple_matrice_singuliere",
+  "definition": "L'exemple numérique de la section QR utilise une matrice singulière (lignes proportionnelles), où R⁻¹ n'existe pas, si bien que le lecteur qui recopie le code obtient une erreur ou un résultat qui ne résout pas le système."
+ },
+ {
+  "nom": "condition_textuelle_ignoree_par_code",
+  "definition": "Le texte pose une condition d'application (ne redécouper que les sections trop longues) que le bloc de code ne respecte pas, si bien que le lecteur ne sait pas quelle règle appliquer."
+ },
+ {
+  "nom": "titre_metadonnee_discordant",
+  "definition": "Le titre déclaré dans les métadonnées de l'article diffère du titre H1 affiché en tête de page, si bien que le lecteur et les moteurs de recherche voient deux formulations pour le même article."
+ },
+ {
+  "nom": "critere_de_choix_contredit",
+  "definition": "Le texte annonce qu'un seul critère (l'accès à l'enseignant) guide le choix d'une méthode, mais la troisième famille est recommandée selon la structure des données et absente de la liste de décision, si bien que le lecteur ne sait plus quel critère appliquer."
+ },
+ {
+  "nom": "trace_explication_incomplete",
+  "definition": "L'explication d'une trace de session annonce une seule ligne de réponse sans préfixe alors que la question répétée figure aussi sans préfixe, si bien que le lecteur ne sait pas quelle ligne lire comme réponse du modèle."
+ },
+ {
+  "nom": "exemple_hors_domaine_annonce",
+  "definition": "Une section annonce des exemples propres au domaine du titre (doses, diagnostics, droit) mais ne montre qu'un exemple d'un autre domaine ou aucun cas concret, si bien que le lecteur ne voit pas la transposition promise."
+ },
+ {
+  "nom": "enumeration_partielle_presentee_comme_complete",
+  "definition": "Le texte présente une liste de critères comme ce qui précise un concept, mais en énonce moins que la grille réellement fournie juste après, si bien que le lecteur croit connaître tous les critères."
+ },
+ {
+  "nom": "categorie_sans_cas_concret",
+  "definition": "Une catégorie d'erreur est décrite de façon abstraite (références ou URL fabriquées) sans aucun cas concret, alors que l'article promet des exemples, si bien que le lecteur ne voit pas à quoi ressemble ce type d'erreur."
+ },
+ {
+  "nom": "lien_causal_non_fonde",
+  "definition": "Une phrase relie deux faits par un lien de cause qui ne tient pas, si bien que le lecteur retient une explication fausse du phénomène décrit."
+ },
+ {
+  "nom": "legende_citee_a_tort",
+  "definition": "Le texte attribue à la légende d'une figure une précision qu'elle ne contient pas, si bien que le lecteur cherche en vain cette information dans le schéma."
+ },
+ {
+  "nom": "chiffre_du_fil_rouge_contredit",
+  "definition": "Un chiffre d'exemple (100 Go de poids sur un B200) contredit la taille du modèle du fil rouge (671 Go en FP8), si bien que le lecteur ne sait plus combien de mémoire le modèle occupe réellement."
+ },
+ {
+  "nom": "consigne_de_format_variante",
+  "definition": "Deux versions légèrement différentes de la même consigne de format (« AVEC » ou « PAR », « BLOCS » ou « BLOC ») sont données sans dire laquelle reprendre, si bien que le lecteur hésite sur la formulation exacte à utiliser."
+ },
+ {
+  "nom": "donnees_source_absentes",
+  "definition": "Le code lit un fichier de données (cleaned_data.csv) que le texte ne décrit ni ne fournit, si bien que le lecteur ne peut pas exécuter l'exemple."
+ },
+ {
+  "nom": "encadre_de_synthese_surgeneralise",
+  "definition": "L'encadré « À retenir » présente comme certaine une règle (une erreur d'entraînement haute signale un modèle qui ne capte pas la structure) que le corps nuance en citant un entraînement incomplet, si bien que le lecteur retient une règle trop absolue."
+ },
+ {
+  "nom": "dense_represente_comme_experts",
+  "definition": "Le schéma du modèle dense découpe le calcul en trois experts alors qu'un modèle dense n'a pas d'experts, si bien que le lecteur confond l'architecture dense avec un MoE."
+ },
+ {
+  "nom": "memoire_inference_pour_entrainement",
+  "definition": "Le calcul de mémoire ne retient que les poids du modèle alors que l'article traite du coût d'entraînement, si bien que le lecteur sous-estime la mémoire réellement nécessaire."
+ },
+ {
+  "nom": "points_suspension_dans_code",
+  "definition": "Des points de suspension (...) dans un bloc de code remplacent des lignes non écrites, si bien que le lecteur qui copie le bloc ne peut pas le faire fonctionner tel quel."
+ }
+]
