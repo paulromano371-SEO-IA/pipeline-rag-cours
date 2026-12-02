@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Description d'une formule mathématique d'affichage en langage naturel, via
 un appel `claude -p` headless texte seul (voir
 `_claude_code_client.run_claude_code`).
@@ -26,6 +39,7 @@ from _claude_code_client import (
     parse_batch_response,
     run_claude_code,
 )
+from usage_log import record_usage
 
 DEFAULT_TIMEOUT = 120
 MODEL = "claude-haiku-5-5"
@@ -63,7 +77,7 @@ class FormulaDescriptionError(RuntimeError):
     pass
 
 
-def describe_formula(formula_block: str, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT) -> str:
+def describe_formula(formula_block: str, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT, usage_sink: list | None = None) -> str:
     """Retourne la description en langage naturel de `formula_block` (le
     LaTeX complet, délimiteurs `$$...$$`/`\\[...\\]`/environnement inclus).
 
@@ -74,10 +88,12 @@ def describe_formula(formula_block: str, *, model: str | None = None, timeout: i
     last_error: str | None = None
 
     for _ in range(MAX_FORMAT_RETRIES + 1):
+        meta: dict = {}
         try:
-            result = run_claude_code(_SYSTEM_PROMPT, formula_block, model=model or MODEL, timeout=timeout, effort=EFFORT)
+            result = run_claude_code(_SYSTEM_PROMPT, formula_block, model=model or MODEL, timeout=timeout, effort=EFFORT, meta=meta)
         except ClaudeCodeCallError as exc:
             raise FormulaDescriptionError(str(exc)) from exc
+        record_usage(usage_sink, meta)
 
         description = clean_plain_text_response(result)
         if not description:
@@ -96,7 +112,7 @@ def describe_formula(formula_block: str, *, model: str | None = None, timeout: i
     raise FormulaDescriptionError(f"{last_error} (échec après {MAX_FORMAT_RETRIES + 1} tentative(s))")
 
 
-def describe_formula_batch(formula_blocks: list[str], *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT) -> list[str]:
+def describe_formula_batch(formula_blocks: list[str], *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT, usage_sink: list | None = None) -> list[str]:
     """Décrit plusieurs formules EN UN SEUL appel `claude -p` (voir
     `_claude_code_client.MAX_GROUP_SIZE` pour la taille maximale d'un
     groupe) — réduit le nombre d'allers-retours séquentiels sur un document
@@ -112,10 +128,12 @@ def describe_formula_batch(formula_blocks: list[str], *, model: str | None = Non
     last_error: str | None = None
 
     for _ in range(MAX_FORMAT_RETRIES + 1):
+        meta: dict = {}
         try:
-            result = run_claude_code(_BATCH_SYSTEM_PROMPT, input_text, model=model or MODEL, timeout=timeout, effort=EFFORT)
+            result = run_claude_code(_BATCH_SYSTEM_PROMPT, input_text, model=model or MODEL, timeout=timeout, effort=EFFORT, meta=meta)
         except ClaudeCodeCallError as exc:
             raise FormulaDescriptionError(str(exc)) from exc
+        record_usage(usage_sink, meta)
 
         descriptions = parse_batch_response(result, n)
         if descriptions is None:

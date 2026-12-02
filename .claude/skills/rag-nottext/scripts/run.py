@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Etape /rag-nottext : decrit en langage naturel (et OCRise/transcrit si
 pertinent) chaque element non-textuel de pivot.md — images, blocs de code,
 formules d'affichage deja en LaTeX — extrait/produit par /rag-extraction, et
@@ -85,6 +98,7 @@ from code_description import CodeDescriptionError, describe_code_batch
 from formula_description import FormulaDescriptionError, describe_formula_batch
 from image_classifier import classify
 from image_vision import ImageVisionError, describe_image
+import usage_log
 from ocr_formula import extract_latex
 from ocr_general import extract_text
 
@@ -142,7 +156,7 @@ def _new_entry(entry_type: str | None, identifiant: str) -> dict:
     }
 
 
-def _process_image(image_line: str, work_dir: Path, *, model: str | None) -> dict:
+def _process_image(image_line: str, work_dir: Path, *, model: str | None, usage_sink: list | None = None) -> dict:
     identifiant = _hash_id(image_line)
     match = _IMAGE_LINE_RE.match(image_line)
     if not match:
@@ -178,7 +192,7 @@ def _process_image(image_line: str, work_dir: Path, *, model: str | None) -> dic
     entry["type"] = "image_formule" if categorie == "formule" else "image_generale"
 
     try:
-        entry["description"] = describe_image(image_path, categorie, model=model)
+        entry["description"] = describe_image(image_path, categorie, model=model, usage_sink=usage_sink)
     except ImageVisionError as exc:
         entry["erreur"] = f"description: {exc}"
         return entry
@@ -200,7 +214,7 @@ def _process_image(image_line: str, work_dir: Path, *, model: str | None) -> dic
     return entry
 
 
-def _process_code_group(code_blocks: list[str], *, model: str | None) -> list[dict]:
+def _process_code_group(code_blocks: list[str], *, model: str | None, usage_sink: list | None = None) -> list[dict]:
     """Traite jusqu'a `MAX_GROUP_SIZE` blocs de code EN UN SEUL appel
     `claude -p` (voir `code_description.describe_code_batch`) — retourne les
     entrees dans le MEME ORDRE que `code_blocks`. Un echec de l'appel groupe
@@ -212,7 +226,7 @@ def _process_code_group(code_blocks: list[str], *, model: str | None) -> list[di
     for entry, block in zip(entries, code_blocks):
         entry["original"] = block
     try:
-        descriptions = describe_code_batch(code_blocks, model=model)
+        descriptions = describe_code_batch(code_blocks, model=model, usage_sink=usage_sink)
     except CodeDescriptionError as exc:
         for entry in entries:
             entry["erreur"] = f"description (groupe de {len(code_blocks)}): {exc}"
@@ -222,14 +236,14 @@ def _process_code_group(code_blocks: list[str], *, model: str | None) -> list[di
     return entries
 
 
-def _process_formula_group(formula_blocks: list[str], *, model: str | None) -> list[dict]:
+def _process_formula_group(formula_blocks: list[str], *, model: str | None, usage_sink: list | None = None) -> list[dict]:
     """Symetrique de `_process_code_group` pour les formules — voir
     `formula_description.describe_formula_batch`."""
     entries = [_new_entry("formule_texte", _hash_id(b)) for b in formula_blocks]
     for entry, block in zip(entries, formula_blocks):
         entry["original"] = block
     try:
-        descriptions = describe_formula_batch(formula_blocks, model=model)
+        descriptions = describe_formula_batch(formula_blocks, model=model, usage_sink=usage_sink)
     except FormulaDescriptionError as exc:
         for entry in entries:
             entry["erreur"] = f"description (groupe de {len(formula_blocks)}): {exc}"
@@ -325,6 +339,7 @@ def _process_batch(
     model: str | None,
     done_counts: dict[str, int],
     total_counts: dict[str, int],
+    usage_sink: list | None = None,
 ) -> list[dict]:
     """Traite `batch` et retourne les entrees dans le MEME ORDRE que `batch`
     (ordre du document) — indispensable pour que `_apply_replacements`
@@ -358,7 +373,7 @@ def _process_batch(
             print(f"Traitement d'un groupe de {len(group)} {label} :")
             for i in group:
                 print(f"  [{i}] {_preview(batch[i].text)}")
-            entries = process_group([batch[i].text for i in group], model=model)
+            entries = process_group([batch[i].text for i in group], model=model, usage_sink=usage_sink)
             for i, entry in zip(group, entries):
                 _print_entry_result(entry)
                 results[i] = entry
@@ -369,7 +384,7 @@ def _process_batch(
     image_indices = [i for i, b in enumerate(batch) if b.kind == "image"]
     for i in image_indices:
         print(f"Traitement image : {_preview(batch[i].text)}")
-        entry = _process_image(batch[i].text, work_dir, model=model)
+        entry = _process_image(batch[i].text, work_dir, model=model, usage_sink=usage_sink)
         _print_entry_result(entry)
         results[i] = entry
         if not entry["erreur"]:
@@ -713,9 +728,17 @@ def main() -> int:
     batch = pending_blocks if args.batch_size is None else pending_blocks[: args.batch_size]
 
     print(f"--- Lot en cours : {len(batch)} element(s) sur {len(pending_blocks)} restant(s) ---")
-    new_entries = _process_batch(
-        batch, work_dir=work_dir, model=args.model, done_counts=dict(done_counts), total_counts=total_counts
-    )
+    # Usage des appels `claude -p` de ce lot -> rag_data/work/<document_id>/usage.jsonl.
+    # Écrit dans `finally` : même si le lot s'interrompt (exception), les appels
+    # déjà payés restent tracés.
+    usage_sink: list[dict] = []
+    try:
+        new_entries = _process_batch(
+            batch, work_dir=work_dir, model=args.model, done_counts=dict(done_counts), total_counts=total_counts,
+            usage_sink=usage_sink,
+        )
+    finally:
+        usage_log.append_usage_file(work_dir / "usage.jsonl", work_dir.name, usage_sink)
 
     try:
         replacements = [(_bare_text(e), _enriched_text(e)) for e in new_entries if not e["erreur"]]

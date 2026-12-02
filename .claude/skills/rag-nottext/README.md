@@ -1,144 +1,56 @@
-# rag-nottext : description des éléments non textuels
+# /rag-nottext
 
-`/rag-nottext` est la troisième étape du pipeline RAG. Elle prend `pivot.md`,
-produit par `/rag-extraction`, et ajoute en français une description après
-chaque élément non textuel : images, blocs de code et formules d'affichage.
+Décrit en français chaque image, bloc de code et formule d'un pdf déjà extrait, pour que ce contenu devienne recherchable par le reste du pipeline.
 
-Le bloc lui-même ne change pas, sauf les images, renommées d'après leur
-description. La description est insérée **juste après** le bloc, jamais dedans.
+## À quoi ça sert
 
----
+- Les moteurs de recherche textuels comprennent mal une formule, un bout de code ou une image : cette commande leur donne une description en langage naturel.
+- Elle traite trois types d'éléments : les images, les blocs de code et les formules d'affichage (celles qui sont seules sur leur ligne).
+- Chaque description est insérée juste après son élément dans le document de travail. L'élément d'origine n'est jamais modifié.
+- Les images sont aussi lues par OCR (formule ou texte) et renommées avec un nom explicite.
+- C'est la troisième étape du pipeline RAG, entre `/rag-extraction` et `/rag-chunking`.
 
-## 1. Utilisation
+## Comment la lancer
 
-Le moteur est `run.py`. Il s'appelle ainsi :
-
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/rag-nottext/scripts/run.py" "<pdf_condense_ou_document_id_ou_dossier_de_travail>"
-```
-
-Options :
-
-- `--force` : retraite même si l'étape est déjà `done`.
-- `--model NOM` : modèle Claude pour les descriptions.
-- `--batch-size N` : traite au plus N éléments puis s'arrête. À utiliser dès le
-  premier appel sur un document volumineux.
-
-Codes de sortie :
-
-| Code | Signification |
+| Commande | Effet |
 |---|---|
-| 0 | Tout est terminé et correct (ou déjà fait). |
-| 1 | Erreur technique ou prérequis manquant. |
-| 2 | Terminé, mais au moins un élément est en échec (verdict bloquant). |
-| 3 | Lot partiel : il reste du travail, ce n'est pas une erreur. |
+| `/rag-nottext` | Affiche la liste numérotée des pdf prêts à être traités, puis attend ton choix (un numéro ou un nom). |
+| `/rag-nottext <pdf ou document_id>` | Traite ce pdf condensé. Le `document_id` affiché par `/rag-extraction` ou le dossier de travail sont aussi acceptés. |
+| `/rag-nottext --all` | Traite tous les pdf de la liste, un par un, dans l'ordre, puis affiche un tableau récapitulatif avec le verdict de chacun. |
+| `--force` (en plus) | Retraite un pdf déjà terminé, en repartant de l'état d'origine. |
 
-Un code 3 se relance immédiatement avec la même commande, sans demander de
-confirmation, jusqu'à 0, 1 ou 2.
+## Le déroulé, étape par étape
 
----
+| Étape | Ce qui se passe | Ce que ça produit |
+|---|---|---|
+| 0. Choix du pdf | Sans argument, la commande liste les pdf dont l'extraction est terminée sans problème et dont cette étape n'est pas encore faite. | Une liste numérotée, rien n'est modifié. |
+| 1. Bilan de départ | Elle compte les éléments à traiter (images, codes, formules), ceux déjà faits et ceux restants. | Un état des lieux affiché dans la session. |
+| 2. Formules | Chaque formule d'affichage est décrite en langage naturel, par petits groupes. | Une description placée sous chaque formule. |
+| 3. Blocs de code | Chaque bloc de code est décrit de la même façon. | Une description placée sous chaque bloc. |
+| 4. Images | Chaque image est décrite, reconnue par OCR (formule en LaTeX ou texte détecté) puis renommée avec un nom explicite. | Une description, une transcription éventuelle, et l'image renommée. |
+| 5. Traitement par lots | Si le pdf contient beaucoup d'éléments, le travail est fait par lots de 10, enchaînés automatiquement sans te demander de valider. | Un message de retour par lot avec la progression. |
+| 6. Contrôles et rapport | La commande vérifie qu'aucun élément n'est en échec ou sans description, puis affiche un rapport. | Un verdict (ok ou bloquant) et un rapport chiffré. |
 
-## 2. Traitement par lots avec `nottext_lot.py`
+## Où trouver le résultat
 
-Pour un document volumineux, chaque lot se lance avec le wrapper :
+Tout se trouve dans le dossier de travail du pdf :
 
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/rag-nottext/scripts/nottext_lot.py" "<document_id_ou_pdf>" --batch-size 10 [--force] [--model NOM]
+```
+rag_data/work/<document_id>/
+├── pivot.md            document enrichi avec les descriptions
+├── nottext_meta.json   détail de chaque élément traité
+├── status.json         état de l'étape et verdict
+└── images/             images renommées avec un nom explicite
 ```
 
-- `--force` uniquement sur le tout premier lot.
-- Un lot par appel, jamais plusieurs enchaînés dans une même commande.
-- La dernière ligne de sortie dit quoi faire : `[LOT n/N]` (relancer la même
-  commande), `[FIN]` (étape terminée), `[BLOQUANT]` ou `[ERREUR]` (ne pas
-  relancer). C'est cette ligne, et non le code de sortie, qui décide.
-- Après chaque lot, la sortie brute du script est collée dans le chat, dans un
-  bloc de code, avant de lancer le lot suivant.
+## Si une étape échoue
 
-Règles de fin :
+Quand une description a un format incorrect, la commande refait automatiquement la demande (jusqu'à 3 essais au total). Si un élément échoue malgré tout, le verdict est bloquant : la commande s'arrête, te montre les échecs dans le rapport et ne propose pas de passer à `/rag-chunking`. Elle n'invente jamais de description pour combler un élément en échec.
 
-- Un lot où aucun élément n'aboutit termine le traitement (`[BLOQUANT]`).
-- `status.json` n'est marqué `done` (ou `failed`) qu'au dernier lot.
-- `--force` sur un traitement interrompu repart de zéro.
+## À savoir
 
----
-
-## 3. Ordre de traitement d'un lot
-
-1. Formules d'affichage, par `formula_description.py` (groupes de 5, un appel `claude -p` par groupe).
-2. Blocs de code, par `code_description.py` (groupes de 5).
-3. Images, une par une, par `image_vision.py` (description), `ocr_general.py`
-   (texte), `image_classifier.py` (formule ou générale) et `ocr_formula.py`
-   (LaTeX, si formule).
-
-Puis `run.py` écrit `pivot.md` et `nottext_meta.json`, lance les contrôles et
-affiche le rapport final.
-
----
-
-## 4. Prérequis, idempotence, reprise
-
-- `rag_data/work/<document_id>/pivot.md` doit exister, sinon relance `/rag-extraction`.
-- Si l'étape est déjà `done`, rien n'est refait (`déjà fait (nottext)`). Relance avec `--force` pour retraiter.
-- `--force` sur un document déjà enrichi restaure d'abord l'état d'origine à
-  partir de `nottext_meta.json`, sans empiler d'enrichissement. Si `pivot.md` a
-  été modifié à la main au point qu'un bloc n'est plus retrouvable, le script
-  s'arrête avec une erreur.
-
----
-
-## 5. Contrôles et rapport
-
-- **Entrée** (code 1 si échec) : `pivot.md` non vide, `/rag-extraction` sans bloquant, images référencées présentes, CLI `claude` disponible.
-- **Sortie** (code 2 si échec) : aucun élément en échec, aucun élément sans description, identifiants uniques, aucune image référencée absente.
-- Le rapport Markdown affiché par le script est relayé tel quel, jamais recalculé à la main.
-- En cas de verdict bloquant, on s'arrête avant `/rag-chunking`. Aucune description n'est inventée pour combler un échec.
-
----
-
-## 6. Ce qui est écrit
-
-Dans `rag_data/work/<document_id>/` :
-
-- `pivot.md` : chaque élément est suivi de `<!-- rag-nottext:description -->` puis de sa description, sans ligne vide entre les deux. Les images sont renommées `images/page_NNN_<slug>.ext`.
-  - Image `formule` : un second paragraphe `<!-- rag-nottext:ocr -->` donne la transcription LaTeX.
-  - Image `générale` avec texte détecté : même marqueur, `Texte détecté dans l'image : ...`.
-- `images/` : images renommées.
-- `nottext_meta.json` : une entrée par élément unique. Champs : `type` (`image_formule`, `image_generale`, `code`, `formule_texte`), `identifiant`, `fichier_original`, `fichier`, `page`, `original`, `description`, `ocr_text`, `latex`, `erreur`.
-- `status.json` : statut de l'étape `nottext`.
-
-Ces marqueurs sont lus par `_rag_lib/chunk.py` (`/rag-chunking`). Ne les modifie
-jamais sans mettre à jour `chunk.py` en même temps.
-
----
-
-## 7. Lister les pdf prêts (sans argument)
-
-```bash
-".venv-rag/Scripts/python.exe" ".claude/skills/rag-nottext/scripts/lib/lister_a_nottext.py"
-```
-
-Lecture seule. Liste les pdf de `corpuscondense/` dont l'extraction est
-valide (`status` à `done`, `verdict` à `ok`) et dont `nottext` n'est pas encore
-`done`. Sortie : liste numérotée, ou `Aucun livre a traiter.`
-
----
-
-## 8. Arborescence
-
-```text
-rag-nottext/
-├── README.md                          documentation pour un humain (ce fichier)
-├── SKILL.md                           consigne lue par Claude Code
-└── scripts/
-    ├── run.py                         moteur : état des lieux, lot, pivot, rapport
-    ├── nottext_lot.py                 lance un lot et affiche la ligne de bilan
-    ├── formula_description.py         description des formules (groupes de 5)
-    ├── code_description.py            description des blocs de code (groupes de 5)
-    ├── image_classifier.py            formule ou image générale
-    ├── image_vision.py                description d'une image par claude -p
-    ├── ocr_general.py                 texte d'une image par tesseract
-    ├── ocr_formula.py                 transcription LaTeX d'une formule par pix2tex
-    ├── lib/
-    │   └── lister_a_nottext.py        liste les pdf prêts (sans argument)
-    └── tessdata/                      données tesseract (fra, eng, osd)
-```
+- Les formules écrites à l'intérieur d'une phrase ne sont pas traitées : leur texte autour suffit déjà à les rendre recherchables.
+- Si l'étape est déjà terminée pour un pdf, rien n'est refait sans `--force`.
+- Avec `--force`, le document repart de son état d'origine : les descriptions ne s'empilent jamais.
+- Quand une image est trop ambiguë, la description le dit explicitement au lieu d'affirmer quelque chose d'inventé.
+- Un lot qui s'arrête en cours de route n'est pas une erreur : la même commande reprend là où elle s'était arrêtée.

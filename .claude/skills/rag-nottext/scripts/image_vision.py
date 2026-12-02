@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Description d'image en langage naturel, via un appel `claude -p` headless
 avec l'outil `Read` restreint au dossier `images/` du document traité.
 
@@ -28,6 +41,7 @@ import subprocess
 from pathlib import Path
 
 from _claude_code_client import MAX_FORMAT_RETRIES, clean_plain_text_response, is_single_paragraph, strip_ansi_codes
+from usage_log import record_usage
 
 DEFAULT_TIMEOUT = 120
 MODEL = "claude-haiku-5-5"
@@ -50,7 +64,7 @@ class ImageVisionError(RuntimeError):
     pass
 
 
-def describe_image(image_path: Path, categorie: str, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT) -> str:
+def describe_image(image_path: Path, categorie: str, *, model: str | None = None, timeout: int = DEFAULT_TIMEOUT, usage_sink: list | None = None) -> str:
     """Retourne la description en langage naturel de l'image. `categorie` est
     "formule" ou "generale" (voir `image_classifier.classify`), transmise à
     Claude comme contexte déjà établi, pas redemandée.
@@ -108,6 +122,19 @@ def describe_image(image_path: Path, categorie: str, *, model: str | None = None
 
         if "result" not in payload:
             raise ImageVisionError(f"réponse claude -p (vision) sans champ 'result' : {payload}")
+
+        # Usage réel de cet appel (tokens, cache, coût) : tracé même si la
+        # description est ensuite rejetée et l'appel retenté (le coût est payé).
+        # Même champs que `_claude_code_client.run_claude_code(meta=...)`.
+        record_usage(
+            usage_sink,
+            {
+                "total_cost_usd": payload.get("total_cost_usd"),
+                "usage": payload.get("usage"),
+                "model_usage": payload.get("modelUsage"),
+                "duration_ms": payload.get("duration_ms"),
+            },
+        )
 
         description = clean_plain_text_response(payload["result"])
         if not description:

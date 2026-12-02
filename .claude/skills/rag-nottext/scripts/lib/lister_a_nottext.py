@@ -1,3 +1,16 @@
+# Copyright 2026 Paul Romano
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """Liste les pdf a traiter pour /rag-nottext (commande sans argument).
 
 Usage:
@@ -48,6 +61,18 @@ def main() -> int:
         print(f"ERREUR: dossier introuvable: {paths.CORPUS_CONDENSE_DIR}", file=sys.stderr)
         return 1
 
+    # Les critères affichés ici reflètent _est_a_traiter() : si l'un d'eux change, cet affichage doit être mis à jour.
+    print("**Critères de sélection** (un contenu doit remplir les quatre) :")
+    print("- son pdf est dans `corpuscondense/` et `rag_data/work/<document_id>/status.json` existe ;")
+    print("- `extraction.status` de `status.json` est `done` ;")
+    print("- `extraction.metadata.verdict` de `status.json` est `ok` ;")
+    print("- `nottext.status` de `status.json` n'est pas `done`.")
+    # Rappel des effets de la fin de la commande : à tenir à jour avec run.py.
+    print("\n**Après traitement d'un pdf** :")
+    print("- `pivot.md` est enrichi : une description est insérée après chaque image, bloc de code et formule d'affichage ;")
+    print("- les images de `images/` sont renommées (nom d'origine conservé dans `nottext_meta.json`) ;")
+    print("- `nottext_meta.json` est créé et `nottext.status` passe à `done` dans `status.json` : le pdf sort de cette liste.\n")
+
     a_traiter = []
     for condense_pdf in sorted(paths.CORPUS_CONDENSE_DIR.glob("*.pdf")):
         document_id = paths.document_id_from_pdf(condense_pdf)
@@ -55,10 +80,10 @@ def main() -> int:
             a_traiter.append((condense_pdf.name, document_id))
 
     if not a_traiter:
-        print("Aucun livre a traiter.")
+        print("Aucun pdf a traiter.")
         return 0
 
-    print(f"Livres a traiter : {len(a_traiter)}")
+    print(f"Pdfs a traiter : {len(a_traiter)}")
     for numero, (nom, document_id) in enumerate(a_traiter, start=1):
         print(f"{numero}. {nom}")
         print(f"   document_id: {document_id}")
