@@ -1,7 +1,14 @@
 ---
 name: maillage
-description: >- Propose le maillage interne d'un article publié de rag_data/content/work/ : repère les expressions de son texte qui peuvent servir d'ancres vers les autres articles, à partir d'une base ChromaDB et d'un graphe Kuzu à part. Un rapport par article dans rag_data/maillage/work/<slug>/. Ne modifie aucun article ni WordPress : il lit seulement les adresses publiques des articles.
-Usage : /maillage (liste les articles publiés sans rapport), /maillage <slug>, /maillage <numéro>, /maillage --all.
+description: >-
+  Propose le maillage interne d'un article publié de rag_data/content/work/ :
+  repère les expressions de son texte qui peuvent servir d'ancres vers les
+  autres articles, à partir d'une base ChromaDB et d'un graphe Kuzu à part.
+  Un rapport par article dans rag_data/maillage/work/<slug>/. Ne modifie
+  aucun article ni WordPress : il lit seulement les adresses publiques des
+  articles.
+  Usage : /maillage (liste les articles publiés sans rapport),
+  /maillage <slug>, /maillage <numéro>, /maillage --all.
 ---
 
 # /maillage — Propositions de maillage interne
