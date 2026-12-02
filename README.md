@@ -1,6 +1,6 @@
 # ![](/images/logo.png)
 
-[![licence](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
+[![licence](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE) [![wiki](https://img.shields.io/badge/📖%20documentation-wiki-1f6feb)](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/wiki)
 
                  Rag4Wordpress est né de l'idée de rendre accessible l'apprentissage de l'IA.
 
@@ -9,6 +9,8 @@
 Cette solution transforme des pdfs techniques complexes en **supports de cours condensé pédagogiques de grande qualité et en français**, puis ingère ces supports dans une base de connaissance interrogeable : recherche vectorielle (RAG classique)  et graphe de concepts (GraphRAG), le tout via une série de [skills Claude Code](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/tree/main/.claude/skills) enchaînés.
 
 **Objectif** : vulgariser des pdfs techniques complexes pour en tirer des contenus web très pédagogiques et uniques. Le corpus condensé et ingéré est la seule source de faits : chaque article est rédigé à partir de ce que contiennent réellement les supports condensés, puis envoyé sur un site WordPress.
+
+> 📖 Une documentation détaillée, commande par commande, est disponible dans le [wiki du projet](https://github.com/paulromano371-SEO-IA/pipeline-rag-cours/wiki).
 
 ## Sommaire
 
