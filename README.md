@@ -40,6 +40,10 @@ Cette solution transforme des pdfs techniques complexes en **supports de cours c
 - [Installation](#installation)
 - [Exploitation dans Claude Desktop](#exploitation)
 
+## Démo
+
+▶️ [Voir la démo de Rag4Wordpress](videos/Rag4Wordpress_demo.mp4)
+
 <a id="vue-ensemble"></a>
 
 ## Vue d'ensemble du pipeline
