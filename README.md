@@ -42,7 +42,7 @@ Cette solution transforme des pdfs techniques complexes en **supports de cours c
 
 ## Démo
 
-▶️ [Voir la démo de Rag4Wordpress](videos/Rag4Wordpress_demo.mp4)
+https://github.com/user-attachments/assets/7f3fa9c2-2852-4a48-a07d-a81a00ea088b
 
 <a id="vue-ensemble"></a>
 
