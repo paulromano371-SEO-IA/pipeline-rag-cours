@@ -17,7 +17,7 @@ Cette solution transforme des pdfs techniques complexes en **supports de cours c
 
 ## 🎬 Démo
 
-https://github.com/user-attachments/assets/7f3fa9c2-2852-4a48-a07d-a81a00ea088b
+https://github.com/user-attachments/assets/a3aa5ace-ee9b-4e75-a6d0-2f9c8ba0b6e1
 
 ## 💰 Tout le pipeline tourne sur un abonnement Claude Pro, sans API
 
